@@ -2,7 +2,9 @@
 // map without the elevation tiles: no hillshade, no 3D terrain and no labels of peaks. It keeps the shaded relief of
 // Natural Earth at low zooms, which is an image source.
 import {useIcons, useShields, retune, scheme, peaks, relief, layer, names, ssr} from '../lib/style.mjs';
-import {ICON_DARK, PLATE, BADGES, SHIELDS} from './shared.mjs';
+import {usePoi, usePeakIcons} from '../lib/poi.mjs';
+import {ICON_DARK, PLATE, SHIELDS} from './shared.mjs';
+import {ICONS, CATEGORIES, SHAPES, NAMED, HIDDEN, PEAKS} from './poi.mjs';
 
 export const source = 'styles/src/elevation.json';
 
@@ -48,8 +50,18 @@ function build(style, icons, {artwork = true} = {}) {
     // The POI class of a station is `railway`: the source style asks for `rail`, which the tiles never have.
     const transit = layer(style, 'poi_transit');
     transit.filter = ['all', ['in', 'class', 'bus', 'railway', 'airport']];
-    // Street furniture and parking for two wheels are not worth a label.
-    for (const id of ['poi_z16', 'poi_z15', 'poi_z14']) layer(style, id).filter.push(['!in', 'class', ...FURNITURE]);
+    // Street furniture and parking for two wheels are not worth a label, nor what styles/poi.mjs hides. Stations and
+    // stops have layers of their own (below).
+    for (const id of ['poi_z16', 'poi_z15', 'poi_z14']) layer(style, id).filter.push(['!in', 'class', ...FURNITURE, 'bus', 'railway', ...HIDDEN.classes],
+        ['!in', 'subclass', ...HIDDEN.subclasses], ['any', ['!=', 'class', 'office'], ['in', 'subclass', ...HIDDEN.offices]]);
+    // (The label below the badge, which is 19 pixels: 17 in the sprite.)
+    for (const id of ['poi_z18', 'poi_z16', 'poi_z15', 'poi_z14']) {
+        const {layout} = layer(style, id);
+        if (JSON.stringify(layout['text-offset']) !== '[0,0.7]') throw new Error(`the text of "${id}" is not where it was.`);
+        layout['text-offset'] = [0, 0.8];
+    }
+    if (JSON.stringify(transit.layout['text-offset']) !== '[0.9,0]') throw new Error('the text of "poi_transit" is not where it was.');
+    transit.layout['text-offset'] = [1, 0];
     // The capital of a country: a layer above the other cities, with a ringed dot in place of the dot.
     const city = layer(style, 'place_city_rank_0_3'), capital = structuredClone(city);
     Object.assign(capital, {id: 'place_capital', filter: ['all', ['==', 'class', 'city'], ['==', 'capital', 2]]});
@@ -57,7 +69,8 @@ function build(style, icons, {artwork = true} = {}) {
     for (const id of ['place_city_rank_0_3', 'place_city_rank_4+']) layer(style, id).filter.push(['!=', 'capital', 2]);
     style.layers.splice(style.layers.indexOf(city) + 1, 0, capital);
 
-    useIcons(style, icons, ICON_DARK, PLATE.dark, BADGES);
+    usePoi(style, icons, {icons: ICONS, categories: CATEGORIES, shapes: SHAPES, named: NAMED});
+    useIcons(style, icons, ICON_DARK, PLATE.dark);
     names(style);
 
     // Stations from zoom 12; bus and tram stops only when close in.
@@ -68,6 +81,7 @@ function build(style, icons, {artwork = true} = {}) {
     // A hidden layer whose zoom range ends before its own color stops begin.
     style.layers = style.layers.filter(l => l.id !== 'landuse_residential');
     peaks(style);
+    usePeakIcons(style, icons, PEAKS);
 
     // As OpenFreeMap did in its version of OSM Liberty: no boundary lines across the sea, and a disputed border
     // of a country as a line of its own, with short dashes. (Before `retune`, so that the new layer gets its dark color.)
@@ -100,12 +114,16 @@ function build(style, icons, {artwork = true} = {}) {
 function zero(style, icons, options) {
     build(style, icons, options);
     const dem = Object.keys(style.sources).filter(k => style.sources[k].type === 'raster-dem');
+    const gone = JSON.stringify(style.layers.filter(l => l.id.startsWith('poi_peak_')));
     style.layers = style.layers.filter(l => !dem.includes(l.source) && !l.id.startsWith('poi_peak_'));
     for (const k of dem) delete style.sources[k];
     delete style.terrain;
     // (`elevation-unit` was for the labels of peaks only, and `relief` switches what this style does not have.)
     delete style.state['elevation-unit'];
     delete style.state.relief;
+    // (Nor the images that only the peaks named.)
+    const kept = JSON.stringify(style.layers), images = style.metadata['map-jr:images'];
+    for (const k of Object.keys(images)) if (gone.includes(JSON.stringify(k)) && !kept.includes(JSON.stringify(k))) delete images[k];
 }
 
 export const styles = [{name: 'elevation', source, build}, {name: 'elevation-zero', source, build: zero}];

@@ -15,7 +15,7 @@ out['icons/icons.min.json'] = JSON.stringify(icons.min);
 out['icons/icons.template.json'] = JSON.stringify(icons.template);
 out['icons/icons.defaults.json'] = JSON.stringify(icons.defaults);
 
-for (const file of readdirSync('styles').filter(f => f.endsWith('.mjs') && f !== 'shared.mjs').sort()) {
+for (const file of readdirSync('styles').filter(f => f.endsWith('.mjs') && !['shared.mjs', 'poi.mjs'].includes(f)).sort()) {
     const mod = await import(`./styles/${file}`);
     // (A module is one style, or a list of them in `styles`.)
     for (const {name, source, build} of mod.styles ?? [{name: file.slice(0, -4), source: mod.source, build: mod.build}]) {

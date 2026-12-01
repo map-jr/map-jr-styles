@@ -4,7 +4,7 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
-## 1.3.0 (unreleased)
+## 1.3.0 (2026-12-01)
 
 - Road shields are drawn again. A shield no longer stretches around its number: each shape is drawn for each number
   of characters (`shield_us_interstate_2`, `shield_us_interstate_3`), and the number is set in the middle of it, so
@@ -33,8 +33,27 @@ map increases the second number, and a fix increases the third. See [Release](RE
   before, and the 33 logos that have no number. The MapLibre styles have the plates.
 - POI icons are badges: a white glyph on a disc in the color of its category (food, shops, leisure, lodging, outdoors,
   health, education, worship, services, transport), with a gradient and a darker rim, the same in light and dark.
-  Public transport has a rounded square. The icon of an airport label is the badge too. See
-  [POI badges](README.md#how-it-is-made).
+  Public transport has a rounded square, and a metro station a rounded square with a white disc cut in it, the train
+  in the disc. The icon of an airport label is the badge too. A badge is 19 pixels, with a glyph of 13. See [POI icons](README.md#how-it-is-made).
+- Elevation and Elevation · zero: a POI icon is chosen by the class and the subclass of the POI (`styles/poi.mjs`),
+  and most glyphs are from [Pinhead](https://pinhead.ink) (CC0). A clinic has the icon of a doctor and not the hospital
+  cross, a bookshop is not a library, a charging station is not a fuel pump, a metro station and a tram stop are not
+  main-line stations, a nightclub is not a bar, a viewpoint, an embassy, a courthouse and an artwork have icons of
+  their own, and a Christian, Muslim, Jewish or Hindu place of worship has its symbol. Shops have icons by kind:
+  convenience, marketplace, mall, beauty, jewelry, optician, electronics, furniture, hardware, florist, gifts,
+  alcohol, pets, outdoor gear, sweets. The sports have one icon, but golf, swimming and skiing. A theme park has an
+  icon, where it had none.
+- Elevation and Elevation · zero: no label for generic offices (an embassy and a government office keep theirs), post
+  boxes, parcel lockers, telephones, waste baskets, recycling points, games (chess, billiards, escape rooms),
+  dormitories, nursing homes, drinking water, shelters, brownfields, basins and zoo enclosures. Bus stops and stations
+  are no longer drawn at zoom 14 by the POI layers: the transit layers draw them, stations from zoom 12 and stops from
+  15.
+- The peaks of rank 2 and of rank 3 and more are drawn: their layers compared the class of the peak with a number,
+  and drew nothing. A volcano has an icon of its own, in Elevation and in Elevation · radar. A mountain pass is no
+  longer drawn as a peak: it has the sign of a pass and the plain grey label of a minor peak, with its elevation, from
+  zoom 9, in a layer of its own (`poi_peak_pass`) below the peaks.
+- Elevation · radar draws the peaks as Elevation does: each with the triangle, and the peaks of rank 2 from zoom 9
+  and of rank 3 from zoom 11 (they had the mountain icon, from zoom 4 and 10).
 - Elevation: the global state `relief` (`true` by default) switches off the hillshade and the labels of peaks, as in
   Elevation · radar. With `relief` false and `terrain: null`, a map of Elevation is Elevation · zero and loads no
   elevation tiles.
@@ -42,10 +61,10 @@ map increases the second number, and a fix increases the third. See [Release](RE
   and has no `raster-saturation` and no `raster-brightness-min`; the ice of the land cover has its light color in
   dark too; the dashed outline of parks is gone (the layer `park_outline` is removed).
 - Elevation · radar: the water is `#d8dae2` in light and `#333e49` in dark.
-- MapLibre styles: the sprite has 319 images, in 27 KB at 1x and 61 KB at 2x, where 1.2.1 had 293 images in 63 KB and
+- MapLibre styles: the sprite has 307 images, in 28 KB at 1x and 65 KB at 2x, where 1.2.1 had 293 images in 63 KB and
   154 KB. A badge and a sign have one image for both color schemes, and the PNG files have a palette of 256 colors:
   a gradient has a few steps less, and the plain colors are exact.
-- Size: Elevation is 30 KB with gzip, where 1.2.1 was 27 KB, with the artwork, 700 networks in place of 207, and the
+- Size: Elevation is 32 KB with gzip, where 1.2.1 was 27 KB, with the artwork, 700 networks in place of 207, and the
   badges. The shield layer names a network once in an expression, with the same lists in each expression; a badge is
   written short, and the paths of its glyph have one decimal; the SVG images have single quotes, which are one
   character in JSON. The OpenFreeMap styles draw the same.

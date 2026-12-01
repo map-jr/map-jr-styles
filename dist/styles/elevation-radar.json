@@ -2055,11 +2055,11 @@
       }
     },
     {
-      "id": "poi_peak_3",
+      "id": "poi_peak_pass",
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "mountain_peak",
-      "minzoom": 10,
+      "minzoom": 9,
       "maxzoom": 24,
       "filter": [
         "all",
@@ -2069,9 +2069,9 @@
           "Point"
         ],
         [
-          ">=",
+          "==",
           "class",
-          3
+          "saddle"
         ]
       ],
       "layout": {
@@ -2169,7 +2169,7 @@
         "text-max-width": 6,
         "icon-image": [
           "image",
-          "mountain_11",
+          "mountain_pass",
           {
             "params": {
               "color": [
@@ -2184,8 +2184,196 @@
                 ],
                 "#a4adb5",
                 "#666"
+              ]
+            }
+          }
+        ],
+        "icon-optional": false,
+        "icon-text-fit": "none",
+        "symbol-placement": "point",
+        "text-offset": [
+          0,
+          1
+        ],
+        "visibility": [
+          "case",
+          [
+            "global-state",
+            "relief"
+          ],
+          "visible",
+          "none"
+        ]
+      },
+      "paint": {
+        "text-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#a4adb5",
+          "#666"
+        ],
+        "text-halo-blur": 0.5,
+        "text-halo-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#1b1f24",
+          "#ffffff"
+        ],
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-jr:ssr": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "poi_peak_3",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "mountain_peak",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          ">=",
+          "rank",
+          3
+        ],
+        [
+          "!=",
+          "class",
+          "saddle"
+        ]
+      ],
+      "layout": {
+        "text-anchor": "top",
+        "text-field": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "elevation-unit"
+            ],
+            "m"
+          ],
+          [
+            "case",
+            [
+              ">",
+              [
+                "to-number",
+                [
+                  "get",
+                  "ele"
+                ],
+                0
               ],
-              "background": [
+              0
+            ],
+            [
+              "concat",
+              [
+                "get",
+                "name_int"
+              ],
+              " (",
+              [
+                "number-format",
+                [
+                  "get",
+                  "ele"
+                ],
+                {}
+              ],
+              " m)"
+            ],
+            [
+              "get",
+              "name_int"
+            ]
+          ],
+          [
+            "case",
+            [
+              ">",
+              [
+                "to-number",
+                [
+                  "get",
+                  "ele_ft"
+                ],
+                0
+              ],
+              0
+            ],
+            [
+              "concat",
+              [
+                "get",
+                "name_int"
+              ],
+              " (",
+              [
+                "number-format",
+                [
+                  "get",
+                  "ele_ft"
+                ],
+                {}
+              ],
+              " ft)"
+            ],
+            [
+              "get",
+              "name_int"
+            ]
+          ]
+        ],
+        "text-font": [
+          "system-ui Regular",
+          "Segoe UI Regular",
+          "Roboto Regular",
+          "sans-serif"
+        ],
+        "text-size": 12,
+        "text-max-width": 6,
+        "icon-image": [
+          "image",
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "volcano",
+            "peak-volcano",
+            "triangle_11"
+          ],
+          {
+            "params": {
+              "color": [
                 "case",
                 [
                   "==",
@@ -2195,21 +2383,8 @@
                   ],
                   "dark"
                 ],
-                "#1b1f24",
-                "#fff"
-              ],
-              "border": [
-                "case",
-                [
-                  "==",
-                  [
-                    "global-state",
-                    "color-scheme"
-                  ],
-                  "dark"
-                ],
-                "#50575f",
-                "#bbb"
+                "#a4adb5",
+                "#666"
               ]
             }
           }
@@ -2272,7 +2447,7 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "mountain_peak",
-      "minzoom": 4,
+      "minzoom": 9,
       "maxzoom": 24,
       "filter": [
         "all",
@@ -2283,8 +2458,13 @@
         ],
         [
           "==",
-          "class",
+          "rank",
           2
+        ],
+        [
+          "!=",
+          "class",
+          "saddle"
         ]
       ],
       "layout": {
@@ -2382,7 +2562,16 @@
         "text-max-width": 6,
         "icon-image": [
           "image",
-          "mountain_11",
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "volcano",
+            "peak-volcano",
+            "triangle_11"
+          ],
           {
             "params": {
               "color": [
@@ -2397,32 +2586,6 @@
                 ],
                 "#a4adb5",
                 "#666"
-              ],
-              "background": [
-                "case",
-                [
-                  "==",
-                  [
-                    "global-state",
-                    "color-scheme"
-                  ],
-                  "dark"
-                ],
-                "#1b1f24",
-                "#fff"
-              ],
-              "border": [
-                "case",
-                [
-                  "==",
-                  [
-                    "global-state",
-                    "color-scheme"
-                  ],
-                  "dark"
-                ],
-                "#50575f",
-                "#bbb"
               ]
             }
           }
@@ -2503,6 +2666,14 @@
             "rank"
           ],
           1
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "saddle"
         ]
       ],
       "layout": {
@@ -2618,7 +2789,16 @@
         ],
         "icon-image": [
           "image",
-          "triangle_11",
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "volcano",
+            "peak-volcano",
+            "triangle_11"
+          ],
           {
             "params": {
               "color": [
@@ -3249,8 +3429,9 @@
     "studio:source": "https://whatismyelevation.com/styles/radar.json",
     "studio:palette": "Slate land, ink water, sage vegetation, warm arterial roads. Light branch preserves the source style.",
     "map-jr:images": {
-      "mountain_11": "<svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'><rect width='15' height='15' x='1' y='1' fill='{{border}}' stroke='{{border}}' stroke-linejoin='round' stroke-width='2' rx='7.5' ry='7.5'/><rect width='15' height='15' x='1' y='1' fill='{{background}}' rx='7.5' ry='7.5'/><path fill='{{color}}' d='M8.518 4.232a.56.56 0 0 0-.495.268l-4 6.66c-.222.37.045.84.477.84h8c.432 0 .7-.47.477-.84l-4-6.66a.56.56 0 0 0-.46-.268m.002.922L11.432 10h-.672L9.416 8.773 8.52 10l-.895-1.227L6.281 10H5.61z'/></svg>",
-      "triangle_11": "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'><path fill='{{color}}' d='M7.517 3.232a.56.56 0 0 0-.493.268l-4 6.66c-.223.37.044.84.476.84h8c.432 0 .699-.47.476-.84l-4-6.66a.56.56 0 0 0-.459-.268'/></svg>"
+      "triangle_11": "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'><path fill='{{color}}' d='M7.517 3.232a.56.56 0 0 0-.493.268l-4 6.66c-.223.37.044.84.476.84h8c.432 0 .699-.47.476-.84l-4-6.66a.56.56 0 0 0-.459-.268'/></svg>",
+      "peak-volcano": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' width='17' height='17'><path fill='{{color}}' transform='translate(3 3) scale(.7333)' d='M8.48 1c-0.15 0.01 -0.28 0.07 -0.37 0.19L6.45 3.26L4.84 1.74C4.41 1.34 3.76 1.89 4.09 2.38l1.67 2.4C5.95 5.06 6.35 5.07 6.56 4.81C6.72 4.6 7 4.13 7.5 4.13s0.79 0.49 0.94 0.68c0.18 0.22 0.5 0.25 0.71 0.07l1.67 -1.4c0.44 -0.37 0 -1.07 -0.53 -0.84L9 3.23V1.5C9 1.22 8.77 0.99 8.48 1L8.48 1zM5 6L2.08 11.92C2 12 2 12.16 2 12.31c0 0.54 0.38 0.69 0.69 0.69h9.62c0.38 0 0.69 -0.15 0.69 -0.69c0 -0.15 0 -0.23 -0.08 -0.38L10 6c-0.5 0 -1 0.5 -1 1v0.5c0 0.28 -0.22 0.5 -0.5 0.5S8 7.78 8 7.5v-0.5c0 -0.28 -0.22 -0.5 -0.5 -0.5S7 6.72 7 7v2c0 0.28 -0.22 0.5 -0.5 0.5S6 9.28 6 9v-2C6 6.5 5.5 6 5 6z'/></svg>",
+      "mountain_pass": "<svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'><path fill='{{color}}' d='m5.2 4.687.953-.807a6.15 6.15 0 0 1 0 9.24l-.953-.807a5.117 5.117 0 0 0 0-7.626m6.6 0-.954-.807a6.15 6.15 0 0 0 0 9.24l.954-.807a5.117 5.117 0 0 1 0-7.626'/></svg>"
     }
   }
 }

@@ -1,6 +1,6 @@
 // Tests of the elevation styles: Elevation · zero has no hillshade, no peaks and no elevation tiles, the relief and the
-// peaks of Elevation and of Elevation · radar follow the global state `relief`, and the road shields and the POI
-// badges of Elevation.
+// peaks of Elevation and of Elevation · radar follow the global state `relief` and are drawn for each rank, and the
+// road shields and the POI icons of Elevation.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -30,7 +30,7 @@ test('the relief and the peaks of Elevation and of Elevation · radar follow the
         assert.deepEqual(style.state.relief, {default: true});
         assert.equal(style.state.peaks, undefined);
         const switched = style.layers.filter(l => Array.isArray(l.layout?.visibility)).map(l => l.id).sort();
-        assert.deepEqual(switched, ['poi_peak_1', 'poi_peak_2', 'poi_peak_3', 'terrain-rgb-terrarium']);
+        assert.deepEqual(switched, ['poi_peak_1', 'poi_peak_2', 'poi_peak_3', 'poi_peak_pass', 'terrain-rgb-terrarium']);
         for (const id of switched) assert.deepEqual(style.layers.find(l => l.id === id).layout.visibility, ['case', ['global-state', 'relief'], 'visible', 'none']);
         // (The relief is the only layer of the elevation tiles: with it off, no layer uses them.)
         assert.deepEqual(style.layers.filter(l => l.source === 'terrarium').map(l => l.id), ['terrain-rgb-terrarium']);
@@ -139,30 +139,104 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
     assert.deepEqual(zero.layers.find(l => l.id === 'road_shield'), elevation.layers.find(l => l.id === 'road_shield'));
 });
 
-test('a POI icon is a badge in the color of its category, the same in both color schemes', () => {
-    const images = elevation.metadata['map-jr:images'], [, name, {params}] = elevation.layers.find(l => l.id === 'poi_z16').layout['icon-image'];
-    assert.deepEqual(Object.keys(params), ['background']);
-    assert.ok(!JSON.stringify(params).includes('color-scheme'));
-    const of = c => { const v = params.background, at = v.findIndex((x, i) => i > 1 && i % 2 === 0 && i < v.length - 1 && [x].flat().includes(c)); return at < 0 ? v.at(-1) : v[at + 1]; };
-    assert.equal(of('restaurant'), of('cafe'));
-    assert.equal(of('museum'), of('cinema'));
-    assert.equal(new Set(['restaurant', 'shop', 'museum', 'lodging', 'park', 'hospital', 'school', 'place_of_worship', 'post', 'fuel'].map(of)).size, 10);
-    // (The badge: a white glyph on a plate with a gradient, and no slot but the color of the plate.)
-    for (const icon of ['restaurant_11', 'railway_11', 'airport_11', 'parking_11']) {
-        assert.match(images[icon], /^<svg [^>]*viewBox='0 0 17 17'><linearGradient/, icon);
-        assert.deepEqual([...new Set(images[icon].match(/\{\{\w+\}\}/g))], ['{{background}}'], icon);
+// The value of an expression of `match` and `get` for the properties of a feature.
+const evaluate = (v, props) => {
+    if (!Array.isArray(v)) return v;
+    if (v[0] === 'get') return props[v[1]];
+    if (v[0] === 'image') return evaluate(v[1], props);
+    if (v[0] !== 'match') throw new Error(`no ${v[0]} in this test`);
+    const x = evaluate(v[1], props);
+    for (let i = 2; i < v.length - 1; i += 2) if ([v[i]].flat().includes(x)) return evaluate(v[i + 1], props);
+    return evaluate(v.at(-1), props);
+};
+const poiLayer = id => elevation.layers.find(l => l.id === id);
+const iconOf = (layer, c, subclass = c) => evaluate(poiLayer(layer).layout['icon-image'], {class: c, subclass});
+
+test('a POI icon is chosen by its class and its subclass, as styles/poi.mjs says', () => {
+    const icon = (c, s) => iconOf('poi_z16', c, s);
+    // (By the subclass, in a class that has icons by subclass; else the icon of the class.)
+    assert.equal(icon('shop', 'convenience'), 'poi-convenience');
+    assert.equal(icon('shop', 'kiosk'), 'poi-convenience');
+    assert.equal(icon('shop', 'travel_agency'), 'poi-shop');
+    assert.equal(icon('hospital', 'clinic'), 'poi-doctors');
+    assert.equal(icon('hospital', 'hospital'), 'poi-hospital');
+    assert.equal(icon('library', 'books'), 'poi-books');
+    assert.equal(icon('library', 'library'), 'poi-library');
+    assert.equal(icon('fuel', 'charging_station'), 'poi-charging');
+    assert.equal(icon('place_of_worship', 'christian'), 'poi-christian');
+    assert.equal(icon('place_of_worship', 'buddhist'), 'poi-place_of_worship');
+    assert.equal(icon('attraction', 'viewpoint'), 'poi-viewpoint');
+    // (A class of its own folds into another icon, and a sport into Sports.)
+    assert.equal(icon('butcher'), 'poi-shop');
+    assert.equal(icon('tennis'), 'poi-sports');
+    assert.equal(icon('pitch', 'soccer'), 'poi-sports');
+    // (A class that the set does not list has no icon.)
+    assert.equal(icon('no_such_class'), '');
+    // Stations and stops by their subclass, with a layer of their own.
+    assert.equal(iconOf('poi_transit', 'railway', 'subway'), 'poi-metro');
+    assert.equal(iconOf('poi_transit', 'railway', 'station'), 'poi-rail');
+    assert.equal(iconOf('poi_transit_local', 'railway', 'tram_stop'), 'poi-tram');
+    assert.deepEqual(poiLayer('aerodrome_label').layout['icon-image'], ['image', 'poi-airport']);
+});
+
+test('a POI icon is a badge in the color of its category, with nothing to fill in', () => {
+    const images = elevation.metadata['map-jr:images'], badges = Object.keys(images).filter(k => k.startsWith('poi-'));
+    for (const k of badges) {
+        assert.match(images[k], /^<svg [^>]*viewBox='0 0 19 19'><linearGradient/, k);
+        assert.doesNotMatch(images[k], /\{\{/, k);
     }
+    const color = k => /fill='(#[0-9a-f]{6})'/.exec(images[k])[1];
+    assert.equal(color('poi-restaurant'), color('poi-cafe'));
+    assert.equal(color('poi-sweets'), color('poi-restaurant'));
+    assert.equal(new Set(['poi-restaurant', 'poi-shop', 'poi-museum', 'poi-lodging', 'poi-park', 'poi-hospital', 'poi-school', 'poi-place_of_worship', 'poi-post', 'poi-fuel'].map(color)).size, 10);
     // Public transport has a rounded square, the others a disc.
-    assert.match(images.railway_11, /<rect /);
-    assert.doesNotMatch(images.restaurant_11, /<rect /);
+    assert.match(images['poi-rail'], /<rect /);
+    assert.doesNotMatch(images['poi-restaurant'], /<rect /);
+    // The metro has a white disc cut in its square, and the glyph in the color of the plate.
+    assert.match(images['poi-metro'], /<rect [^>]*fill='#2f80ed'.*<circle [^>]*fill='#fff'.*<g fill='#2f80ed'/);
     // (The paths of a glyph have one decimal.)
-    for (const [k, v] of Object.entries(images)) if (v.includes?.('linearGradient') && !k.startsWith('shield_')) assert.doesNotMatch(v.match(/ d='[^']*'/g).join(''), /\.\d\d/, k);
-    // (An alias is drawn from the image of its target, and the plain shapes of the sprite are no POI icons.)
-    assert.equal(images.atm_11, undefined);
-    assert.ok(JSON.stringify(name).includes('"atm","bank"'));
-    assert.equal(images.star_11, undefined);
-    // The icon of an airport label is the badge of the class.
-    assert.deepEqual(elevation.layers.find(l => l.id === 'aerodrome_label').layout['icon-image'], ['image', 'airport_11', {params: {background: of('airport')}}]);
+    for (const k of badges) assert.doesNotMatch(images[k].match(/ d='[^']*'/g).join(''), /\.\d\d/, k);
+    // (Each image that a layer names is in the style, and no badge that none names.)
+    const named = JSON.stringify(elevation.layers);
+    for (const k of badges) assert.ok(named.includes(`"${k}"`), k);
+    for (const k of new Set(named.match(/"poi-[\w-]+"/g))) assert.ok(images[JSON.parse(k)], k);
     // (In the JSON of a style a double quote is two characters: the images have single quotes.)
     for (const style of [elevation, zero, radar]) for (const v of Object.values(style.metadata['map-jr:images'])) assert.ok(!(v.image ?? v).includes('"'));
+});
+
+test('the POI layers leave out street furniture, generic offices, and stops that have layers of their own', () => {
+    for (const id of ['poi_z14', 'poi_z15', 'poi_z16']) {
+        const f = JSON.stringify(poiLayer(id).filter);
+        for (const c of ['"bus"', '"railway"', '"gate"', '"telephone"', '"post_box"']) assert.ok(f.includes(c), `${id} ${c}`);
+        assert.ok(f.includes('["any",["!=","class","office"],["in","subclass","diplomatic","government"]]'), id);
+    }
+});
+
+test('the peaks of each rank are drawn, and a volcano and a pass have icons of their own', () => {
+    for (const style of [elevation, radar]) {
+        const layer = id => style.layers.find(l => l.id === id);
+        assert.ok(JSON.stringify(layer('poi_peak_2').filter).includes('["==","rank",2]'));
+        assert.ok(JSON.stringify(layer('poi_peak_3').filter).includes('[">=","rank",3]'));
+        for (const id of ['poi_peak_1', 'poi_peak_2', 'poi_peak_3']) {
+            const image = layer(id).layout['icon-image'], of = c => evaluate(image, {class: c});
+            assert.equal(of('volcano'), 'peak-volcano', id);
+            assert.equal(of('peak'), 'triangle_11', id);
+            // (A pass is no peak: it has a layer of its own.)
+            assert.match(JSON.stringify(layer(id).filter.at(-1)), /^\["!=",(\["get",)?"class"\]?,"saddle"\]$/, id);
+            // (Elevation · radar draws the peaks as Elevation does, from the same zooms.)
+            assert.equal(layer(id).minzoom, elevation.layers.find(l => l.id === id).minzoom, id);
+            for (const c of ['volcano', 'peak']) assert.ok(style.metadata['map-jr:images'][of(c)], `${id} ${c}`);
+        }
+        // A pass has the sign of a pass and the plain look of a minor peak, below the peaks.
+        const pass = layer('poi_peak_pass'), minor = layer('poi_peak_3');
+        assert.deepEqual(pass.filter, ['all', ['==', '$type', 'Point'], ['==', 'class', 'saddle']]);
+        assert.equal(pass.layout['icon-image'][1], 'mountain_pass');
+        assert.ok(style.metadata['map-jr:images'].mountain_pass);
+        assert.deepEqual(pass.paint, minor.paint);
+        assert.deepEqual(pass.layout['text-font'], minor.layout['text-font']);
+        assert.equal(pass.minzoom, layer('poi_peak_2').minzoom);
+        assert.ok(style.layers.indexOf(pass) < style.layers.indexOf(minor));
+    }
+    // (Elevation · zero has no peaks, nor their images.)
+    assert.equal(zero.metadata['map-jr:images']['mountain_pass'], undefined);
 });
