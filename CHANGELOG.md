@@ -4,7 +4,7 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
-## 1.3.1 (unreleased)
+## 1.4.0 (2026-12-01)
 
 - The artwork of 39 road shields is drawn at its size: the national highways of India, the Trans-Canada Highway, the
   expressways of Korea, the Arab Mashreq routes and others had a viewBox in millimetres, which Map Jr. GL drew as a
