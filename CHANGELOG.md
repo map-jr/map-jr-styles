@@ -33,8 +33,8 @@ map increases the second number, and a fix increases the third. See [Release](RE
   before, and the 33 logos that have no number. The MapLibre styles have the plates.
 - POI icons are badges: a white glyph on a disc in the color of its category (food, shops, leisure, lodging, outdoors,
   health, education, worship, services, transport), with a gradient and a darker rim, the same in light and dark.
-  Public transport has a rounded square. The icon of an airport label is the badge too. A badge is 19 pixels, with a
-  glyph of 13. See [POI icons](README.md#how-it-is-made).
+  Public transport has a rounded square, and a metro station a rounded square with a white disc cut in it, the train
+  in the disc. The icon of an airport label is the badge too. A badge is 19 pixels, with a glyph of 13. See [POI icons](README.md#how-it-is-made).
 - Elevation and Elevation · zero: a POI icon is chosen by the class and the subclass of the POI (`styles/poi.mjs`),
   and most glyphs are from [Pinhead](https://pinhead.ink) (CC0). A clinic has the icon of a doctor and not the hospital
   cross, a bookshop is not a library, a charging station is not a fuel pump, a metro station and a tram stop are not

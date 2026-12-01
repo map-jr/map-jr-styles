@@ -1,8 +1,7 @@
 // The POI icons of the elevation styles: which icon each POI of the tiles gets, by its `class` and its `subclass`
 // (the OSM value), and which POIs get no label at all. lib/poi.mjs turns it into the `icon-image` of the POI layers.
 //
-// An icon is a badge: a white glyph on a disc in the color of its category, or on a rounded square for public
-// transport (`TILES`). A glyph is a Pinhead icon (icons/pinhead/, by its id), or `sprite:<name>`, the glyph of the
+// An icon is a badge: a white glyph on a disc in the color of its category, or another shape (`SHAPES`). A glyph is a Pinhead icon (icons/pinhead/, by its id), or `sprite:<name>`, the glyph of the
 // sprite icon `<name>_11` (icons/upstream/, icons/extra/).
 //
 // Each icon lists its `tags`: a class ("bank") takes every POI of the class that no other icon takes by its subclass;
@@ -14,8 +13,11 @@ export const CATEGORIES = {
     education: '#a8794c', worship: '#93847a', services: '#70839a', transport: '#2f80ed',
 };
 
-/** The icons that have a rounded square in place of a disc: public transport. */
-export const TILES = ['rail', 'metro', 'tram', 'bus', 'ferry', 'aerialway', 'airport'];
+/**
+ * The icons that have another shape than the disc: public transport has a rounded square, and the metro a rounded
+ * square with a white disc cut in it, the glyph in the disc (lib/badges.mjs).
+ */
+export const SHAPES = {rail: 'tile', metro: 'cutout', tram: 'tile', bus: 'tile', ferry: 'tile', aerialway: 'tile', airport: 'tile'};
 
 // The sports of the tiles (a class of its own when a sports centre or a pitch has one), but those with an icon.
 const SPORTS = ['american_football', 'archery', 'athletics', 'australian_football', 'badminton', 'baseball', 'basketball',
@@ -121,7 +123,7 @@ export const ICONS = {
     lodging: icon('lodging', 'sprite:lodging', 'lodging'),
 
     rail: icon('transport', 'transit_vehicle_on_railway_track', 'railway'),
-    metro: icon('transport', 'transit_vehicle_with_destination_display_on_railway_track_in_tunnel', 'railway/subway'),
+    metro: icon('transport', 'transit_vehicle_on_railway_track', 'railway/subway'),
     tram: icon('transport', 'sprite:railway_light', 'railway/tram_stop'),
     bus: icon('transport', 'sprite:bus', 'bus'),
     entrance: icon('transport', 'sprite:entrance', 'entrance'),

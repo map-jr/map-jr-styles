@@ -4,7 +4,7 @@
 import {useIcons, useShields, retune, scheme, peaks, relief, layer, names, ssr} from '../lib/style.mjs';
 import {usePoi, usePeakIcons} from '../lib/poi.mjs';
 import {ICON_DARK, PLATE, SHIELDS} from './shared.mjs';
-import {ICONS, CATEGORIES, TILES, NAMED, HIDDEN, PEAKS} from './poi.mjs';
+import {ICONS, CATEGORIES, SHAPES, NAMED, HIDDEN, PEAKS} from './poi.mjs';
 
 export const source = 'styles/src/elevation.json';
 
@@ -69,7 +69,7 @@ function build(style, icons, {artwork = true} = {}) {
     for (const id of ['place_city_rank_0_3', 'place_city_rank_4+']) layer(style, id).filter.push(['!=', 'capital', 2]);
     style.layers.splice(style.layers.indexOf(city) + 1, 0, capital);
 
-    usePoi(style, icons, {icons: ICONS, categories: CATEGORIES, tiles: TILES, named: NAMED});
+    usePoi(style, icons, {icons: ICONS, categories: CATEGORIES, shapes: SHAPES, named: NAMED});
     useIcons(style, icons, ICON_DARK, PLATE.dark);
     names(style);
 

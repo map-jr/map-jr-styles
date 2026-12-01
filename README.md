@@ -289,7 +289,8 @@ the plain label of a minor peak, in the layer `poi_peak_pass`.
 
 **POI badges.** A POI icon is a badge (`lib/badges.mjs`): the glyph in white, 13 pixels, on a disc of 19 pixels in the
 color of its category, with a gradient from light to dark and a darker rim. Public transport (stations, stops,
-ferries, aerial lifts, airports) has a rounded square in place of the disc. The color is in the image, so a badge is
+ferries, aerial lifts, airports) has a rounded square in place of the disc, and a metro station a rounded square
+with a white disc cut in it, its glyph in blue in the disc (`SHAPES` of `styles/poi.mjs`). The color is in the image, so a badge is
 the same in the light and in the dark scheme and has no slot; two icons with the same glyph and color share one
 image (`poi-<icon>`). A style has about a hundred badges, so each is written short, the paths of its glyph have one
 decimal (a tenth of a pixel, which does not show), and the build writes the attributes of each SVG image with single
