@@ -8208,12 +8208,81 @@
         "text-offset": [
           "match",
           [
-            "coalesce",
+            "match",
             [
-              "get",
-              "route_1_network"
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
             ],
-            ""
+            [
+              "CA:ON:primary:Toll|QEW",
+              "CA:ON:primary|QEW",
+              "CA:YT|11",
+              "CA:YT|2",
+              "CA:YT|3",
+              "CA:YT|5",
+              "CA:YT|6",
+              "GLCT:Loop|LMCT",
+              "GLCT|LECT",
+              "GLCT|LHCT",
+              "GLCT|LMCT",
+              "GLCT|LSCT",
+              "US:AR|980",
+              "US:GA|515",
+              "US:GA|520",
+              "US:MI|185"
+            ],
+            [
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "route_1_network"
+              ],
+              ""
+            ]
           ],
           [
             "CA:ON:Halton",
@@ -8302,12 +8371,114 @@
         "text-size": [
           "match",
           [
-            "coalesce",
+            "match",
             [
-              "get",
-              "route_1_network"
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
             ],
-            ""
+            [
+              "CA:ON:primary:Toll|QEW",
+              "CA:ON:primary|QEW",
+              "CA:YT|11",
+              "CA:YT|2",
+              "CA:YT|3",
+              "CA:YT|5",
+              "CA:YT|6",
+              "GLCT:Loop|LMCT",
+              "GLCT|LECT",
+              "GLCT|LHCT",
+              "GLCT|LMCT",
+              "GLCT|LSCT",
+              "US:AR|980",
+              "US:GA|515",
+              "US:GA|520",
+              "US:MI|185"
+            ],
+            [
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "route_1_network"
+              ],
+              ""
+            ]
+          ],
+          [
+            "US:MI|185",
+            "US:MI",
+            "US:NC",
+            "US:MI:Business",
+            "US:MI:Connector",
+            "US:NC:Business",
+            "US:NC:Bypass",
+            "US:NC:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9,
+            4,
+            8
           ],
           [
             "US:I",
@@ -8342,38 +8513,6 @@
             9
           ],
           [
-            "US:MI",
-            "US:NC",
-            "US:MI:Business",
-            "US:MI:Connector",
-            "US:NC:Business",
-            "US:NC:Bypass",
-            "US:NC:Truck"
-          ],
-          [
-            "step",
-            [
-              "length",
-              [
-                "coalesce",
-                [
-                  "get",
-                  "route_1_ref"
-                ],
-                [
-                  "get",
-                  "ref"
-                ],
-                ""
-              ]
-            ],
-            10,
-            3,
-            9,
-            4,
-            8
-          ],
-          [
             "case",
             [
               ">=",
@@ -8403,12 +8542,81 @@
         "icon-image": [
           "match",
           [
-            "coalesce",
+            "match",
             [
-              "get",
-              "route_1_network"
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
             ],
-            ""
+            [
+              "CA:ON:primary:Toll|QEW",
+              "CA:ON:primary|QEW",
+              "CA:YT|11",
+              "CA:YT|2",
+              "CA:YT|3",
+              "CA:YT|5",
+              "CA:YT|6",
+              "GLCT:Loop|LMCT",
+              "GLCT|LECT",
+              "GLCT|LHCT",
+              "GLCT|LMCT",
+              "GLCT|LSCT",
+              "US:AR|980",
+              "US:GA|515",
+              "US:GA|520",
+              "US:MI|185"
+            ],
+            [
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "route_1_network"
+              ],
+              ""
+            ]
           ],
           "AU:QLD:MR",
           [
@@ -8441,6 +8649,8 @@
           [
             "CA:NB:secondary",
             "CA:BC",
+            "CA:YT|11",
+            "CA:YT|5",
             "US:CA:San_Francisco:49_Mile_Scenic_Drive",
             "US:CO:NW",
             "US:KY:AA",
@@ -8562,6 +8772,7 @@
           ],
           [
             "CA:ON:private_toll",
+            "US:GA|515",
             "US:MS:Scenic",
             "US:SC",
             "US:SC:Alternate",
@@ -8922,6 +9133,30 @@
             6,
             "shield_rect_6-af87ac"
           ],
+          "US:MI|185",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            "shield_diamond_2-6c439c",
+            3,
+            "shield_diamond_3-bb2f96",
+            4,
+            "shield_diamond_4-70fe63"
+          ],
           "US:MN:Hennepin:Park_Access",
           [
             "step",
@@ -9006,7 +9241,11 @@
             6,
             "shield_rect_6-1f4dd9"
           ],
-          "US:OH:TUS:Salem",
+          [
+            "US:OH:TUS:Salem",
+            "CA:ON:primary:Toll|QEW",
+            "CA:ON:primary|QEW"
+          ],
           [
             "step",
             [
@@ -9180,8 +9419,8 @@
             "shield_escutcheon_4-148dbb"
           ],
           [
-            "KR:national",
-            "US:GU"
+            "CA:YT|2",
+            "CA:YT|3"
           ],
           [
             "step",
@@ -9200,15 +9439,46 @@
                 ""
               ]
             ],
-            "shield_pill_2-23b967",
+            "shield_rect_2-58e67e",
             3,
-            "shield_pill_3-51f27a",
+            "shield_rect_3-4d066c",
             4,
-            "shield_pill_4-b3330f",
+            "shield_rect_4-a3391c",
             5,
-            "shield_pill_5-7a42c4",
+            "shield_rect_5-c0a107",
             6,
-            "shield_pill_6-f9aab0"
+            "shield_rect_6-5171f6"
+          ],
+          [
+            "GLCT:Loop|LMCT",
+            "GLCT|LMCT"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            "shield_rect_2-2e57c2",
+            3,
+            "shield_rect_3-389184",
+            4,
+            "shield_rect_4-34bbd4",
+            5,
+            "shield_rect_5-7f6b26",
+            6,
+            "shield_rect_6-b16665"
           ],
           [
             "MY:expressway",
@@ -9438,6 +9708,9 @@
             "CL:national",
             "CL:regional",
             "EC:secundaria",
+            "GLCT|LECT",
+            "GLCT|LHCT",
+            "GLCT|LSCT",
             "IQ:national",
             "JP:E",
             "PK:motorway",
@@ -9674,6 +9947,38 @@
             "shield_rect_6-a2efde"
           ],
           [
+            "KR:national",
+            "US:AR|980",
+            "US:GU"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            "shield_pill_2-23b967",
+            3,
+            "shield_pill_3-51f27a",
+            4,
+            "shield_pill_4-b3330f",
+            5,
+            "shield_pill_5-7a42c4",
+            6,
+            "shield_pill_6-f9aab0"
+          ],
+          [
             "US:AS",
             "US:CA",
             "US:CA:Business"
@@ -9741,6 +10046,7 @@
             "US:SD",
             "US:SD:Business",
             "US:SD:Truck",
+            "US:GA|520",
             "US:VT",
             "US:VT:Alternate",
             "US:VT:Truck"
@@ -9981,6 +10287,7 @@
             "US:OH:HOC:Falls",
             "CA:transcanada",
             "CA:SK:secondary",
+            "CA:YT|6",
             "US:AZ:Scenic",
             "US:MD:Business",
             "US:OH:ASD",
@@ -10793,23 +11100,95 @@
         "text-color": [
           "match",
           [
-            "coalesce",
+            "match",
             [
-              "get",
-              "route_1_network"
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
             ],
-            ""
+            [
+              "CA:ON:primary:Toll|QEW",
+              "CA:ON:primary|QEW",
+              "CA:YT|11",
+              "CA:YT|2",
+              "CA:YT|3",
+              "CA:YT|5",
+              "CA:YT|6",
+              "GLCT:Loop|LMCT",
+              "GLCT|LECT",
+              "GLCT|LHCT",
+              "GLCT|LMCT",
+              "GLCT|LSCT",
+              "US:AR|980",
+              "US:GA|515",
+              "US:GA|520",
+              "US:MI|185"
+            ],
+            [
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "route_1_network"
+              ],
+              ""
+            ]
           ],
           [
             "AU:QLD:MR",
             "CA:ON:Simcoe",
             "OM:A-road",
+            "CA:ON:primary:Toll|QEW",
+            "CA:ON:primary|QEW",
             "KR:27:Gunwi",
             "KR:42:Hongcheon",
             "KR:45:Gochang",
             "KR:45:Wanju",
             "KR:48:Namhae",
             "KR:local",
+            "US:GA|515",
             "US:MS:Scenic",
             "US:SC",
             "US:SC:Alternate",
@@ -10817,6 +11196,8 @@
             "US:SC:Connector",
             "US:SC:Truck",
             "CA:BC",
+            "CA:YT|11",
+            "CA:YT|5",
             "US:CA:San_Francisco:49_Mile_Scenic_Drive",
             "US:CO:NW",
             "US:KY:AA",
@@ -11244,6 +11625,7 @@
             "MA:RN",
             "NZ:SH",
             "TW:expressway",
+            "US:MI|185",
             "US:MN:Hennepin:Park_Access",
             "US:TX:Fort_Bend:FBCTRA",
             "UY",
@@ -11253,8 +11635,8 @@
             "AH",
             "CA:NS:H",
             "US:PR:primary",
-            "KR:national",
-            "US:GU",
+            "GLCT:Loop|LMCT",
+            "GLCT|LMCT",
             "US:MN",
             "US:MN:Truck",
             "US:NJ:Sussex:NPS",
@@ -11262,6 +11644,9 @@
             "CA:ON:Grey",
             "CA:ON:Hamilton",
             "CA:ON:Niagara",
+            "KR:national",
+            "US:AR|980",
+            "US:GU",
             "US:AS",
             "US:CA",
             "US:CA:Business",
@@ -11444,6 +11829,9 @@
             "CL:national",
             "CL:regional",
             "EC:secundaria",
+            "GLCT|LECT",
+            "GLCT|LHCT",
+            "GLCT|LSCT",
             "IQ:national",
             "JP:E",
             "PK:motorway",
@@ -11615,17 +12003,24 @@
           ],
           "#ffffff",
           [
+            "CA:YT|2",
+            "CA:YT|3"
+          ],
+          "#ce9d00",
+          [
             "US:OH:ODNR",
             "US:TX:Recreational",
             "US:US:Historic"
           ],
           "#693f23",
           [
+            "US:GA|520",
             "US:VT",
             "US:VT:Alternate",
             "US:VT:Truck",
             "CA:transcanada",
             "CA:SK:secondary",
+            "CA:YT|6",
             "US:AZ:Scenic",
             "US:MD:Business",
             "US:OH:ASD",

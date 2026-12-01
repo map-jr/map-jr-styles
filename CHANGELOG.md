@@ -28,6 +28,12 @@ map increases the second number, and a fix increases the third. See [Release](RE
   with a point down (Argentina, Uruguay, the Philippines), a trapezoid (the regional roads of Ontario, Nebraska),
   an escutcheon (Virginia, Puerto Rico, Nova Scotia, Hong Kong) and a fishhead (the state routes of Australia, the
   state highways of New Zealand), in place of the rounded rectangle.
+- A route number that OSM Americana draws in another way than the rest of its network has that look
+  (`overrideByRef`): the QEW of Ontario is blue on yellow, each lake of the Great Lakes Circle Tour has its logo,
+  Michigan 185 is a brown diamond, Arkansas 980 and Georgia 515 and 520 have the colors of their signs, and five
+  routes of the Yukon theirs. `shields/networks.json` has each as a network of its own, `<network>|<ref>`, and each
+  `match` of the shield layer is on that name where a road has such a number. (Not the belts of Pittsburgh and the
+  routes of Branson, which Americana draws with functions of its own.)
 - A playground has the slide of Pinhead (`slide`) in place of the person on a swing.
 - The name of a minor peak and of a pass is 0.6 em below its icon, as that of a major peak, in place of 1 em.
 - The train in the white disc of a metro badge is larger: 10.8 pixels in place of 9.6.

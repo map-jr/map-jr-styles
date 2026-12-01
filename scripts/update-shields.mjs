@@ -86,11 +86,20 @@ function look(network, def) {
     return {shape: /^US:[A-Z]{2}$/.test(network) ? 'pill' : 'rect', background, border, text};
 }
 
+/**
+ * The networks, and a network of its own for each route number that Americana draws in another way
+ * (`overrideByRef`): `<network>|<ref>`, with the definition of the network and what the number changes in it, as
+ * the QEW of CA:ON:primary is blue and yellow, and each lake of GLCT has its own logo. The style chooses such an entry
+ * for a road of the network with the number. (Left out: a route drawn by a function of Americana's own, the belts of
+ * Pittsburgh and the routes of Branson.)
+ */
+const CUSTOM = ['paBelt', 'branson'];
+const entries = Object.entries(defs.networks).filter(([network]) => network !== 'default').flatMap(([network, {overrideByRef, ...def}]) => [[network, def, network],
+    ...Object.entries(overrideByRef ?? {}).map(([ref, o]) => [`${network}|${ref}`, {...def, ...o}, network]).filter(([, d]) => !CUSTOM.includes(d.shapeBlank?.drawFunc))]);
 const looks = new Map(), variants = {};
 let skipped = 0;
-for (const [network, def] of Object.entries(defs.networks)) {
-    if (network === 'default') continue;
-    const v = look(network, def), local = network.split(':').length > 2;
+for (const [network, def, of] of entries) {
+    const v = look(of, def), local = of.split(':').length > 2;
     if (!v || !/^#[0-9a-f]{6}$/i.test(v.background + '')) { skipped++; continue; }
     if (local && (def.shapeBlank?.drawFunc === 'pentagon' || v.background === '#ffffff' && v.border === '#000000')) { skipped++; continue; }
     const key = JSON.stringify(v);
@@ -148,7 +157,7 @@ async function file(name, lighten, darken, [dx, dy] = [0, 0], padding, halo) {
 // networks, which a style would name for a shape that is little more than a plate. (The shield with a crossbar of
 // the states of Mexico and of the departments of Peru is kept: it is one shape for 54 networks.)
 const PLAIN = [[/^KR:/, /^shield_kr_municipal/], [/^VE:/, /^shield_ve_t/], [/^NL:/, /^shield_nl_city/]];
-for (const [network, def] of Object.entries(defs.networks)) {
+for (const [network, def] of entries) {
     if (!def.spriteBlank || PLAIN.some(([of, sprite]) => of.test(network) && sprite.test([def.spriteBlank].flat()[0]))) continue;
     // (The box of the number is the image less its padding. A logo has no number.)
     const p = def.padding ?? {}, offset = def.notext ? [0, 0] : [((p.left ?? 0) - (p.right ?? 0)) / 2, ((p.top ?? 0) - (p.bottom ?? 0)) / 2].map(v => Math.abs(v) >= 1 ? Math.round(v) : 0);

@@ -45,13 +45,16 @@ test('the relief and the peaks of Elevation and of Elevation · radar follow the
 const DARK = ['==', ['global-state', 'color-scheme'], 'dark'];
 const forNetwork = (v, network) => { if (!Array.isArray(v) || v[0] !== 'match') return v; const at = v.findIndex((x, i) => i > 1 && i % 2 === 0 && i < v.length - 1 && [x].flat().includes(network)); return at < 0 ? v.at(-1) : v[at + 1]; };
 
+// The input of each `match` of the shield layer: the network, or `<network>|<ref>` where the number has a look of its own.
+const ROUTE = ['coalesce', ['get', 'route_1_network'], ''], NUMBERED = ['concat', ROUTE, '|', ['coalesce', ['get', 'route_1_ref'], ['get', 'ref'], '']];
+const isKey = v => v[0] === 'match' && JSON.stringify(v[1]) === JSON.stringify(NUMBERED) && v[2].includes('CA:ON:primary|QEW') && JSON.stringify(v.slice(3)) === JSON.stringify([NUMBERED, ROUTE]);
 // The length of the number of a shield, which the image has as the variable `n`.
 const LENGTH = ['length', ['coalesce', ['get', 'route_1_ref'], ['get', 'ref'], '']];
 /** The image of the shield layer for a network: `{art, plate, prefix, most, ...params}`. */
 function shield(style, network) {
     const image = style.layers.find(l => l.id === 'road_shield').layout['icon-image'];
     assert.deepEqual(image.slice(0, 3), ['let', 'n', LENGTH]);
-    assert.deepEqual(image[3].slice(0, 2), ['match', ['coalesce', ['get', 'route_1_network'], '']]);
+    assert.ok(image[3][0] === 'match' && isKey(image[3][1]));
     const arm = forNetwork(image[3], network), [art, plate] = arm[0] === 'coalesce' ? arm.slice(1) : arm[1]?.[0] === 'concat' ? [undefined, arm] : [arm];
     const [, [, prefix, size], {params} = {}] = plate ?? [0, []];
     return {art: art?.[1], prefix, most: size?.[1][2], ...params};
@@ -109,6 +112,12 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
     assert.deepEqual([look('US:KS').art[2], look('US:KS').background], ['artwork_us_ks_2', '#ffcd00']);
     assert.equal(forNetwork(paint['text-color'], 'US:CA'), '#ffffff');
     assert.equal(forNetwork(paint['text-color'], 'US:KS'), '#000000');
+    // A route number that Americana draws in another way has a look of its own, as `<network>|<ref>`: the QEW is
+    // blue on yellow, Michigan 185 a brown diamond, and each lake of the Great Lakes Circle Tour has its logo.
+    assert.equal(look('CA:ON:primary|QEW').art, 'artwork_ca_on_primary-003f87-ffcd00.o0_2');
+    assert.equal(forNetwork(paint['text-color'], 'CA:ON:primary|QEW'), '#003f87');
+    assert.deepEqual([look('US:MI|185').prefix, look('US:MI|185').background], ['shield_diamond_', '#693f23']);
+    assert.equal(look('GLCT|LMCT').art, 'artwork_glct_lmct-006747-ffffff');
     // A network that is not listed with a plate of its own has a white sign after its artwork.
     assert.deepEqual(look('CA:ON:primary'), {art: 'artwork_ca_on_primary.o0_2', prefix: 'shield_rect_', most: 6, background: '#ffffff', border: '#000000', shade: 'rgba(0,0,0,0)'});
     // (The states of Mexico and the departments of Peru have their shield with a crossbar. The plain white shapes

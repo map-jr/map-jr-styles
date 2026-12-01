@@ -8703,13 +8703,92 @@
         "text-field": [
           "match",
           [
-            "coalesce",
+            "match",
             [
-              "get",
-              "route_1_network"
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
             ],
-            ""
+            [
+              "CA:ON:primary:Toll|QEW",
+              "CA:ON:primary|QEW",
+              "CA:YT|11",
+              "CA:YT|2",
+              "CA:YT|3",
+              "CA:YT|5",
+              "CA:YT|6",
+              "GLCT:Loop|LMCT",
+              "GLCT|LECT",
+              "GLCT|LHCT",
+              "GLCT|LMCT",
+              "GLCT|LSCT",
+              "US:AR|980",
+              "US:GA|515",
+              "US:GA|520",
+              "US:MI|185"
+            ],
+            [
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "route_1_network"
+              ],
+              ""
+            ]
           ],
+          "GLCT:Loop|LMCT",
+          "",
+          "GLCT|LECT",
+          "",
+          "GLCT|LHCT",
+          "",
+          "GLCT|LMCT",
+          "",
+          "GLCT|LSCT",
+          "",
           "NZ:Touring:AH",
           "",
           "NZ:Touring:PCH",
@@ -8799,12 +8878,81 @@
         "text-offset": [
           "match",
           [
-            "coalesce",
+            "match",
             [
-              "get",
-              "route_1_network"
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
             ],
-            ""
+            [
+              "CA:ON:primary:Toll|QEW",
+              "CA:ON:primary|QEW",
+              "CA:YT|11",
+              "CA:YT|2",
+              "CA:YT|3",
+              "CA:YT|5",
+              "CA:YT|6",
+              "GLCT:Loop|LMCT",
+              "GLCT|LECT",
+              "GLCT|LHCT",
+              "GLCT|LMCT",
+              "GLCT|LSCT",
+              "US:AR|980",
+              "US:GA|515",
+              "US:GA|520",
+              "US:MI|185"
+            ],
+            [
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "route_1_network"
+              ],
+              ""
+            ]
           ],
           "CA:ON:Halton",
           [
@@ -8985,12 +9133,81 @@
         "text-size": [
           "match",
           [
-            "coalesce",
+            "match",
             [
-              "get",
-              "route_1_network"
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
             ],
-            ""
+            [
+              "CA:ON:primary:Toll|QEW",
+              "CA:ON:primary|QEW",
+              "CA:YT|11",
+              "CA:YT|2",
+              "CA:YT|3",
+              "CA:YT|5",
+              "CA:YT|6",
+              "GLCT:Loop|LMCT",
+              "GLCT|LECT",
+              "GLCT|LHCT",
+              "GLCT|LMCT",
+              "GLCT|LSCT",
+              "US:AR|980",
+              "US:GA|515",
+              "US:GA|520",
+              "US:MI|185"
+            ],
+            [
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "route_1_network"
+              ],
+              ""
+            ]
           ],
           "BO:fundamental",
           [
@@ -9818,6 +10035,32 @@
             5,
             6
           ],
+          "US:AR|980",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
           "US:AS",
           [
             "step",
@@ -9988,6 +10231,58 @@
             4,
             6
           ],
+          "US:GA|515",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          "US:GA|520",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
           "US:GU",
           [
             "step",
@@ -10065,6 +10360,30 @@
             6.5,
             6,
             6
+          ],
+          "US:MI|185",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9,
+            4,
+            8
           ],
           "US:MN:Business",
           [
@@ -10724,6 +11043,35 @@
             9.5,
             4,
             7.5,
+            5,
+            6
+          ],
+          [
+            "CA:ON:primary:Toll|QEW",
+            "CA:ON:primary|QEW"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            8.5,
+            4,
+            6.5,
             5,
             6
           ],
@@ -11959,12 +12307,81 @@
           [
             "match",
             [
-              "coalesce",
+              "match",
               [
-                "get",
-                "route_1_network"
+                "concat",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "route_1_network"
+                  ],
+                  ""
+                ],
+                "|",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "route_1_ref"
+                  ],
+                  [
+                    "get",
+                    "ref"
+                  ],
+                  ""
+                ]
               ],
-              ""
+              [
+                "CA:ON:primary:Toll|QEW",
+                "CA:ON:primary|QEW",
+                "CA:YT|11",
+                "CA:YT|2",
+                "CA:YT|3",
+                "CA:YT|5",
+                "CA:YT|6",
+                "GLCT:Loop|LMCT",
+                "GLCT|LECT",
+                "GLCT|LHCT",
+                "GLCT|LMCT",
+                "GLCT|LSCT",
+                "US:AR|980",
+                "US:GA|515",
+                "US:GA|520",
+                "US:MI|185"
+              ],
+              [
+                "concat",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "route_1_network"
+                  ],
+                  ""
+                ],
+                "|",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "route_1_ref"
+                  ],
+                  [
+                    "get",
+                    "ref"
+                  ],
+                  ""
+                ]
+              ],
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ]
             ],
             "AU:QLD:MR",
             [
@@ -12698,6 +13115,36 @@
                 }
               }
             ],
+            "CA:YT|6",
+            [
+              "image",
+              [
+                "concat",
+                "shield_rect_",
+                [
+                  "to-string",
+                  [
+                    "min",
+                    [
+                      "max",
+                      [
+                        "var",
+                        "n"
+                      ],
+                      2
+                    ],
+                    6
+                  ]
+                ]
+              ],
+              {
+                "params": {
+                  "background": "#ffffff",
+                  "border": "#006747",
+                  "shade": "rgba(0,0,0,0)"
+                }
+              }
+            ],
             "CA:transcanada",
             [
               "coalesce",
@@ -12961,6 +13408,31 @@
                   }
                 }
               ]
+            ],
+            "GLCT:Loop|LMCT",
+            [
+              "image",
+              "artwork_glct_lmct-693f23-ffffff"
+            ],
+            "GLCT|LECT",
+            [
+              "image",
+              "artwork_glct_lect"
+            ],
+            "GLCT|LHCT",
+            [
+              "image",
+              "artwork_glct_lhct"
+            ],
+            "GLCT|LMCT",
+            [
+              "image",
+              "artwork_glct_lmct-006747-ffffff"
+            ],
+            "GLCT|LSCT",
+            [
+              "image",
+              "artwork_glct_lsct"
             ],
             "HK",
             [
@@ -13791,6 +14263,52 @@
                 }
               ]
             ],
+            "US:AR|980",
+            [
+              "coalesce",
+              [
+                "image",
+                [
+                  "step",
+                  [
+                    "var",
+                    "n"
+                  ],
+                  "artwork_us_ar_2-ffffff-003f87",
+                  3,
+                  "artwork_us_ar_3-ffffff-003f87"
+                ]
+              ],
+              [
+                "image",
+                [
+                  "concat",
+                  "shield_pill_",
+                  [
+                    "to-string",
+                    [
+                      "min",
+                      [
+                        "max",
+                        [
+                          "var",
+                          "n"
+                        ],
+                        2
+                      ],
+                      6
+                    ]
+                  ]
+                ],
+                {
+                  "params": {
+                    "background": "#003f87",
+                    "border": "#ffffff",
+                    "shade": "rgba(0,0,0,0.3)"
+                  }
+                }
+              ]
+            ],
             "US:AS",
             [
               "coalesce",
@@ -14089,6 +14607,98 @@
                 }
               ]
             ],
+            "US:GA|515",
+            [
+              "coalesce",
+              [
+                "image",
+                [
+                  "step",
+                  [
+                    "var",
+                    "n"
+                  ],
+                  "artwork_us_ga_2-003f87-ffffff",
+                  3,
+                  "artwork_us_ga_3-003f87-ffffff"
+                ]
+              ],
+              [
+                "image",
+                [
+                  "concat",
+                  "shield_pill_",
+                  [
+                    "to-string",
+                    [
+                      "min",
+                      [
+                        "max",
+                        [
+                          "var",
+                          "n"
+                        ],
+                        2
+                      ],
+                      6
+                    ]
+                  ]
+                ],
+                {
+                  "params": {
+                    "background": "#ffffff",
+                    "border": "#003f87",
+                    "shade": "rgba(0,0,0,0)"
+                  }
+                }
+              ]
+            ],
+            "US:GA|520",
+            [
+              "coalesce",
+              [
+                "image",
+                [
+                  "step",
+                  [
+                    "var",
+                    "n"
+                  ],
+                  "artwork_us_ga_2-006747-ffffff",
+                  3,
+                  "artwork_us_ga_3-006747-ffffff"
+                ]
+              ],
+              [
+                "image",
+                [
+                  "concat",
+                  "shield_pill_",
+                  [
+                    "to-string",
+                    [
+                      "min",
+                      [
+                        "max",
+                        [
+                          "var",
+                          "n"
+                        ],
+                        2
+                      ],
+                      6
+                    ]
+                  ]
+                ],
+                {
+                  "params": {
+                    "background": "#ffffff",
+                    "border": "#006747",
+                    "shade": "rgba(0,0,0,0)"
+                  }
+                }
+              ]
+            ],
             "US:GU",
             [
               "coalesce",
@@ -14246,6 +14856,36 @@
             [
               "image",
               "artwork_us_me_turnpike"
+            ],
+            "US:MI|185",
+            [
+              "image",
+              [
+                "concat",
+                "shield_diamond_",
+                [
+                  "to-string",
+                  [
+                    "min",
+                    [
+                      "max",
+                      [
+                        "var",
+                        "n"
+                      ],
+                      2
+                    ],
+                    4
+                  ]
+                ]
+              ],
+              {
+                "params": {
+                  "background": "#693f23",
+                  "border": "#ffffff",
+                  "shade": "rgba(0,0,0,0.3)"
+                }
+              }
             ],
             "US:MN:Business",
             [
@@ -15053,36 +15693,6 @@
                 }
               ]
             ],
-            "US:TX:Andrews:Andrews:Loop",
-            [
-              "image",
-              [
-                "concat",
-                "shield_rect_",
-                [
-                  "to-string",
-                  [
-                    "min",
-                    [
-                      "max",
-                      [
-                        "var",
-                        "n"
-                      ],
-                      2
-                    ],
-                    6
-                  ]
-                ]
-              ],
-              {
-                "params": {
-                  "background": "#ffffff",
-                  "border": "#003f87",
-                  "shade": "rgba(0,0,0,0)"
-                }
-              }
-            ],
             "US:TX:Fort_Bend:FBCTRA",
             [
               "coalesce",
@@ -15683,6 +16293,79 @@
                 "params": {
                   "background": "#003f87",
                   "border": "#ffffff",
+                  "shade": "rgba(0,0,0,0.3)"
+                }
+              }
+            ],
+            [
+              "CA:ON:primary:Toll|QEW",
+              "CA:ON:primary|QEW"
+            ],
+            [
+              "coalesce",
+              [
+                "image",
+                "artwork_ca_on_primary-003f87-ffcd00.o0_2"
+              ],
+              [
+                "image",
+                [
+                  "concat",
+                  "shield_rect_",
+                  [
+                    "to-string",
+                    [
+                      "min",
+                      [
+                        "max",
+                        [
+                          "var",
+                          "n"
+                        ],
+                        2
+                      ],
+                      6
+                    ]
+                  ]
+                ],
+                {
+                  "params": {
+                    "background": "#ffcd00",
+                    "border": "#003f87",
+                    "shade": "rgba(0,0,0,0)"
+                  }
+                }
+              ]
+            ],
+            [
+              "CA:YT|2",
+              "CA:YT|3"
+            ],
+            [
+              "image",
+              [
+                "concat",
+                "shield_rect_",
+                [
+                  "to-string",
+                  [
+                    "min",
+                    [
+                      "max",
+                      [
+                        "var",
+                        "n"
+                      ],
+                      2
+                    ],
+                    6
+                  ]
+                ]
+              ],
+              {
+                "params": {
+                  "background": "#ffffff",
+                  "border": "#ce9d00",
                   "shade": "rgba(0,0,0,0.3)"
                 }
               }
@@ -16470,6 +17153,40 @@
                   "background": "#003f87",
                   "border": "#ffffff",
                   "shade": "rgba(0,0,0,0.3)"
+                }
+              }
+            ],
+            [
+              "CA:YT|11",
+              "CA:YT|5",
+              "US:TX:Andrews:Andrews:Loop"
+            ],
+            [
+              "image",
+              [
+                "concat",
+                "shield_rect_",
+                [
+                  "to-string",
+                  [
+                    "min",
+                    [
+                      "max",
+                      [
+                        "var",
+                        "n"
+                      ],
+                      2
+                    ],
+                    6
+                  ]
+                ]
+              ],
+              {
+                "params": {
+                  "background": "#ffffff",
+                  "border": "#003f87",
+                  "shade": "rgba(0,0,0,0)"
                 }
               }
             ],
@@ -18848,12 +19565,81 @@
         "text-color": [
           "match",
           [
-            "coalesce",
+            "match",
             [
-              "get",
-              "route_1_network"
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
             ],
-            ""
+            [
+              "CA:ON:primary:Toll|QEW",
+              "CA:ON:primary|QEW",
+              "CA:YT|11",
+              "CA:YT|2",
+              "CA:YT|3",
+              "CA:YT|5",
+              "CA:YT|6",
+              "GLCT:Loop|LMCT",
+              "GLCT|LECT",
+              "GLCT|LHCT",
+              "GLCT|LMCT",
+              "GLCT|LSCT",
+              "US:AR|980",
+              "US:GA|515",
+              "US:GA|520",
+              "US:MI|185"
+            ],
+            [
+              "concat",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_network"
+                ],
+                ""
+              ],
+              "|",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "route_1_network"
+              ],
+              ""
+            ]
           ],
           "AU:QLD:MR",
           "#003f87",
@@ -18897,6 +19683,8 @@
           "#006747",
           "CA:YT",
           "#bf2033",
+          "CA:YT|6",
+          "#006747",
           "CA:transcanada",
           "#006747",
           "CL:national",
@@ -18908,6 +19696,16 @@
           "EC:primaria",
           "#ffffff",
           "EC:secundaria",
+          "#ffffff",
+          "GLCT:Loop|LMCT",
+          "#ffffff",
+          "GLCT|LECT",
+          "#ffffff",
+          "GLCT|LHCT",
+          "#ffffff",
+          "GLCT|LMCT",
+          "#ffffff",
+          "GLCT|LSCT",
           "#ffffff",
           "HK",
           "#000000",
@@ -18967,6 +19765,8 @@
           "#000000",
           "US:AR",
           "#000000",
+          "US:AR|980",
+          "#ffffff",
           "US:AS",
           "#ffffff",
           "US:AZ:Indian",
@@ -18989,6 +19789,10 @@
           "#ffffff",
           "US:FL:Toll",
           "#000000",
+          "US:GA|515",
+          "#003f87",
+          "US:GA|520",
+          "#006747",
           "US:GU",
           "#ffffff",
           "US:HI",
@@ -18998,6 +19802,8 @@
           "US:MD:Business",
           "#006747",
           "US:ME:Turnpike",
+          "#ffffff",
+          "US:MI|185",
           "#ffffff",
           "US:MN:Business",
           "#ffffff",
@@ -19053,8 +19859,6 @@
           "#ffffff",
           "US:SD:Custer:CSP",
           "#000000",
-          "US:TX:Andrews:Andrews:Loop",
-          "#003f87",
           "US:TX:Fort_Bend:FBCTRA",
           "#ffffff",
           "US:TX:Recreational",
@@ -19107,6 +19911,16 @@
             "US:PR:primary"
           ],
           "#ffffff",
+          [
+            "CA:ON:primary:Toll|QEW",
+            "CA:ON:primary|QEW"
+          ],
+          "#003f87",
+          [
+            "CA:YT|2",
+            "CA:YT|3"
+          ],
+          "#ce9d00",
           [
             "ID:national",
             "ID:toll"
@@ -19209,6 +20023,12 @@
             "CA:ON:Niagara"
           ],
           "#ffffff",
+          [
+            "CA:YT|11",
+            "CA:YT|5",
+            "US:TX:Andrews:Andrews:Loop"
+          ],
+          "#003f87",
           [
             "CY:B",
             "CY:E",
@@ -22033,6 +22853,7 @@
       "artwork_ca_nb-003f87-ffffff": "https://styles.map-jr.org/1/shields/ca_nb-003f87-ffffff.svg",
       "artwork_ca_nb-006747-ffffff": "https://styles.map-jr.org/1/shields/ca_nb-006747-ffffff.svg",
       "artwork_ca_nt.o0_3": "https://styles.map-jr.org/1/shields/ca_nt.o0_3.svg",
+      "artwork_ca_on_primary-003f87-ffcd00.o0_2": "https://styles.map-jr.org/1/shields/ca_on_primary-003f87-ffcd00.o0_2.svg",
       "artwork_ca_on_primary-ffffff-003f87.o0_2": "https://styles.map-jr.org/1/shields/ca_on_primary-ffffff-003f87.o0_2.svg",
       "artwork_ca_on_primary.o0_2": "https://styles.map-jr.org/1/shields/ca_on_primary.o0_2.svg",
       "artwork_ca_on_toronto": "https://styles.map-jr.org/1/shields/ca_on_toronto.svg",
@@ -22056,6 +22877,11 @@
       "artwork_ec_secundaria_4": "https://styles.map-jr.org/1/shields/ec_secundaria_4.svg",
       "artwork_escutcheon_crossbar_2": "https://styles.map-jr.org/1/shields/escutcheon_crossbar_2.svg",
       "artwork_escutcheon_crossbar_3": "https://styles.map-jr.org/1/shields/escutcheon_crossbar_3.svg",
+      "artwork_glct_lect": "https://styles.map-jr.org/1/shields/glct_lect.svg",
+      "artwork_glct_lhct": "https://styles.map-jr.org/1/shields/glct_lhct.svg",
+      "artwork_glct_lmct-006747-ffffff": "https://styles.map-jr.org/1/shields/glct_lmct-006747-ffffff.svg",
+      "artwork_glct_lmct-693f23-ffffff": "https://styles.map-jr.org/1/shields/glct_lmct-693f23-ffffff.svg",
+      "artwork_glct_lsct": "https://styles.map-jr.org/1/shields/glct_lsct.svg",
       "artwork_id_national.o0_1": "https://styles.map-jr.org/1/shields/id_national.o0_1.svg",
       "artwork_in_nh_2.o0_-2": "https://styles.map-jr.org/1/shields/in_nh_2.o0_-2.svg",
       "artwork_in_nh_3.o0_-2": "https://styles.map-jr.org/1/shields/in_nh_3.o0_-2.svg",
@@ -22095,7 +22921,9 @@
       "artwork_us_al_foley": "https://styles.map-jr.org/1/shields/us_al_foley.svg",
       "artwork_us_aots": "https://styles.map-jr.org/1/shields/us_aots.svg",
       "artwork_us_ar_2": "https://styles.map-jr.org/1/shields/us_ar_2.svg",
+      "artwork_us_ar_2-ffffff-003f87": "https://styles.map-jr.org/1/shields/us_ar_2-ffffff-003f87.svg",
       "artwork_us_ar_3": "https://styles.map-jr.org/1/shields/us_ar_3.svg",
+      "artwork_us_ar_3-ffffff-003f87": "https://styles.map-jr.org/1/shields/us_ar_3-ffffff-003f87.svg",
       "artwork_us_as.o0_4": "https://styles.map-jr.org/1/shields/us_as.o0_4.svg",
       "artwork_us_az_2": "https://styles.map-jr.org/1/shields/us_az_2.svg",
       "artwork_us_az_3": "https://styles.map-jr.org/1/shields/us_az_3.svg",
@@ -22115,7 +22943,11 @@
       "artwork_us_fl_3.o-1_1": "https://styles.map-jr.org/1/shields/us_fl_3.o-1_1.svg",
       "artwork_us_fl_toll.o-1_2": "https://styles.map-jr.org/1/shields/us_fl_toll.o-1_2.svg",
       "artwork_us_ga_2": "https://styles.map-jr.org/1/shields/us_ga_2.svg",
+      "artwork_us_ga_2-003f87-ffffff": "https://styles.map-jr.org/1/shields/us_ga_2-003f87-ffffff.svg",
+      "artwork_us_ga_2-006747-ffffff": "https://styles.map-jr.org/1/shields/us_ga_2-006747-ffffff.svg",
       "artwork_us_ga_3": "https://styles.map-jr.org/1/shields/us_ga_3.svg",
+      "artwork_us_ga_3-003f87-ffffff": "https://styles.map-jr.org/1/shields/us_ga_3-003f87-ffffff.svg",
+      "artwork_us_ga_3-006747-ffffff": "https://styles.map-jr.org/1/shields/us_ga_3-006747-ffffff.svg",
       "artwork_us_gu_2": "https://styles.map-jr.org/1/shields/us_gu_2.svg",
       "artwork_us_gu_3": "https://styles.map-jr.org/1/shields/us_gu_3.svg",
       "artwork_us_id_2.o2_-4": "https://styles.map-jr.org/1/shields/us_id_2.o2_-4.svg",
