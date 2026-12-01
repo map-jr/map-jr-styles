@@ -4,6 +4,31 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.3.0 (unreleased)
+
+- Road shields are drawn again. A shield no longer stretches around its number: each shape is drawn for each number
+  of characters (`shield_us_interstate_2`, `shield_us_interstate_3`), and the number is set in the middle of it, so
+  the number of an Interstate or US Highway shield sits where it belongs and a number of 3 characters has a wider
+  shield. The Interstate shield has a larger crown and a full blue field, and the US Highway shield has the outline of
+  the sign: three points along the top, a slanted edge to each shoulder, and a waist under it. Each shield has a
+  slight gradient, and a thin shade around a white outline, which keeps it visible on the light map.
+- A sign keeps its colors in the dark scheme: a US Highway shield, a US state route and each other black number on a
+  white sign are white in dark too. Only the neutral plate of a network that is not listed follows the scheme, and in
+  light it has a grey outline in place of a black one.
+- POI icons are badges: a white glyph on a disc in the color of its category (food, shops, leisure, lodging, outdoors,
+  health, education, worship, services, transport), with a gradient and a darker rim, the same in light and dark.
+  Public transport has a rounded square. The icon of an airport label is the badge too. See
+  [POI badges](README.md#how-it-is-made).
+- Elevation: the global state `relief` (`true` by default) switches off the hillshade and the labels of peaks, as in
+  Elevation · radar. With `relief` false and `terrain: null`, a map of Elevation is Elevation · zero and loads no
+  elevation tiles.
+- Elevation and Elevation · zero: the shaded relief of Natural Earth is brighter in dark (`raster-brightness-max` 0.7)
+  and has no `raster-saturation` and no `raster-brightness-min`; the ice of the land cover has its light color in
+  dark too; the dashed outline of parks is gone (the layer `park_outline` is removed).
+- Elevation · radar: the water is `#d8dae2` in light and `#333e49` in dark.
+- MapLibre styles: the sprite has 234 images in place of 293 (75 KB at 1x, 213 KB at 2x), because a badge and a sign
+  have one image for both color schemes.
+
 ## 1.2.1 (2026-11-25)
 
 - `https://styles.map-jr.org/data/natural-earth-5.1.2.pmtiles`: a PMTiles archive of the countries and the states and

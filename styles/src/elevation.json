@@ -67,19 +67,6 @@
             ]
           ]
         },
-        "raster-saturation": [
-          "case",
-          [
-            "==",
-            [
-              "global-state",
-              "color-scheme"
-            ],
-            "dark"
-          ],
-          -0.65,
-          0
-        ],
         "raster-contrast": 0.3,
         "raster-brightness-max": [
           "case",
@@ -91,7 +78,7 @@
             ],
             "dark"
           ],
-          0.25,
+          0.7,
           1
         ]
       }
@@ -140,43 +127,6 @@
           "#203b35",
           "rgba(95, 208, 100, 1)"
         ]
-      }
-    },
-    {
-      "id": "park_outline",
-      "type": "line",
-      "source": "openmaptiles",
-      "source-layer": "park",
-      "paint": {
-        "line-dasharray": [
-          1,
-          1.5
-        ],
-        "line-color": [
-          "case",
-          [
-            "==",
-            [
-              "global-state",
-              "color-scheme"
-            ],
-            "dark"
-          ],
-          "#203b35",
-          "rgba(227, 239, 210, 1)"
-        ],
-        "line-width": {
-          "stops": [
-            [
-              6,
-              1
-            ],
-            [
-              10,
-              2
-            ]
-          ]
-        }
       }
     },
     {
@@ -321,19 +271,7 @@
       ],
       "paint": {
         "fill-antialias": false,
-        "fill-color": [
-          "case",
-          [
-            "==",
-            [
-              "global-state",
-              "color-scheme"
-            ],
-            "dark"
-          ],
-          "#617c87",
-          "rgba(245, 245, 245, 1)"
-        ],
+        "fill-color": "rgba(245, 245, 245, 1)",
         "fill-opacity": 0.8
       }
     },
@@ -4912,7 +4850,7 @@
         ],
         "text-size": 12,
         "text-max-width": 6,
-        "icon-image": "mountain_11",
+        "icon-image": "triangle_11",
         "icon-optional": false,
         "icon-text-fit": "none",
         "symbol-placement": "point",
@@ -4999,7 +4937,7 @@
         ],
         "text-size": 12,
         "text-max-width": 6,
-        "icon-image": "mountain_11",
+        "icon-image": "triangle_11",
         "icon-optional": false,
         "icon-text-fit": "none",
         "symbol-placement": "point",

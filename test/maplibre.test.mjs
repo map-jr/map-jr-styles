@@ -52,10 +52,24 @@ test('an image has one name for each set of colors, and a dark one for the dark 
     assert.deepEqual(arrow.slice(0, 2), ['case', ['==', ['global-state', 'color-scheme'], 'dark']]);
     assert.notEqual(arrow[2], arrow[3]);
     assert.match(arrow[2], /^arrow-[0-9a-f]{6}$/);
-    // (A shield keeps the box where its text goes, at the ratio of the sheet.)
-    const shield = Object.keys(sprite).find(k => k.startsWith('shield_rect-'));
-    assert.ok(sprite[shield].content && sprite[shield].stretchX);
-    assert.deepEqual(sprite2x[shield].content, sprite[shield].content.map(v => v * 2));
+});
+
+test('a shield is one image for each shape, number of characters and set of colors, chosen by a step on the length', () => {
+    const style = read('maplibre/elevation.min.json'), image = style.layers.find(l => l.id === 'road_shield').layout['icon-image'];
+    // (2 characters and fewer, then 3, 4, 5, and 6 and more.)
+    assert.deepEqual(image.slice(0, 2), ['step', ['length', ['coalesce', ['get', 'route_1_ref'], ['get', 'ref'], '']]]);
+    assert.deepEqual(image.slice(3).filter((_, i) => i % 2 === 0), [3, 4, 5, 6]);
+    const of = (network, length) => { let v = image[2]; for (let i = 3; i < image.length; i += 2) if (length >= image[i]) v = image[i + 1]; const at = v.findIndex(x => [x].flat().includes(network)); return at < 0 ? v.at(-1) : v[at + 1]; };
+    assert.match(of('US:I', 2), /^shield_us_interstate_2-[0-9a-f]{6}$/);
+    assert.match(of('US:I', 3), /^shield_us_interstate_3-[0-9a-f]{6}$/);
+    // (An Interstate shield is drawn for 4 characters at most, a plate for 6.)
+    assert.equal(of('US:I', 6), of('US:I', 4));
+    assert.match(of('FR:A-road', 6), /^shield_rect_6-/);
+    // A sign keeps its colors in the dark branch: one image. A network that is not listed has the plate of each branch.
+    assert.equal(typeof of('US:US', 2), 'string');
+    assert.deepEqual(of('no such network', 2).slice(0, 2), ['case', ['==', ['global-state', 'color-scheme'], 'dark']]);
+    // (A shield does not stretch.)
+    for (const [id, v] of Object.entries(sprite)) if (id.startsWith('shield_')) assert.ok(!v.stretchX && !v.content, id);
 });
 
 test('maplibre turns params into names, reads the filter, and keeps a step on the zoom', () => {
