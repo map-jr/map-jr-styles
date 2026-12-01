@@ -36,8 +36,8 @@ The three elevation styles have no `glyphs`: Map Jr. GL draws their labels with 
 requests for fonts. Each `text-font` is a stack of the fonts of the system, such as
 `["system-ui Semibold", "Segoe UI Semibold", "Roboto Medium", "sans-serif"]`: SF Pro on Apple systems, Segoe UI on
 Windows, Roboto on Android. The first name gives the weight and the style (Regular, Semibold, Bold, Italic, Semibold
-Italic). This needs a Map Jr. GL with commit `bd4d4ea` (a `text-font` stack as a CSS family list, with `system-ui`
-unquoted); an older one draws the labels in the `fontFamily` of the map. To give every reader the same font, pass the
+Italic). This needs Map Jr. GL 0.8.0 or later, which reads a `text-font` stack as a CSS family list, with `system-ui`
+unquoted; an older one draws the labels in the `fontFamily` of the map. To give every reader the same font, pass the
 font files in the `fonts` option of Map Jr. GL. MapLibre GL JS does not load a style
 with text and no `glyphs`: its versions of these three styles have the glyphs of OpenFreeMap. The OpenFreeMap styles
 keep the glyphs of OpenFreeMap.
@@ -81,7 +81,7 @@ Each differs from the Map Jr. GL style in three things:
   can have, named by the icon and a hash of its colors (`arrow-94b3af`). The `icon-image` of a layer chooses the name
   with a `match` on the class, and has a `case` on `color-scheme` where the two branches differ. A road shield is one
   image for each shape, number of characters and set of colors, chosen by a `step` on the length of the route number.
-  The sprite has 307 images: 28 KB at 1x, 65 KB at 2x.
+  The sprite has 303 images: 28 KB at 1x, 65 KB at 2x.
   The PNG files have a palette of 256 colors (`encodeIndexed` in `lib/png.mjs`), which makes them a quarter of the
   size. A sheet has about 5,000 colors, mostly the steps of the gradients and the edges of the shapes: each pixel gets
   the nearest color of the palette, a gradient has a few steps less, and the color of a plain icon or of an outline
@@ -381,8 +381,9 @@ view has its network, so a map of California loads the files of California.
 - The MapLibre styles have the plates and none of the artwork: a sprite cannot have an image from a URL.
 
 This needs a Map Jr. GL that asks for the first image of a `coalesce` and draws the next one in the meantime
-([map-jr/map-jr-gl#2827](https://github.com/map-jr/map-jr-gl/issues/2827)). Map Jr. GL to 0.11.0 does not request
-the artwork when a template is after it: it draws the plate of the network, as the styles did before, and the logos.
+([map-jr/map-jr-gl#2827](https://github.com/map-jr/map-jr-gl/issues/2827)), which Map Jr. GL 0.12.0 and later do.
+Map Jr. GL 0.11.0 and earlier do not request the artwork when a template is after it: they draw the plate of the
+network, as the styles did before, and the logos.
 
 A network below a country or a state (a name of three parts and more) is kept when its sign has colors of its own:
 the turnpikes, parkways and toll roads of the United States (`US:NJ:NJTP`), the departmental roads of France
@@ -465,7 +466,8 @@ depend on: the labels of each `match` in it, and the names of the images, less t
 leaves out. It works out the name and the colors for each value, in light and in dark, with the expressions of
 MapLibre (`@maplibre/maplibre-gl-style-spec`), and writes one `match` for each branch. The build stops when an image
 reads more than two properties, another global state, or the zoom. `sheet` packs the images in rows, 256 pixels
-wide, and draws them at 1x and 2x with resvg. A shield keeps its `stretchX`, `stretchY` and `content`. The style is
+wide, and draws them at 1x and 2x with resvg. An image keeps its `stretchX`, `stretchY` and `content` where it has them; a shield has none, because it does not
+stretch. The style is
 then checked with `validateStyleMin` of MapLibre.
 
 ## Preview
