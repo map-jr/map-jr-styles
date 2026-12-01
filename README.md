@@ -325,7 +325,7 @@ dark with a light number in the dark scheme.
 
 The colors, the shapes and the artwork come from OSM Americana: `pnpm run update-shields` downloads its shield
 definitions and its shield artwork, and writes `shields/networks.json` (700 networks with a plate, 120 variants of
-networks, and the artwork of 205 networks) and `shields/artwork/` (196 files). Pass the folder `icons/` of a checkout
+networks, and the artwork of 229 networks) and `shields/artwork/` (196 files). Pass the folder `icons/` of a checkout
 of Americana as the second argument to read the artwork from it: `node scripts/update-shields.mjs "" ../openstreetmap-americana/icons`.
 
 - A network that Americana draws as a plain shape has that shape and its colors.
@@ -358,9 +358,9 @@ view has its network, so a map of California loads the files of California.
   Pennsylvania in green). Such a file has the colors in its name, and a filter that gives each color its place.
 - The Interstate and the US Highway shield are drawn here (`shields/shapes.mjs`), and have no artwork.
 - Artwork that is a plain white shape with an outline, the same for each city or region of a country, is left out
-  (the cities and provinces of Korea, the states of Venezuela, the departments of Peru, the cities of the
-  Netherlands: 227 networks, 2 KB of a style with gzip). These networks have their plate. The states of Mexico keep
-  their shield with a crossbar.
+  (the cities and provinces of Korea, the states of Venezuela, the cities of the Netherlands: 203 networks, 2 KB of
+  a style with gzip). These networks have their plate. The states of Mexico and the departments of Peru keep their
+  shield with a crossbar.
 - The MapLibre styles have the plates and none of the artwork: a sprite cannot have an image from a URL.
 
 This needs a Map Jr. GL that asks for the first image of a `coalesce` and draws the next one in the meantime

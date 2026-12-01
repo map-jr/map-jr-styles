@@ -15377,6 +15377,77 @@
               }
             ],
             [
+              "PE:departmental:AM",
+              "PE:departmental:AN",
+              "PE:departmental:AP",
+              "PE:departmental:AR",
+              "PE:departmental:AY",
+              "PE:departmental:CA",
+              "PE:departmental:CU",
+              "PE:departmental:HU",
+              "PE:departmental:HV",
+              "PE:departmental:IC",
+              "PE:departmental:JU",
+              "PE:departmental:LA",
+              "PE:departmental:LI",
+              "PE:departmental:LM",
+              "PE:departmental:LO",
+              "PE:departmental:MD",
+              "PE:departmental:MO",
+              "PE:departmental:PA",
+              "PE:departmental:PI",
+              "PE:departmental:PU",
+              "PE:departmental:SM",
+              "PE:departmental:TA",
+              "PE:departmental:TU",
+              "PE:departmental:UC"
+            ],
+            [
+              "coalesce",
+              [
+                "image",
+                [
+                  "step",
+                  [
+                    "var",
+                    "n"
+                  ],
+                  "artwork_escutcheon_crossbar_2",
+                  3,
+                  "artwork_escutcheon_crossbar_3"
+                ]
+              ],
+              [
+                "image",
+                [
+                  "concat",
+                  "shield_rect_",
+                  [
+                    "to-string",
+                    [
+                      "min",
+                      [
+                        "max",
+                        [
+                          "var",
+                          "n"
+                        ],
+                        2
+                      ],
+                      6
+                    ]
+                  ]
+                ],
+                {
+                  "params": {
+                    "background": "#ffffff",
+                    "border": "#000000",
+                    "shade": "rgba(0,0,0,0)"
+                  }
+                }
+              ]
+            ],
+            [
               "MX:AGS",
               "MX:BC",
               "MX:BCS",
@@ -16812,6 +16883,33 @@
             "CY:motorway"
           ],
           "#ffcd00",
+          [
+            "PE:departmental:AM",
+            "PE:departmental:AN",
+            "PE:departmental:AP",
+            "PE:departmental:AR",
+            "PE:departmental:AY",
+            "PE:departmental:CA",
+            "PE:departmental:CU",
+            "PE:departmental:HU",
+            "PE:departmental:HV",
+            "PE:departmental:IC",
+            "PE:departmental:JU",
+            "PE:departmental:LA",
+            "PE:departmental:LI",
+            "PE:departmental:LM",
+            "PE:departmental:LO",
+            "PE:departmental:MD",
+            "PE:departmental:MO",
+            "PE:departmental:PA",
+            "PE:departmental:PI",
+            "PE:departmental:PU",
+            "PE:departmental:SM",
+            "PE:departmental:TA",
+            "PE:departmental:TU",
+            "PE:departmental:UC"
+          ],
+          "#000000",
           [
             "MX:AGS",
             "MX:BC",

@@ -124,10 +124,10 @@ async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
     return id;
 }
 // Left out: artwork that is a plain white shape with an outline, where the same shape is for each city or region of
-// a country (the cities and provinces of Korea, the states of Venezuela, the departments of Peru, the cities of the
-// Netherlands). It is 227 networks, which a style would name for a shape that is little more than a plate. (The
-// states of Mexico have the shield of the departments of Peru, and keep it.)
-const PLAIN = [[/^KR:/, /^shield_kr_municipal/], [/^VE:/, /^shield_ve_t/], [/^PE:/, /^shield_escutcheon_crossbar/], [/^NL:/, /^shield_nl_city/]];
+// a country (the cities and provinces of Korea, the states of Venezuela, the cities of the Netherlands). It is 203
+// networks, which a style would name for a shape that is little more than a plate. (The shield with a crossbar of
+// the states of Mexico and of the departments of Peru is kept: it is one shape for 54 networks.)
+const PLAIN = [[/^KR:/, /^shield_kr_municipal/], [/^VE:/, /^shield_ve_t/], [/^NL:/, /^shield_nl_city/]];
 for (const [network, def] of Object.entries(defs.networks)) {
     if (!def.spriteBlank || PLAIN.some(([of, sprite]) => of.test(network) && sprite.test([def.spriteBlank].flat()[0]))) continue;
     // (The box of the number is the image less its padding. A logo has no number.)
