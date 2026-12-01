@@ -3,7 +3,7 @@
 // road shields and the POI icons of Elevation.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 
 const read = name => JSON.parse(readFileSync(new URL(`../dist/styles/${name}.min.json`, import.meta.url), 'utf8'));
 const elevation = read('elevation'), zero = read('elevation-zero'), radar = read('elevation-radar');
@@ -115,7 +115,15 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
     // where the box is not in the middle of the artwork (the spade of California is 20 high, with its box 1 below).
     assert.deepEqual(forNetwork(layout['text-offset'], 'US:CA'), ['literal', [0, 0]]);
     assert.match(readFileSync(new URL('../shields/artwork/us_ca_2.o0_1.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 0 20 22" width="20" height="22"/);
-    assert.match(readFileSync(new URL('../shields/artwork/us_id_2.o2_-4.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 -8 24 28" width="24" height="28"/);
+    assert.match(readFileSync(new URL('../shields/artwork/us_id_2.o2_-4.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 0 24 28" width="24" height="28"[^>]*><g transform="matrix\(1 0 0 1 0 8\)">/);
+    // Each file is in the units of its pixels (a drawing in millimetres was a speck in map-jr-gl: the national
+    // highways of India, the Trans-Canada), names no shape that it does not have, and is an <svg> of the SVG namespace.
+    for (const file of readdirSync(new URL('../shields/artwork/', import.meta.url))) {
+        const svg = readFileSync(new URL(`../shields/artwork/${file}`, import.meta.url), 'utf8');
+        const [, w, h, W, H] = /^<svg viewBox="0 0 ([\d.]+) ([\d.]+)" width="([\d.]+)" height="([\d.]+)" xmlns="http:\/\/www.w3.org\/2000\/svg"/.exec(svg) ?? [];
+        assert.ok(w === W && h === H, file);
+        for (const [, id] of svg.matchAll(/href="#([^"]+)"/g)) assert.ok(svg.includes(` id="${id}"`), `${file}: #${id}`);
+    }
     // The number is smaller from 3 characters where one file is for each number.
     assert.deepEqual(forNetwork(layout['text-size'], 'US:WA'), ['step', LENGTH, 10, 3, 8, 4, 7]);
     assert.deepEqual(forNetwork(layout['text-size'], 'US:CA'), ['case', ['>=', LENGTH, 4], 9, 10]);
@@ -225,6 +233,8 @@ test('the peaks of each rank are drawn, and a volcano and a pass have icons of t
             assert.match(JSON.stringify(layer(id).filter.at(-1)), /^\["!=",(\["get",)?"class"\]?,"saddle"\]$/, id);
             // (Elevation · radar draws the peaks as Elevation does, from the same zooms.)
             assert.equal(layer(id).minzoom, elevation.layers.find(l => l.id === id).minzoom, id);
+            // (Each name is 0.6 em below its icon, the minor peaks as the major ones.)
+            assert.deepEqual(layer(id).layout['text-offset'], [0, 0.6], id);
             for (const c of ['volcano', 'peak']) assert.ok(style.metadata['map-jr:images'][of(c)], `${id} ${c}`);
         }
         // A pass has the sign of a pass and the plain look of a minor peak, below the peaks.

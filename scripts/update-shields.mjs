@@ -23,6 +23,7 @@
 import {readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync} from 'node:fs';
 import {optimize} from 'svgo';
 import {decode as png} from '../lib/png.mjs';
+import {pixels} from '../lib/artwork.mjs';
 
 const HOST = 'https://americanamap.org/', ICONS = 'https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/', [dir, icons] = process.argv.slice(2);
 const get = async (file, as) => dir ? (as === 'json' ? JSON.parse(readFileSync(`${dir}/${file}`, 'utf8')) : readFileSync(`${dir}/${file}`)) : as === 'json' ? (await fetch(HOST + file)).json() : Buffer.from(await (await fetch(HOST + file)).arrayBuffer());
@@ -108,13 +109,17 @@ const channels = c => rgb(hex(c)).map(v => v / 255), short = v => String(Math.ro
 async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
     const id = name.replace(/^shield_?/, '') + (lighten || darken ? `-${hex(lighten ?? 'black').slice(1)}-${hex(darken ?? 'white').slice(1)}` : '') + (dx || dy ? `.o${dx}_${dy}` : '');
     if (files.has(id)) return id;
-    let svg = optimize(await read(name), {multipass: true, floatPrecision: 2, plugins: ['preset-default']}).data;
+    // (A file of elements with the prefix `svg:`, as shield_us_pipc, is the same without it: else svgo keeps its
+    // Inkscape data, and the root is no `<svg ...>`.)
+    let svg = (await read(name)).replace(/<(\/?)svg:/g, '<$1').replace(/<svg\b(?![^>]*\sxmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    svg = optimize(svg, {multipass: true, floatPrecision: 2, plugins: ['preset-default', 'removeScripts']}).data;
     const root = /<svg[^>]*>/.exec(svg)[0], size = ['width', 'height'].map(k => +new RegExp(` ${k}="([\\d.]+)"`).exec(root)?.[1]);
     if (!size.every(v => v > 0)) throw new Error(`${name}: the artwork has no width and height.`);
     const box = (/viewBox="([^"]*)"/.exec(root)?.[1] ?? `0 0 ${size.join(' ')}`).split(/[\s,]+/).map(Number);
     // (The canvas grows by two times the distance, on the side away from the box, in the units of the viewBox.)
     const grown = [0, 1].map(i => [dx, dy][i] * box[i + 2] / size[i]), canvas = [box[0] + Math.min(0, 2 * grown[0]), box[1] + Math.min(0, 2 * grown[1]), box[2] + 2 * Math.abs(grown[0]), box[3] + 2 * Math.abs(grown[1])].map(v => Math.round(v * 100) / 100);
     svg = svg.replace(root, root.replace(/ (?:viewBox|width|height)="[^"]*"/g, '').replace('<svg', `<svg viewBox="${canvas.join(' ')}" width="${size[0] + 2 * Math.abs(dx)}" height="${size[1] + 2 * Math.abs(dy)}"`));
+    svg = pixels(svg);
     if (lighten || darken) {
         const l = channels(lighten ?? 'black'), d = channels(darken ?? 'white'), row = i => [0, 1, 2].map(j => i === j ? short(d[i] - l[i]) : 0).join(' ') + ` 0 ${short(l[i])}`;
         if (/id="r"|<filter/.test(svg)) throw new Error(`${name}: the artwork has a filter already.`);

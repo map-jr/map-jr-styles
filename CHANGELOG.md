@@ -4,6 +4,16 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.3.1 (unreleased)
+
+- The artwork of 39 road shields is drawn at its size: the national highways of India, the Trans-Canada Highway, the
+  expressways of Korea, the Arab Mashreq routes and others had a viewBox in millimetres, which Map Jr. GL drew as a
+  speck under the number. Each file of `shields/artwork/` now has a viewBox in its pixels, from 0.
+- The artwork of the Palisades Interstate Parkway (`US:PIPC`) loads: its file was not valid SVG. And 12 files (Maryland,
+  South Carolina, the Kentucky parkways, the expressways of China) no longer name a `#state_outline` they do not have.
+- The name of a minor peak and of a pass is 0.6 em below its icon, as that of a major peak, in place of 1 em.
+- The train in the white disc of a metro badge is larger: 10.8 pixels in place of 9.6.
+
 ## 1.3.0 (2026-12-01)
 
 - Road shields are drawn again. A shield no longer stretches around its number: each shape is drawn for each number

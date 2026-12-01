@@ -5,6 +5,8 @@ templates, in place of a sprite sheet, and versions of the elevation styles for
 [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/). Each elevation style has a light and a dark branch, chosen by
 the global state property `color-scheme`.
 
+![Elevation around Chamonix, in the light and in the dark scheme](docs/elevation.webp)
+
 ## The styles
 
 Pass a link as the `style` of the map. Each one is the latest release of version 1.
