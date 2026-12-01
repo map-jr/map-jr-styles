@@ -81,7 +81,7 @@ Each differs from the Map Jr. GL style in three things:
   can have, named by the icon and a hash of its colors (`arrow-94b3af`). The `icon-image` of a layer chooses the name
   with a `match` on the class, and has a `case` on `color-scheme` where the two branches differ. A road shield is one
   image for each shape, number of characters and set of colors, chosen by a `step` on the length of the route number.
-  The sprite has 319 images: 27 KB at 1x, 61 KB at 2x.
+  The sprite has 307 images: 28 KB at 1x, 65 KB at 2x.
   The PNG files have a palette of 256 colors (`encodeIndexed` in `lib/png.mjs`), which makes them a quarter of the
   size. A sheet has about 5,000 colors, mostly the steps of the gradients and the edges of the shapes: each pixel gets
   the nearest color of the palette, a gradient has a few steps less, and the color of a plain icon or of an outline
@@ -230,7 +230,7 @@ adds none.
 | The dark value of a `case` on `color-scheme` | `PAIRS` in `styles/<name>.mjs`, by the `dark\|light` pair of the source. When other layers share the pair and keep their value, the dark value goes into the source. |
 | The light value of such a `case` | The source, and the pair in `PAIRS` moves to the new light value |
 
-The command does not map a value that a module makes: the images and their colors (`useIcons`, `ICON_DARK`, `BADGES`),
+The command does not map a value that a module makes: the images and their colors (`useIcons`, `ICON_DARK`, `styles/poi.mjs`),
 the road shields, the peak and name labels, the layers that a module adds (`place_capital`), and a value that a module
 sets (the hillshade colors, the light airport colors). It does not map an edit that changes the length of a filter to
 which a module adds a clause. It lists each of these with its layer and property and writes nothing for it, so that
@@ -245,15 +245,18 @@ icons/upstream/*.svg   the SVG sources of the OpenFreeMap sprite (ofm_f384), one
 icons/extra.json       POI classes the sprite has no icon for: new icons from Maki glyphs, and aliases
 icons/extra/*.svg      the new icons (pnpm run update-icons)
 icons/custom/*.svg     icons drawn for this repository
+icons/pinhead/*.svg    the Pinhead glyphs of the POI icons (pnpm run update-pinhead)
 shields/shapes.mjs     the shapes of the road shields, as SVG templates for each number of characters
 shields/shields.mjs    the networks whose look is set by hand
 shields/networks.json  the look and the artwork of each road network, from OSM Americana (pnpm run update-shields)
 shields/artwork/*.svg  the shield artwork of OSM Americana, which a style loads from a URL
 styles/src/*.json      the source styles, which use the sprite
 styles/*.mjs           one module for each style (or family): its dark palette and its fixes
-styles/shared.mjs      the dark icon colors, the categories of the POI badges and the neutral shield plate
+styles/shared.mjs      the dark icon colors and the neutral shield plate
+styles/poi.mjs         the POI icons of the elevation styles: which icon each class and subclass gets, and which POIs have no label
 lib/                   the build steps
 lib/badges.mjs         a POI icon as a badge
+lib/poi.mjs            the icon of a POI by its class and subclass, and the icons of the peaks
 lib/png.mjs            reads and writes the PNG of a sprite
 lib/maplibre.mjs       the MapLibre styles and their sprite
 ```
@@ -268,30 +271,42 @@ from a [Maki](https://github.com/mapbox/maki) glyph in the look of the sprite, a
 class that has one (`atm` is `bank`, `yoga` is `sports_centre`). In the styles of this repository an alias costs no
 image: the layer draws it from the image of its target.
 
-**POI badges.** Elevation and Elevation · zero draw a POI icon as a badge (`lib/badges.mjs`): the glyph of the sprite
-icon in white, on a disc in the color of its category, with a gradient from light to dark and a darker rim. Public
-transport (stations, bus stops, airports) has a rounded square in place of the disc. A badge is 17 pixels, has one
-slot (`{{background}}`), and is the same in the light and in the dark scheme. A style has more than a hundred badges,
-so each is written short, the paths of its glyph have one decimal (a tenth of a pixel, which does not show, and 5 KB
-of the style with gzip), and the build writes the attributes of each SVG image with single quotes, which are one
-character in JSON where a double quote is two. `BADGES` in `styles/shared.mjs` has the
-categories:
+**POI icons.** Elevation and Elevation · zero choose the icon of a POI by its class and its subclass, the OSM value
+that the tiles carry (the religion of a place of worship, the kind of shop, the sport of a pitch): `styles/poi.mjs`
+lists each icon with the tags it takes. A class (`bank`) takes each POI of the class that no icon takes by its
+subclass, and a class with a subclass (`shop/convenience`, `hospital/clinic`) takes those alone. So a clinic has the
+icon of a doctor, a bookshop is not a library, a charging station is not a fuel pump, and the sports have one icon.
+`lib/poi.mjs` writes this as one `match` on the class, with a `match` on the subclass inside the classes that have
+icons by subclass. A class that no icon lists has no icon. The POI layers have no label for street furniture, generic
+offices (an embassy and a government office keep theirs), post boxes, parcel lockers, games, dormitories and the
+other POIs that `HIDDEN` lists; stations and stops are in their own layers.
 
-| Category | Color | Classes |
+The glyphs are from [Pinhead](https://pinhead.ink) (CC0, the npm package `@waysidemapping/pinhead`, whose version is
+in `icons/pinhead/VERSION`), or the glyph of a sprite icon (`sprite:bar`). `pnpm run update-pinhead` copies the
+Pinhead glyphs that `styles/poi.mjs` names into `icons/pinhead/`. The peaks have plain icons by their class: a
+triangle, a volcano of Pinhead, and the sign of a pass (`icons/custom/mountain_pass.svg`).
+
+**POI badges.** A POI icon is a badge (`lib/badges.mjs`): the glyph in white, 13 pixels, on a disc of 19 pixels in the
+color of its category, with a gradient from light to dark and a darker rim. Public transport (stations, stops,
+ferries, aerial lifts, airports) has a rounded square in place of the disc. The color is in the image, so a badge is
+the same in the light and in the dark scheme and has no slot; two icons with the same glyph and color share one
+image (`poi-<icon>`). A style has about a hundred badges, so each is written short, the paths of its glyph have one
+decimal (a tenth of a pixel, which does not show), and the build writes the attributes of each SVG image with single
+quotes, which are one character in JSON where a double quote is two. The categories (`CATEGORIES` of
+`styles/poi.mjs`):
+
+| Category | Color | Icons |
 |---|---|---|
-| `food` | `#ee7d22` | Restaurants, cafes, bars, bakeries |
-| `shop` | `#e0a011` | Shops, groceries, hairdressers, laundries |
-| `leisure` | `#dc5195` | Museums, theatres, cinemas, attractions, zoos, castles, monuments |
+| `food` | `#ee7d22` | Restaurants, cafes, bars, nightclubs, pubs, bakeries, sweets |
+| `shop` | `#e0a011` | Shops, supermarkets, convenience stores, clothes, hairdressers, bookshops |
+| `leisure` | `#dc5195` | Museums, galleries, theatres, cinemas, attractions, zoos, castles, monuments, stadiums |
 | `lodging` | `#8a68d6` | Hotels |
-| `outdoors` | `#3fa552` | Parks, gardens, sports, playgrounds, campsites |
-| `health` | `#e5493f` | Hospitals, doctors, dentists, pharmacies, fire stations |
+| `outdoors` | `#3fa552` | Parks, gardens, playgrounds, viewpoints, campsites, sports, marinas |
+| `health` | `#e5493f` | Hospitals, doctors and clinics, dentists, pharmacies, vets |
 | `education` | `#a8794c` | Schools, colleges, libraries |
-| `worship` | `#93847a` | Places of worship, cemeteries |
-| `services` | `#70839a` | Banks, post offices, town halls, police, toilets, offices |
-| `transport` | `#2f80ed` | Stations, bus stops, airports, ferries, parking, fuel, bicycles |
-
-A class that no category lists gets the category of the color that its icon has in the sprite (`byColor`), so a new
-icon of the sprite has a badge with no change here. To move a class, add it to `classes` of a category.
+| `worship` | `#93847a` | Places of worship (Christian, Muslim, Jewish, Hindu, other), cemeteries |
+| `services` | `#70839a` | Banks, ATMs, post offices, town halls, courts, embassies, police, fire stations, laundries, toilets |
+| `transport` | `#2f80ed` | Stations, stops, airports, ferries, parking, fuel, charging, bicycles, cars |
 
 **Styles.** A style module gets the source style and changes it: `useIcons` puts the templates that the layers use
 into `metadata["map-jr:images"]`, turns each `icon-image` into an `image` expression with the colors as `params`,
@@ -377,8 +392,8 @@ pentagon with a yellow number, about 500 networks), and each network whose sign 
 The shield layer names a network once in an expression: its `icon-image` is one `match` on the network, with the
 whole image of a look (the artwork, the shape and its colors) in each arm, and `text-color` is another. The arms of the
 expressions have the same lists of networks in the same order, the longest last, so that with gzip a list costs
-little after the first time. Elevation is 30 KB with gzip, of which the road shields (their layer, their shapes and
-the URLs of the artwork) are 12 KB and the badges 12 KB.
+little after the first time. Elevation is 32 KB with gzip, of which the road shields (their layer, their shapes and
+the URLs of the artwork) are 12 KB and the badges 11 KB.
 
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 
@@ -466,6 +481,6 @@ lists the images that the sprite does not have.
 ## Sources and licences
 
 The code and the shield templates of this repository have the MIT licence (`LICENSE`). The icons, the source styles
-and the network table come from OpenFreeMap, OSM Liberty, OpenMapTiles, Maki and OSM Americana and keep their own terms: see
-`NOTICE.md`. The idea of a shape and colors for each route network follows
+and the network table come from OpenFreeMap, OSM Liberty, OpenMapTiles, Maki, Pinhead and OSM Americana and keep their
+own terms: see `NOTICE.md`. The idea of a shape and colors for each route network follows
 [Trailblazer](https://github.com/osm-americana/trailblazer).

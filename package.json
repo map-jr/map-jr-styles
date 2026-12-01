@@ -37,6 +37,7 @@
     "NOTICE.md",
     "icons/upstream/LICENSE-*.md",
     "icons/extra/LICENSE-maki.txt",
+    "icons/pinhead/LICENSE",
     "styles/src/openfreemap/LICENSE*.md",
     "styles/src/openfreemap/COMMIT"
   ],
@@ -61,11 +62,13 @@
     "upload": "node scripts/publish.mjs",
     "update-shields": "node scripts/update-shields.mjs",
     "update-icons": "node scripts/update-icons.mjs",
+    "update-pinhead": "node scripts/update-pinhead.mjs",
     "test:package": "node scripts/check-package.mjs"
   },
   "devDependencies": {
     "@maplibre/maplibre-gl-style-spec": "26.8.0",
     "@resvg/resvg-js": "2.6.2",
+    "@waysidemapping/pinhead": "16.26.0",
     "publint": "^0.3.25",
     "svgo": "^4.0.0"
   },

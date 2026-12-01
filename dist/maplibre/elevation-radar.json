@@ -1657,7 +1657,7 @@
         ],
         [
           ">=",
-          "class",
+          "rank",
           3
         ]
       ],
@@ -1761,8 +1761,30 @@
             ],
             "dark"
           ],
-          "mountain_11-72517d",
-          "mountain_11-4fff07"
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "saddle",
+            "mountain_pass-0171e1",
+            "volcano",
+            "peak-volcano-0a4f3f",
+            "mountain_11-72517d"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "saddle",
+            "mountain_pass-131954",
+            "volcano",
+            "peak-volcano-12d4da",
+            "mountain_11-4fff07"
+          ]
         ],
         "icon-optional": false,
         "icon-text-fit": "none",
@@ -1828,7 +1850,7 @@
         ],
         [
           "==",
-          "class",
+          "rank",
           2
         ]
       ],
@@ -1932,8 +1954,30 @@
             ],
             "dark"
           ],
-          "mountain_11-72517d",
-          "mountain_11-4fff07"
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "saddle",
+            "mountain_pass-0171e1",
+            "volcano",
+            "peak-volcano-0a4f3f",
+            "mountain_11-72517d"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "saddle",
+            "mountain_pass-131954",
+            "volcano",
+            "peak-volcano-12d4da",
+            "mountain_11-4fff07"
+          ]
         ],
         "icon-optional": false,
         "icon-text-fit": "none",
@@ -2126,8 +2170,30 @@
             ],
             "dark"
           ],
-          "triangle_11-5b4420",
-          "triangle_11-1e93d1"
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "saddle",
+            "mountain_pass-aaff30",
+            "volcano",
+            "peak-volcano-210f47",
+            "triangle_11-5b4420"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "saddle",
+            "mountain_pass-bafdae",
+            "volcano",
+            "peak-volcano-1bf35c",
+            "triangle_11-1e93d1"
+          ]
         ],
         "visibility": [
           "case",

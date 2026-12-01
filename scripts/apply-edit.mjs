@@ -21,7 +21,7 @@ if (saved.metadata && !Object.keys(saved.metadata).length) delete saved.metadata
 const icons = buildIcons(['icons/upstream', 'icons/extra', 'icons/custom'], JSON.parse(readFileSync('icons/extra.json', 'utf8')));
 const load = async (path, fresh) => import(pathToFileURL(resolve(path)).href + (fresh ? `?${Date.now()}` : ''));
 const all = [];
-for (const f of readdirSync('styles').filter(f => f.endsWith('.mjs') && f !== 'shared.mjs').sort()) {
+for (const f of readdirSync('styles').filter(f => f.endsWith('.mjs') && !['shared.mjs', 'poi.mjs'].includes(f)).sort()) {
     const mod = await load(`styles/${f}`);
     for (const s of mod.styles ?? [{name: f.slice(0, -4), source: mod.source, build: mod.build}]) all.push({...s, module: `styles/${f}`, pairs: mod.PAIRS});
 }

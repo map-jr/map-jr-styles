@@ -2,7 +2,9 @@
 // for context, which the global state `relief` switches off. No hue except the peaks, and labels that survive a tint
 // on top.
 import {useIcons, retune, scheme, peaks, relief, layer, names, ssr} from '../lib/style.mjs';
+import {usePeakIcons} from '../lib/poi.mjs';
 import {ICON_DARK, PLATE} from './shared.mjs';
+import {PEAKS} from './poi.mjs';
 
 export const source = 'styles/src/elevation-radar.json';
 
@@ -31,6 +33,7 @@ export const PAIRS = {
 export function build(style, icons) {
     useIcons(style, icons, ICON_DARK, PLATE.dark);
     peaks(style);
+    usePeakIcons(style, icons, PEAKS);
     names(style);
     retune(style, PAIRS);
     // No boundary lines across the sea, and a disputed border only as the dashed line of its own layer.
