@@ -34,8 +34,9 @@ map increases the second number, and a fix increases the third. See [Release](RE
   and has no `raster-saturation` and no `raster-brightness-min`; the ice of the land cover has its light color in
   dark too; the dashed outline of parks is gone (the layer `park_outline` is removed).
 - Elevation · radar: the water is `#d8dae2` in light and `#333e49` in dark.
-- MapLibre styles: the sprite has 319 images (84 KB at 1x, 232 KB at 2x). A badge and a sign have one image for both
-  color schemes, there are more looks of road shields, and the PNG files are written smaller, with the same pixels.
+- MapLibre styles: the sprite has 319 images, in 27 KB at 1x and 61 KB at 2x, where 1.2.1 had 293 images in 63 KB and
+  154 KB. A badge and a sign have one image for both color schemes, and the PNG files have a palette of 256 colors:
+  a gradient has a few steps less, and the plain colors are exact.
 - Size: Elevation is 206 KB (31 KB with gzip), where 1.2.1 was 177 KB (27 KB). The shield layer names a network once
   in an expression, the badges are written short, and the SVG images have single quotes, which are one character in
   JSON. This also makes the OpenFreeMap styles up to 7 KB smaller; their images draw the same.

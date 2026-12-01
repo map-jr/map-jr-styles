@@ -80,9 +80,11 @@ Each differs from the Map Jr. GL style in three things:
   can have, named by the icon and a hash of its colors (`arrow-94b3af`). The `icon-image` of a layer chooses the name
   with a `match` on the class, and has a `case` on `color-scheme` where the two branches differ. A road shield is one
   image for each shape, number of characters and set of colors, chosen by a `step` on the length of the route number.
-  The PNG files have the pixels that resvg draws, written with the filter of each row and the compression that make
-  the file smallest (`lib/png.mjs`).
-  The sprite has 319 images: 84 KB at 1x, 232 KB at 2x.
+  The sprite has 319 images: 27 KB at 1x, 61 KB at 2x.
+  The PNG files have a palette of 256 colors (`encodeIndexed` in `lib/png.mjs`), which makes them a quarter of the
+  size. A sheet has about 5,000 colors, mostly the steps of the gradients and the edges of the shapes: each pixel gets
+  the nearest color of the palette, a gradient has a few steps less, and the color of a plain icon or of an outline
+  stays exact. `encode` writes each color as it is, in 232 KB at 2x.
 - **The labels use glyphs.** The fonts of the system become the Noto Sans fonts of OpenFreeMap
   (`https://tiles.openfreemap.org/fonts/`): Regular, and Bold for Semibold and Bold, and Italic for both italics. So
   the labels look less like the platform than in Map Jr. GL.
