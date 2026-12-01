@@ -98,25 +98,27 @@ test('a road shield is an image of its shape for the number of characters, and d
 test('a network with artwork is drawn with it, from a URL, with its plate after it', () => {
     const images = elevation.metadata['map-jr:images'], {layout, paint} = elevation.layers.find(l => l.id === 'road_shield'), look = network => shield(elevation, network);
     // The artwork for the number of characters, or else the plate of the network in the colors of the artwork.
-    assert.deepEqual(look('US:CA'), {art: ['step', ['var', 'n'], 'artwork_us_ca_2', 3, 'artwork_us_ca_3'], prefix: 'shield_pill_', most: 6, background: '#006747', border: '#ffffff', shade: 'rgba(0,0,0,0.3)'});
+    assert.deepEqual(look('US:CA'), {art: ['step', ['var', 'n'], 'artwork_us_ca_2.o0_1', 3, 'artwork_us_ca_3.o0_1'], prefix: 'shield_pill_', most: 6, background: '#006747', border: '#ffffff', shade: 'rgba(0,0,0,0.3)'});
     assert.deepEqual([look('US:KS').art[2], look('US:KS').background], ['artwork_us_ks_2', '#ffcd00']);
     assert.equal(forNetwork(paint['text-color'], 'US:CA'), '#ffffff');
     assert.equal(forNetwork(paint['text-color'], 'US:KS'), '#000000');
     // A network that is not listed with a plate of its own has a white sign after its artwork.
-    assert.deepEqual(look('CA:ON:primary'), {art: 'artwork_ca_on_primary', prefix: 'shield_rect_', most: 6, background: '#ffffff', border: '#000000', shade: 'rgba(0,0,0,0)'});
+    assert.deepEqual(look('CA:ON:primary'), {art: 'artwork_ca_on_primary.o0_2', prefix: 'shield_rect_', most: 6, background: '#ffffff', border: '#000000', shade: 'rgba(0,0,0,0)'});
     // (Artwork that Americana draws in other colors is a file of its own. A variant of a network has its artwork.)
     assert.equal(look('US:PA:Turnpike').art[2], 'artwork_us_pa_2-ffffff-006747');
     assert.deepEqual(look('US:CA:Business'), look('US:CA'));
-    // The number is in the box that the artwork has for it, and smaller from 3 characters where one file is for each number.
-    assert.deepEqual(forNetwork(layout['text-offset'], 'US:CA'), ['literal', [0, 0.1]]);
+    // The number is in the middle of the image: a file has the box of its number there, with empty space on one side
+    // where the box is not in the middle of the artwork (the spade of California is 20 high, with its box 1 below).
+    assert.deepEqual(forNetwork(layout['text-offset'], 'US:CA'), ['literal', [0, 0]]);
+    assert.match(readFileSync(new URL('../shields/artwork/us_ca_2.o0_1.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 0 20 22" width="20" height="22"/);
+    assert.match(readFileSync(new URL('../shields/artwork/us_id_2.o2_-4.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 -8 24 28" width="24" height="28"/);
+    // The number is smaller from 3 characters where one file is for each number.
     assert.deepEqual(forNetwork(layout['text-size'], 'US:WA'), ['step', LENGTH, 10, 3, 8, 4, 7]);
     assert.deepEqual(forNetwork(layout['text-size'], 'US:CA'), ['case', ['>=', LENGTH, 4], 9, 10]);
-    // A logo has no number and no plate. Nor has artwork a plate when its number is far from its middle.
+    // A logo has no number and no plate.
     assert.deepEqual(look('US:NJ:NJTP'), {art: 'artwork_us_nj_njtp_noref', prefix: undefined, most: undefined});
     assert.equal(forNetwork(layout['text-field'], 'US:NJ:NJTP'), '');
     assert.deepEqual(forNetwork(layout['text-field'], 'US:CA'), ['coalesce', ['get', 'route_1_ref'], ['get', 'ref']]);
-    assert.equal(look('US:ID').prefix, undefined);
-    assert.ok(Math.abs(forNetwork(layout['text-offset'], 'US:ID')[1][1]) > 0.2);
     // The Interstate and the US Highway shield are drawn here, and have no artwork.
     for (const network of ['US:I', 'US:US', 'US:US:Truck']) assert.equal(look(network).art, undefined, network);
     // Each image of artwork is a URL in the folder of the major version, and its file is in shields/artwork/.
@@ -126,7 +128,7 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
         assert.equal(url, `https://styles.map-jr.org/1/shields/${name.slice(8)}.svg`);
         // (With a size, which an SVG from a URL needs, and a viewBox.)
         const root = /^<svg[^>]*>/.exec(readFileSync(new URL(`../shields/artwork/${name.slice(8)}.svg`, import.meta.url), 'utf8'))[0];
-        for (const attribute of [/ viewBox="[\d. ]+"/, / width="[\d.]+"/, / height="[\d.]+"/]) assert.match(root, attribute, name);
+        for (const attribute of [/ viewBox="[-\d. ]+"/, / width="[\d.]+"/, / height="[\d.]+"/]) assert.match(root, attribute, name);
     }
     for (const name of JSON.stringify(layout['icon-image']).match(/artwork_[\w.-]+/g)) assert.ok(images[name], name);
     // Elevation · zero has the same shields.
@@ -149,6 +151,8 @@ test('a POI icon is a badge in the color of its category, the same in both color
     // Public transport has a rounded square, the others a disc.
     assert.match(images.railway_11, /<rect /);
     assert.doesNotMatch(images.restaurant_11, /<rect /);
+    // (The paths of a glyph have one decimal.)
+    for (const [k, v] of Object.entries(images)) if (v.includes?.('linearGradient') && !k.startsWith('shield_')) assert.doesNotMatch(v.match(/ d='[^']*'/g).join(''), /\.\d\d/, k);
     // (An alias is drawn from the image of its target, and the plain shapes of the sprite are no POI icons.)
     assert.equal(images.atm_11, undefined);
     assert.ok(JSON.stringify(name).includes('"atm","bank"'));

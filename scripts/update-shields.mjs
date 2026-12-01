@@ -12,7 +12,7 @@
 // listed with its network, and has the look of that network without the banner.
 // `artwork`: the artwork of a network, which a style of map-jr-gl loads from a URL and draws in place of the plate:
 // the files of shields/artwork/ for a number of 2, 3 and 4 characters (or one file for each number), the color of the
-// number, where its middle is from the middle of the image (in pixels), and `notext` for a logo that has no number.
+// number, and `notext` for a logo that has no number.
 //
 // Left out of `looks`, to keep the styles small, of the networks below a country or a state (a name of three parts
 // and more, as "US:NJ:Bergen" or "KR:41:Ansan"): the county roads of the United States (the blue pentagon with a
@@ -96,34 +96,40 @@ for (const [network, def] of Object.entries(defs.networks)) for (const child of 
 const out = [...looks].map(([key, networks]) => ({...JSON.parse(key), networks: networks.sort()})).sort((a, b) => b.networks.length - a.networks.length);
 const sorted = Object.fromEntries(Object.entries(variants).sort(([a], [b]) => a < b ? -1 : 1));
 
-// The artwork. A file of shields/artwork/ is a file of Americana, made small, with its size and a viewBox. Americana
-// can draw artwork in other colors (its black as `colorLighten`, its white as `colorDarken`, and what is between
-// them in between): such a file has the colors in its name, and a filter that gives each color its place between them.
+// The artwork. A file of shields/artwork/ is a file of Americana, made small, with its size and a viewBox.
+// - Americana can draw artwork in other colors (its black as `colorLighten`, its white as `colorDarken`, and what is
+//   between them in between): such a file has the colors in its name, and a filter that gives each color its place.
+// - Americana sets the number in a box of the artwork, which is not always in its middle. A style sets the number in
+//   the middle of an image, so such a file has empty space on one side, which puts the box in the middle: its name
+//   has the pixels (`.o0_2`: the box is 2 pixels below the middle of the artwork). Less than a pixel is left as it is.
 const folder = new URL('../shields/artwork/', import.meta.url), files = new Map(), art = new Map();
 const read = async name => icons ? readFileSync(`${icons}/${name}.svg`, 'utf8') : (await fetch(`${ICONS}${name}.svg`)).text();
 const channels = c => rgb(hex(c)).map(v => v / 255), short = v => String(Math.round(v * 1000) / 1000);
-async function file(name, lighten, darken) {
-    const id = name.replace(/^shield_?/, '') + (lighten || darken ? `-${hex(lighten ?? 'black').slice(1)}-${hex(darken ?? 'white').slice(1)}` : '');
+async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
+    const id = name.replace(/^shield_?/, '') + (lighten || darken ? `-${hex(lighten ?? 'black').slice(1)}-${hex(darken ?? 'white').slice(1)}` : '') + (dx || dy ? `.o${dx}_${dy}` : '');
     if (files.has(id)) return id;
     let svg = optimize(await read(name), {multipass: true, floatPrecision: 2, plugins: ['preset-default']}).data;
     const root = /<svg[^>]*>/.exec(svg)[0], size = ['width', 'height'].map(k => +new RegExp(` ${k}="([\\d.]+)"`).exec(root)?.[1]);
     if (!size.every(v => v > 0)) throw new Error(`${name}: the artwork has no width and height.`);
-    if (!/viewBox=/.test(root)) svg = svg.replace('<svg', `<svg viewBox="0 0 ${size.join(' ')}"`);
+    const box = (/viewBox="([^"]*)"/.exec(root)?.[1] ?? `0 0 ${size.join(' ')}`).split(/[\s,]+/).map(Number);
+    // (The canvas grows by two times the distance, on the side away from the box, in the units of the viewBox.)
+    const grown = [0, 1].map(i => [dx, dy][i] * box[i + 2] / size[i]), canvas = [box[0] + Math.min(0, 2 * grown[0]), box[1] + Math.min(0, 2 * grown[1]), box[2] + 2 * Math.abs(grown[0]), box[3] + 2 * Math.abs(grown[1])].map(v => Math.round(v * 100) / 100);
+    svg = svg.replace(root, root.replace(/ (?:viewBox|width|height)="[^"]*"/g, '').replace('<svg', `<svg viewBox="${canvas.join(' ')}" width="${size[0] + 2 * Math.abs(dx)}" height="${size[1] + 2 * Math.abs(dy)}"`));
     if (lighten || darken) {
         const l = channels(lighten ?? 'black'), d = channels(darken ?? 'white'), row = i => [0, 1, 2].map(j => i === j ? short(d[i] - l[i]) : 0).join(' ') + ` 0 ${short(l[i])}`;
         if (/id="r"|<filter/.test(svg)) throw new Error(`${name}: the artwork has a filter already.`);
-        svg = svg.replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, `$1<filter id="r" filterUnits="userSpaceOnUse" x="0" y="0" width="${size[0]}" height="${size[1]}" color-interpolation-filters="sRGB"><feColorMatrix values="${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0"/></filter><g filter="url(#r)">$2</g></svg>`);
+        svg = svg.replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, `$1<filter id="r" filterUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" color-interpolation-filters="sRGB"><feColorMatrix values="${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0"/></filter><g filter="url(#r)">$2</g></svg>`);
     }
     files.set(id, svg + '\n');
     return id;
 }
 for (const [network, def] of Object.entries(defs.networks)) {
     if (!def.spriteBlank) continue;
+    // (The box of the number is the image less its padding. A logo has no number.)
+    const p = def.padding ?? {}, offset = def.notext ? [0, 0] : [((p.left ?? 0) - (p.right ?? 0)) / 2, ((p.top ?? 0) - (p.bottom ?? 0)) / 2].map(v => Math.abs(v) >= 1 ? Math.round(v) : 0);
     const images = [];
-    for (const name of [def.spriteBlank].flat()) images.push(await file(name, def.colorLighten, def.colorDarken));
-    // (The box of the number is the image less its padding.)
-    const p = def.padding ?? {}, offset = [((p.left ?? 0) - (p.right ?? 0)) / 2, ((p.top ?? 0) - (p.bottom ?? 0)) / 2];
-    const key = JSON.stringify({images, ...(def.notext ? {notext: true} : {text: hex(def.textColor ?? 'black'), offset})});
+    for (const name of [def.spriteBlank].flat()) images.push(await file(name, def.colorLighten, def.colorDarken, offset));
+    const key = JSON.stringify({images, ...(def.notext ? {notext: true} : {text: hex(def.textColor ?? 'black')})});
     art.set(key, [...(art.get(key) ?? []), network]);
 }
 const pictures = [...art].map(([key, networks]) => ({...JSON.parse(key), networks: networks.sort()})).sort((a, b) => b.networks.length - a.networks.length || (a.images[0] < b.images[0] ? -1 : 1));

@@ -45,10 +45,10 @@ map increases the second number, and a fix increases the third. See [Release](RE
 - MapLibre styles: the sprite has 319 images, in 27 KB at 1x and 61 KB at 2x, where 1.2.1 had 293 images in 63 KB and
   154 KB. A badge and a sign have one image for both color schemes, and the PNG files have a palette of 256 colors:
   a gradient has a few steps less, and the plain colors are exact.
-- Size: Elevation is 38 KB with gzip, where 1.2.1 was 27 KB: 4 KB for the networks, the badges and the shapes of the
-  shields, and 7 KB for the artwork (its URLs, and its place in the shield layer). The shield layer names a network
-  once in an expression, the badges are written short, and the SVG images have single quotes, which are one character
-  in JSON. The OpenFreeMap styles draw the same.
+- Size: Elevation is 32 KB with gzip, where 1.2.1 was 27 KB, with the artwork, 700 networks in place of 207, and the
+  badges. The shield layer names a network once in an expression, with the same lists in each expression; a badge is
+  written short, and the paths of its glyph have one decimal; the SVG images have single quotes, which are one
+  character in JSON. The OpenFreeMap styles draw the same.
 
 ## 1.2.1 (2026-11-25)
 

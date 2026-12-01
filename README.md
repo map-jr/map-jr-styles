@@ -272,7 +272,8 @@ image: the layer draws it from the image of its target.
 icon in white, on a disc in the color of its category, with a gradient from light to dark and a darker rim. Public
 transport (stations, bus stops, airports) has a rounded square in place of the disc. A badge is 17 pixels, has one
 slot (`{{background}}`), and is the same in the light and in the dark scheme. A style has more than a hundred badges,
-so each is written short, and the build writes the attributes of each SVG image with single quotes, which are one
+so each is written short, the paths of its glyph have one decimal (a tenth of a pixel, which does not show, and 5 KB
+of the style with gzip), and the build writes the attributes of each SVG image with single quotes, which are one
 character in JSON where a double quote is two. `BADGES` in `styles/shared.mjs` has the
 categories:
 
@@ -346,9 +347,13 @@ view has its network, so a map of California loads the files of California.
   the plate of the network until the artwork has loaded and when it does not load. A network that has no plate of its
   own has a white sign there.
 - Artwork has one file for each number, or a file for a number of 2, of 3 and of 4 characters. The number has the
-  color and the place that Americana gives it, and is smaller from 3 characters where one file is for each number.
+  color that Americana gives it, and is smaller from 3 characters where one file is for each number.
+- Americana sets the number in a box of the artwork, which is not always in its middle (the number of a California
+  route is below the middle of the spade). A style sets the number in the middle of an image, so such a file has
+  empty space on one side, which puts the box in the middle, and the pixels in its name (`us_ca_2.o0_1`). The number
+  is then in the same place on the artwork and on the plate, and the style needs no place for each network.
 - A logo has no number (the New Jersey Turnpike, the Garden State Parkway, 33 networks): its image is the artwork
-  alone, and its `text-field` is empty. Artwork whose number is far from its middle has no plate either.
+  alone, and its `text-field` is empty.
 - Americana draws some artwork in other colors (the keystone of the Pennsylvania Turnpike is the keystone of
   Pennsylvania in green). Such a file has the colors in its name, and a filter that gives each color its place.
 - The Interstate and the US Highway shield are drawn here (`shields/shapes.mjs`), and have no artwork.
@@ -368,8 +373,8 @@ pentagon with a yellow number, about 500 networks), and each network whose sign 
 The shield layer names a network once in an expression: its `icon-image` is one `match` on the network, with the
 whole image of a look (the artwork, the shape and its colors) in each arm, and `text-color` is another. The arms of the
 expressions have the same lists of networks in the same order, the longest last, so that with gzip a list costs
-little after the first time. Elevation is 38 KB with gzip, of which the road shields (their layer, their shapes and
-the URLs of the artwork) are 14 KB.
+little after the first time. Elevation is 32 KB with gzip, of which the road shields (their layer, their shapes and
+the URLs of the artwork) are 14 KB and the badges 12 KB.
 
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 
