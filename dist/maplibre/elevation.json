@@ -8251,6 +8251,38 @@
             ""
           ],
           [
+            "US:I",
+            "US:I:Alternate",
+            "US:I:Express",
+            "US:I:Express:Toll",
+            "US:I:Future",
+            "US:I:Spur",
+            "US:I:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            9
+          ],
+          [
             "US:MI",
             "US:NC",
             "US:MI:Business",
@@ -9515,9 +9547,9 @@
             ],
             "shield_us_interstate_2-6f7a14",
             3,
-            "shield_us_interstate_3-e7fa27",
+            "shield_us_interstate_3-003e0a",
             4,
-            "shield_us_interstate_4-d4dd7f"
+            "shield_us_interstate_4-6a1986"
           ],
           [
             "US:MI",

@@ -11496,6 +11496,38 @@
             6
           ],
           [
+            "US:I",
+            "US:I:Alternate",
+            "US:I:Express",
+            "US:I:Express:Toll",
+            "US:I:Future",
+            "US:I:Spur",
+            "US:I:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            9
+          ],
+          [
             "US:MI",
             "US:NC",
             "US:MI:Business",
@@ -21238,8 +21270,8 @@
       "dot_9": "<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='3.5 3.5 9 9'><path fill='{{border}}' d='M8 11.5c-1.9 0-3.5-1.6-3.5-3.5S6.1 4.5 8 4.5s3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5' opacity='.25'/><path fill='{{border}}' d='M8 11c-1.7 0-3-1.4-3-3s1.3-3 3-3 3 1.3 3 3-1.4 3-3 3' opacity='.5'/><path fill='{{border}}' d='M8 10.5c-1.4 0-2.5-1.1-2.5-2.5S6.6 5.5 8 5.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5' opacity='.75'/><circle cx='8' cy='8' r='2' fill='{{border}}'/><circle fill='{{color}}' cx='8' cy='8' r='1.5'/></svg>",
       "dot_capital": "<svg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 13 13'><circle cx='6.5' cy='6.5' r='6.2' fill='{{border}}'/><circle fill='{{color}}' cx='6.5' cy='6.5' r='5'/><circle cx='6.5' cy='6.5' r='3.6' fill='{{border}}'/><circle fill='{{color}}' cx='6.5' cy='6.5' r='2.2'/></svg>",
       "shield_us_interstate_2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M2.4 3.3C5.8 4.4 9.1 3.9 12 1.9C14.9 3.9 18.2 4.4 21.6 3.3C23.5 9.4 23.4 17.4 12 21.5C0.6 17.4 0.5 9.4 2.4 3.3z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.3' stroke-linejoin='round'/><use href='#p' fill='{{background}}'/><g clip-path='url(#c)'><path d='M0 0h40v7.3H0z' fill='{{color}}'/><path d='M0 7.3h40v.9H0z' fill='{{border}}'/></g><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.3' stroke-linejoin='round'/></svg>",
-      "shield_us_interstate_3": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M3.3 3.3C7.98 4.4 12.51 3.9 16.5 1.9C20.49 3.9 25.03 4.4 29.7 3.3C32.31 9.4 32.17 17.4 16.5 21.5C0.82 17.4 0.69 9.4 3.3 3.3z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.3' stroke-linejoin='round'/><use href='#p' fill='{{background}}'/><g clip-path='url(#c)'><path d='M0 0h40v7.3H0z' fill='{{color}}'/><path d='M0 7.3h40v.9H0z' fill='{{border}}'/></g><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.3' stroke-linejoin='round'/></svg>",
-      "shield_us_interstate_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M3.8 3.3C9.18 4.4 14.41 3.9 19 1.9C23.59 3.9 28.82 4.4 34.2 3.3C37.21 9.4 37.05 17.4 19 21.5C0.95 17.4 0.79 9.4 3.8 3.3z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.3' stroke-linejoin='round'/><use href='#p' fill='{{background}}'/><g clip-path='url(#c)'><path d='M0 0h40v7.3H0z' fill='{{color}}'/><path d='M0 7.3h40v.9H0z' fill='{{border}}'/></g><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.3' stroke-linejoin='round'/></svg>",
+      "shield_us_interstate_3": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M2.9 3.3C7.01 4.4 11 3.9 14.5 1.9C18 3.9 21.99 4.4 26.1 3.3C28.4 9.4 28.28 17.4 14.5 21.5C0.72 17.4 0.6 9.4 2.9 3.3z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.3' stroke-linejoin='round'/><use href='#p' fill='{{background}}'/><g clip-path='url(#c)'><path d='M0 0h40v7.3H0z' fill='{{color}}'/><path d='M0 7.3h40v.9H0z' fill='{{border}}'/></g><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.3' stroke-linejoin='round'/></svg>",
+      "shield_us_interstate_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M3.4 3.3C8.22 4.4 12.89 3.9 17 1.9C21.11 3.9 25.78 4.4 30.6 3.3C33.29 9.4 33.15 17.4 17 21.5C0.85 17.4 0.71 9.4 3.4 3.3z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.3' stroke-linejoin='round'/><use href='#p' fill='{{background}}'/><g clip-path='url(#c)'><path d='M0 0h40v7.3H0z' fill='{{color}}'/><path d='M0 7.3h40v.9H0z' fill='{{border}}'/></g><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.3' stroke-linejoin='round'/></svg>",
       "shield_us_highway_2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M11.5 1.1C12.36 1.82 13.44 2.25 14.66 2.25C15.84 2.25 16.92 1.82 17.78 1.1L21.9 5.22C21.15 6.3 20.68 7.63 20.68 9.03C20.68 10.03 20.93 11.03 21.33 11.89C21.68 12.65 21.9 13.47 21.9 14.37C21.9 17.52 19.32 20.11 16.16 20.11L15.27 20.11C13.76 20.11 12.4 20.79 11.5 21.9C10.6 20.79 9.24 20.11 7.73 20.11L6.84 20.11C3.68 20.11 1.1 17.52 1.1 14.37C1.1 13.47 1.32 12.65 1.67 11.89C2.07 11.03 2.32 10.03 2.32 9.03C2.32 7.63 1.85 6.3 1.1 5.22L5.22 1.1C6.08 1.82 7.16 2.25 8.34 2.25C9.56 2.25 10.64 1.82 11.5 1.1z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.05' stroke-linejoin='miter' stroke-miterlimit='3'/><use href='#p' fill='{{background}}'/><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.05' stroke-linejoin='miter' stroke-miterlimit='3'/></svg>",
       "shield_us_highway_3": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M14.5 1.1C15.58 1.82 16.95 2.25 18.48 2.25C19.97 2.25 21.33 1.82 22.42 1.1L27.61 5.22C26.67 6.3 26.07 7.63 26.07 9.03C26.07 10.03 26.39 11.03 26.89 11.89C27.34 12.65 27.61 13.47 27.61 14.37C27.61 17.52 24.36 20.11 20.38 20.11L19.25 20.11C17.35 20.11 15.63 20.79 14.5 21.9C13.37 20.79 11.65 20.11 9.75 20.11L8.62 20.11C4.64 20.11 1.39 17.52 1.39 14.37C1.39 13.47 1.66 12.65 2.11 11.89C2.61 11.03 2.93 10.03 2.93 9.03C2.93 7.63 2.33 6.3 1.39 5.22L6.58 1.1C7.67 1.82 9.03 2.25 10.52 2.25C12.05 2.25 13.42 1.82 14.5 1.1z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.05' stroke-linejoin='miter' stroke-miterlimit='3'/><use href='#p' fill='{{background}}'/><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.05' stroke-linejoin='miter' stroke-miterlimit='3'/></svg>",
       "shield_us_highway_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M17 1.1C18.27 1.82 19.87 2.25 21.67 2.25C23.42 2.25 25.01 1.82 26.28 1.1L32.37 5.22C31.27 6.3 30.57 7.63 30.57 9.03C30.57 10.03 30.94 11.03 31.53 11.89C32.05 12.65 32.37 13.47 32.37 14.37C32.37 17.52 28.56 20.11 23.89 20.11L22.57 20.11C20.34 20.11 18.33 20.79 17 21.9C15.67 20.79 13.66 20.11 11.43 20.11L10.11 20.11C5.44 20.11 1.63 17.52 1.63 14.37C1.63 13.47 1.95 12.65 2.47 11.89C3.06 11.03 3.43 10.03 3.43 9.03C3.43 7.63 2.73 6.3 1.63 5.22L7.72 1.1C8.99 1.82 10.58 2.25 12.33 2.25C14.13 2.25 15.73 1.82 17 1.1z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.05' stroke-linejoin='miter' stroke-miterlimit='3'/><use href='#p' fill='{{background}}'/><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.05' stroke-linejoin='miter' stroke-miterlimit='3'/></svg>",

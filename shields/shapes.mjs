@@ -78,7 +78,9 @@ export const SHAPES = {
     // than high, and its number is a pixel smaller from 3 characters and two from 4, to stay off the points.)
     diamond: {sizes: [2, 3, 4], text: [0, -1, -1], svg: s => diamond({2: 26, 3: 33, 4: 37}[s], 24)},
     // The red crown and the white line under it; the number sits in the blue field below them.
-    us_interstate: {sizes: [2, 3, 4], offset: [0, 0.16], svg: s => outlined({2: 24, 3: 33, 4: 38}[s], 23, 24, ['M', 'C', 'C', 'C', 'C'],
+    // (As wide for 3 characters as OSM Americana's, whose shield of 3 is 1.25 times as wide as that of 2, with a number
+    // half a pixel smaller to keep off the curves of the sides.)
+    us_interstate: {sizes: [2, 3, 4], offset: [0, 0.16], text: [0, -0.5, 0], svg: s => outlined({2: 24, 3: 29, 4: 34}[s], 23, 24, ['M', 'C', 'C', 'C', 'C'],
         [[[2.4, 3.3]], [[5.8, 4.4], [9.1, 3.9], [12, 1.9]], [[14.9, 3.9], [18.2, 4.4], [21.6, 3.3]], [[23.5, 9.4], [23.4, 17.4], [12, 21.5]], [[.6, 17.4], [.5, 9.4], [2.4, 3.3]]],
         1.3, '<path d="M0 0h40v7.3H0z" fill="{{color}}"/><path d="M0 7.3h40v.9H0z" fill="{{border}}"/>')},
     us_highway: {sizes: [2, 3, 4], svg: s => outlined({2: 23, 3: 29, 4: 34}[s], 23, 23, ...mirrored(23, US_ROUTE), 1.05, '', 'stroke-linejoin="miter" stroke-miterlimit="3"')},

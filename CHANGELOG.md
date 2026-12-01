@@ -21,6 +21,8 @@ map increases the second number, and a fix increases the third. See [Release](RE
   the lines with a white halo.
 - A route of Michigan and of North Carolina is a white diamond with a black outline (`shield_diamond_2` to `_4`), as
   OSM Americana draws them, in place of the pill.
+- An Interstate shield of 3 characters is narrower: 29 pixels in place of 33, as OSM Americana draws it (1.25 times
+  as wide as the shield of 2), with the number at 9.5 pixels. One of 4 characters is 34 pixels in place of 38.
 - A playground has the slide of Pinhead (`slide`) in place of the person on a swing.
 - The name of a minor peak and of a pass is 0.6 em below its icon, as that of a major peak, in place of 1 em.
 - The train in the white disc of a metro badge is larger: 10.8 pixels in place of 9.6.
