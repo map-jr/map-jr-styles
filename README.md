@@ -325,7 +325,7 @@ dark with a light number in the dark scheme.
 
 The colors, the shapes and the artwork come from OSM Americana: `pnpm run update-shields` downloads its shield
 definitions and its shield artwork, and writes `shields/networks.json` (700 networks with a plate, 120 variants of
-networks, and the artwork of 432 networks) and `shields/artwork/` (201 files). Pass the folder `icons/` of a checkout
+networks, and the artwork of 175 networks) and `shields/artwork/` (194 files). Pass the folder `icons/` of a checkout
 of Americana as the second argument to read the artwork from it: `node scripts/update-shields.mjs "" ../openstreetmap-americana/icons`.
 
 - A network that Americana draws as a plain shape has that shape and its colors.
@@ -357,6 +357,9 @@ view has its network, so a map of California loads the files of California.
 - Americana draws some artwork in other colors (the keystone of the Pennsylvania Turnpike is the keystone of
   Pennsylvania in green). Such a file has the colors in its name, and a filter that gives each color its place.
 - The Interstate and the US Highway shield are drawn here (`shields/shapes.mjs`), and have no artwork.
+- Artwork that is a plain white shape with an outline, the same for each city or region of a country, is left out
+  (the cities and provinces of Korea, the states of Mexico and of Venezuela, the departments of Peru, the cities of
+  the Netherlands: 257 networks, 2 KB of a style with gzip). These networks have their plate.
 - The MapLibre styles have the plates and none of the artwork: a sprite cannot have an image from a URL.
 
 This needs a Map Jr. GL that asks for the first image of a `coalesce` and draws the next one in the meantime
@@ -373,8 +376,8 @@ pentagon with a yellow number, about 500 networks), and each network whose sign 
 The shield layer names a network once in an expression: its `icon-image` is one `match` on the network, with the
 whole image of a look (the artwork, the shape and its colors) in each arm, and `text-color` is another. The arms of the
 expressions have the same lists of networks in the same order, the longest last, so that with gzip a list costs
-little after the first time. Elevation is 32 KB with gzip, of which the road shields (their layer, their shapes and
-the URLs of the artwork) are 14 KB and the badges 12 KB.
+little after the first time. Elevation is 30 KB with gzip, of which the road shields (their layer, their shapes and
+the URLs of the artwork) are 12 KB and the badges 12 KB.
 
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 

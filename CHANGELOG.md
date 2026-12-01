@@ -23,10 +23,10 @@ map increases the second number, and a fix increases the third. See [Release](RE
   `US:PA:Turnpike`, `US:TX:NTTA`), the departmental roads of France (`FR:77:D-road`), the expressways of China, the
   prefectural roads of Japan. A variant of a network (`US:US:Truck`, `US:I:Express`, `US:CA:Business`) has the shield
   of its network in place of the neutral plate. The county roads of the United States keep the neutral plate.
-- Road shields have the artwork of OSM Americana, for the 432 networks that it draws from artwork and their variants:
+- Road shields have the artwork of OSM Americana, for 175 networks that it draws from artwork and their variants:
   the spade of a California route, the keystone of Pennsylvania, the maple leaf of the Trans-Canada Highway, the logo
   of the New Jersey Turnpike. The artwork is not in the style: each file is an image of the style by its URL
-  (`https://styles.map-jr.org/1/shields/<name>.svg`, 201 files), which the map requests when a road in view has its
+  (`https://styles.map-jr.org/1/shields/<name>.svg`, 194 files), which the map requests when a road in view has its
   network. The image is the artwork, with the plate of the network after it in a `coalesce`, until the artwork has
   loaded and when it does not load. This needs a Map Jr. GL with the fix of
   [map-jr/map-jr-gl#2827](https://github.com/map-jr/map-jr-gl/issues/2827): Map Jr. GL to 0.11.0 draws the plates, as
@@ -45,7 +45,7 @@ map increases the second number, and a fix increases the third. See [Release](RE
 - MapLibre styles: the sprite has 319 images, in 27 KB at 1x and 61 KB at 2x, where 1.2.1 had 293 images in 63 KB and
   154 KB. A badge and a sign have one image for both color schemes, and the PNG files have a palette of 256 colors:
   a gradient has a few steps less, and the plain colors are exact.
-- Size: Elevation is 32 KB with gzip, where 1.2.1 was 27 KB, with the artwork, 700 networks in place of 207, and the
+- Size: Elevation is 30 KB with gzip, where 1.2.1 was 27 KB, with the artwork, 700 networks in place of 207, and the
   badges. The shield layer names a network once in an expression, with the same lists in each expression; a badge is
   written short, and the paths of its glyph have one decimal; the SVG images have single quotes, which are one
   character in JSON. The OpenFreeMap styles draw the same.

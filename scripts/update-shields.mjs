@@ -123,8 +123,12 @@ async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
     files.set(id, svg + '\n');
     return id;
 }
+// Left out: artwork that is a plain white shape with an outline, where the same shape is for each city or region of
+// a country (the cities and provinces of Korea, the states of Mexico and of Venezuela, the departments of Peru, the
+// cities of the Netherlands). It is 257 networks, which a style would name for a shape that is little more than a plate.
+const PLAIN = /^shield_(kr_municipal|ve_t|escutcheon_crossbar|nl_city)/;
 for (const [network, def] of Object.entries(defs.networks)) {
-    if (!def.spriteBlank) continue;
+    if (!def.spriteBlank || PLAIN.test([def.spriteBlank].flat()[0])) continue;
     // (The box of the number is the image less its padding. A logo has no number.)
     const p = def.padding ?? {}, offset = def.notext ? [0, 0] : [((p.left ?? 0) - (p.right ?? 0)) / 2, ((p.top ?? 0) - (p.bottom ?? 0)) / 2].map(v => Math.abs(v) >= 1 ? Math.round(v) : 0);
     const images = [];
