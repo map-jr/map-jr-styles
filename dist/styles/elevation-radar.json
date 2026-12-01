@@ -2055,6 +2055,193 @@
       }
     },
     {
+      "id": "poi_peak_pass",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "mountain_peak",
+      "minzoom": 9,
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "==",
+          "class",
+          "saddle"
+        ]
+      ],
+      "layout": {
+        "text-anchor": "top",
+        "text-field": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "elevation-unit"
+            ],
+            "m"
+          ],
+          [
+            "case",
+            [
+              ">",
+              [
+                "to-number",
+                [
+                  "get",
+                  "ele"
+                ],
+                0
+              ],
+              0
+            ],
+            [
+              "concat",
+              [
+                "get",
+                "name_int"
+              ],
+              " (",
+              [
+                "number-format",
+                [
+                  "get",
+                  "ele"
+                ],
+                {}
+              ],
+              " m)"
+            ],
+            [
+              "get",
+              "name_int"
+            ]
+          ],
+          [
+            "case",
+            [
+              ">",
+              [
+                "to-number",
+                [
+                  "get",
+                  "ele_ft"
+                ],
+                0
+              ],
+              0
+            ],
+            [
+              "concat",
+              [
+                "get",
+                "name_int"
+              ],
+              " (",
+              [
+                "number-format",
+                [
+                  "get",
+                  "ele_ft"
+                ],
+                {}
+              ],
+              " ft)"
+            ],
+            [
+              "get",
+              "name_int"
+            ]
+          ]
+        ],
+        "text-font": [
+          "system-ui Regular",
+          "Segoe UI Regular",
+          "Roboto Regular",
+          "sans-serif"
+        ],
+        "text-size": 12,
+        "text-max-width": 6,
+        "icon-image": [
+          "image",
+          "mountain_pass",
+          {
+            "params": {
+              "color": [
+                "case",
+                [
+                  "==",
+                  [
+                    "global-state",
+                    "color-scheme"
+                  ],
+                  "dark"
+                ],
+                "#a4adb5",
+                "#666"
+              ]
+            }
+          }
+        ],
+        "icon-optional": false,
+        "icon-text-fit": "none",
+        "symbol-placement": "point",
+        "text-offset": [
+          0,
+          1
+        ],
+        "visibility": [
+          "case",
+          [
+            "global-state",
+            "relief"
+          ],
+          "visible",
+          "none"
+        ]
+      },
+      "paint": {
+        "text-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#a4adb5",
+          "#666"
+        ],
+        "text-halo-blur": 0.5,
+        "text-halo-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#1b1f24",
+          "#ffffff"
+        ],
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-jr:ssr": {
+          "hidden": true
+        }
+      }
+    },
+    {
       "id": "poi_peak_3",
       "type": "symbol",
       "source": "openmaptiles",
@@ -2072,6 +2259,11 @@
           ">=",
           "rank",
           3
+        ],
+        [
+          "!=",
+          "class",
+          "saddle"
         ]
       ],
       "layout": {
@@ -2177,8 +2369,6 @@
             ],
             "volcano",
             "peak-volcano",
-            "saddle",
-            "mountain_pass",
             "triangle_11"
           ],
           {
@@ -2270,6 +2460,11 @@
           "==",
           "rank",
           2
+        ],
+        [
+          "!=",
+          "class",
+          "saddle"
         ]
       ],
       "layout": {
@@ -2375,8 +2570,6 @@
             ],
             "volcano",
             "peak-volcano",
-            "saddle",
-            "mountain_pass",
             "triangle_11"
           ],
           {
@@ -2473,6 +2666,14 @@
             "rank"
           ],
           1
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "saddle"
         ]
       ],
       "layout": {
@@ -2596,8 +2797,6 @@
             ],
             "volcano",
             "peak-volcano",
-            "saddle",
-            "mountain_pass",
             "triangle_11"
           ],
           {

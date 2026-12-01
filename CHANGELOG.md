@@ -49,7 +49,9 @@ map increases the second number, and a fix increases the third. See [Release](RE
   are no longer drawn at zoom 14 by the POI layers: the transit layers draw them, stations from zoom 12 and stops from
   15.
 - The peaks of rank 2 and of rank 3 and more are drawn: their layers compared the class of the peak with a number,
-  and drew nothing. A volcano and a mountain pass have icons of their own, in Elevation and in Elevation · radar.
+  and drew nothing. A volcano has an icon of its own, in Elevation and in Elevation · radar. A mountain pass is no
+  longer drawn as a peak: it has the sign of a pass and the plain grey label of a minor peak, with its elevation, from
+  zoom 9, in a layer of its own (`poi_peak_pass`) below the peaks.
 - Elevation · radar draws the peaks as Elevation does: each with the triangle, and the peaks of rank 2 from zoom 9
   and of rank 3 from zoom 11 (they had the mountain icon, from zoom 4 and 10).
 - Elevation: the global state `relief` (`true` by default) switches off the hillshade and the labels of peaks, as in

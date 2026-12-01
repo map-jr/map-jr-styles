@@ -284,7 +284,8 @@ other POIs that `HIDDEN` lists; stations and stops are in their own layers.
 The glyphs are from [Pinhead](https://pinhead.ink) (CC0, the npm package `@waysidemapping/pinhead`, whose version is
 in `icons/pinhead/VERSION`), or the glyph of a sprite icon (`sprite:bar`). `pnpm run update-pinhead` copies the
 Pinhead glyphs that `styles/poi.mjs` names into `icons/pinhead/`. The peaks have plain icons by their class: a
-triangle, a volcano of Pinhead, and the sign of a pass (`icons/custom/mountain_pass.svg`).
+triangle, and a volcano of Pinhead. A mountain pass has the sign of a pass (`icons/custom/mountain_pass.svg`) and
+the plain label of a minor peak, in the layer `poi_peak_pass`.
 
 **POI badges.** A POI icon is a badge (`lib/badges.mjs`): the glyph in white, 13 pixels, on a disc of 19 pixels in the
 color of its category, with a gradient from light to dark and a darker rim. Public transport (stations, stops,

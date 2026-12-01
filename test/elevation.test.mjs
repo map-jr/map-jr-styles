@@ -30,7 +30,7 @@ test('the relief and the peaks of Elevation and of Elevation · radar follow the
         assert.deepEqual(style.state.relief, {default: true});
         assert.equal(style.state.peaks, undefined);
         const switched = style.layers.filter(l => Array.isArray(l.layout?.visibility)).map(l => l.id).sort();
-        assert.deepEqual(switched, ['poi_peak_1', 'poi_peak_2', 'poi_peak_3', 'terrain-rgb-terrarium']);
+        assert.deepEqual(switched, ['poi_peak_1', 'poi_peak_2', 'poi_peak_3', 'poi_peak_pass', 'terrain-rgb-terrarium']);
         for (const id of switched) assert.deepEqual(style.layers.find(l => l.id === id).layout.visibility, ['case', ['global-state', 'relief'], 'visible', 'none']);
         // (The relief is the only layer of the elevation tiles: with it off, no layer uses them.)
         assert.deepEqual(style.layers.filter(l => l.source === 'terrarium').map(l => l.id), ['terrain-rgb-terrarium']);
@@ -213,17 +213,27 @@ test('the POI layers leave out street furniture, generic offices, and stops that
 test('the peaks of each rank are drawn, and a volcano and a pass have icons of their own', () => {
     for (const style of [elevation, radar]) {
         const layer = id => style.layers.find(l => l.id === id);
-        assert.deepEqual(layer('poi_peak_2').filter.at(-1), ['==', 'rank', 2]);
-        assert.deepEqual(layer('poi_peak_3').filter.at(-1), ['>=', 'rank', 3]);
+        assert.ok(JSON.stringify(layer('poi_peak_2').filter).includes('["==","rank",2]'));
+        assert.ok(JSON.stringify(layer('poi_peak_3').filter).includes('[">=","rank",3]'));
         for (const id of ['poi_peak_1', 'poi_peak_2', 'poi_peak_3']) {
             const image = layer(id).layout['icon-image'], of = c => evaluate(image, {class: c});
             assert.equal(of('volcano'), 'peak-volcano', id);
-            assert.equal(of('saddle'), 'mountain_pass', id);
             assert.equal(of('peak'), 'triangle_11', id);
+            // (A pass is no peak: it has a layer of its own.)
+            assert.match(JSON.stringify(layer(id).filter.at(-1)), /^\["!=",(\["get",)?"class"\]?,"saddle"\]$/, id);
             // (Elevation · radar draws the peaks as Elevation does, from the same zooms.)
             assert.equal(layer(id).minzoom, elevation.layers.find(l => l.id === id).minzoom, id);
-            for (const c of ['volcano', 'saddle', 'peak']) assert.ok(style.metadata['map-jr:images'][of(c)], `${id} ${c}`);
+            for (const c of ['volcano', 'peak']) assert.ok(style.metadata['map-jr:images'][of(c)], `${id} ${c}`);
         }
+        // A pass has the sign of a pass and the plain look of a minor peak, below the peaks.
+        const pass = layer('poi_peak_pass'), minor = layer('poi_peak_3');
+        assert.deepEqual(pass.filter, ['all', ['==', '$type', 'Point'], ['==', 'class', 'saddle']]);
+        assert.equal(pass.layout['icon-image'][1], 'mountain_pass');
+        assert.ok(style.metadata['map-jr:images'].mountain_pass);
+        assert.deepEqual(pass.paint, minor.paint);
+        assert.deepEqual(pass.layout['text-font'], minor.layout['text-font']);
+        assert.equal(pass.minzoom, layer('poi_peak_2').minzoom);
+        assert.ok(style.layers.indexOf(pass) < style.layers.indexOf(minor));
     }
     // (Elevation · zero has no peaks, nor their images.)
     assert.equal(zero.metadata['map-jr:images']['mountain_pass'], undefined);
