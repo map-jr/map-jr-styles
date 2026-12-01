@@ -15,6 +15,12 @@ map increases the second number, and a fix increases the third. See [Release](RE
 - A sign keeps its colors in the dark scheme: a US Highway shield, a US state route and each other black number on a
   white sign are white in dark too. Only the neutral plate of a network that is not listed follows the scheme, and in
   light it has a grey outline in place of a black one.
+- More road networks have the colors of their signs. A network that OSM Americana draws from artwork has a plate in
+  the colors of the artwork: the New Jersey Turnpike is white on green, the Garden State Parkway yellow on green, a
+  California route white on green, a Minnesota route white on blue with a yellow outline, a Kansas route black on
+  yellow. In the United States this also covers the turnpikes, parkways and toll roads below a state
+  (`US:NJ:NJTP`, `US:PA:Turnpike`, `US:TX:NTTA`). A variant of a network (`US:US:Truck`, `US:I:Express`,
+  `US:CA:Business`) has the shield of its network in place of the neutral plate. County roads keep the neutral plate.
 - POI icons are badges: a white glyph on a disc in the color of its category (food, shops, leisure, lodging, outdoors,
   health, education, worship, services, transport), with a gradient and a darker rim, the same in light and dark.
   Public transport has a rounded square. The icon of an airport label is the badge too. See
@@ -26,8 +32,8 @@ map increases the second number, and a fix increases the third. See [Release](RE
   and has no `raster-saturation` and no `raster-brightness-min`; the ice of the land cover has its light color in
   dark too; the dashed outline of parks is gone (the layer `park_outline` is removed).
 - Elevation · radar: the water is `#d8dae2` in light and `#333e49` in dark.
-- MapLibre styles: the sprite has 234 images in place of 293 (75 KB at 1x, 213 KB at 2x), because a badge and a sign
-  have one image for both color schemes.
+- MapLibre styles: the sprite has 314 images (104 KB at 1x, 283 KB at 2x). A badge and a sign have one image for both
+  color schemes, and there are more looks of road shields.
 
 ## 1.2.1 (2026-11-25)
 

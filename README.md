@@ -80,7 +80,7 @@ Each differs from the Map Jr. GL style in three things:
   can have, named by the icon and a hash of its colors (`arrow-94b3af`). The `icon-image` of a layer chooses the name
   with a `match` on the class, and has a `case` on `color-scheme` where the two branches differ. A road shield is one
   image for each shape, number of characters and set of colors, chosen by a `step` on the length of the route number.
-  The sprite has 234 images: 75 KB at 1x, 213 KB at 2x.
+  The sprite has 314 images: 104 KB at 1x, 283 KB at 2x.
 - **The labels use glyphs.** The fonts of the system become the Noto Sans fonts of OpenFreeMap
   (`https://tiles.openfreemap.org/fonts/`): Regular, and Bold for Semibold and Bold, and Italic for both italics. So
   the labels look less like the platform than in Map Jr. GL.
@@ -301,19 +301,36 @@ The field has a slight gradient from light to dark.
 |---|---|
 | `us_interstate` | US Interstates |
 | `us_highway` | US Highways |
-| `pill` | US state routes, and the networks Americana draws as a pill or an ellipse |
+| `pill` | US state routes, in the colors of the state where its sign has some, and the networks Americana draws as a pill or an ellipse |
 | `hex` | German Autobahn, Italian autostrade, and the networks Americana draws as a horizontal hexagon |
-| `rect` | The other networks, with the colors of their signs; a neutral plate for a network that is not listed |
+| `rect` | The other networks, with the colors of their signs or of their artwork; a neutral plate for a network that is not listed |
 
 A sign keeps its colors in both color schemes: a US Highway shield, a US state route and each other black number on
 a white sign are white in the dark scheme too, as the blue Interstate shield is blue in both. Only the neutral plate
 of a network that is not listed follows the scheme (`PLATE` in `styles/shared.mjs`): white with a grey outline, and
 dark with a light number in the dark scheme.
 
-The colors and shapes come from the shield definitions of OSM Americana: `pnpm run update-shields` downloads them
-and writes `shields/networks.json`. It keeps the networks of a country, state or province (about 200) and leaves out
-county and city networks. A shield that Americana draws from artwork (most US states, Mexico, Korea) gets the pill or
-the neutral plate here, unless `MANUAL` in `shields/shields.mjs` gives it a look.
+The colors and shapes come from OSM Americana: `pnpm run update-shields` downloads its shield definitions and its
+shield artwork, and writes `shields/networks.json` (about 430 networks, and 120 variants of them).
+
+- A network that Americana draws as a plain shape has that shape and its colors.
+- A network that Americana draws from artwork (most US states, the New Jersey Turnpike, the highways of Japan) has a
+  plain plate in the colors of the artwork: the most common color inside it, and the most common color along its
+  edge. So the New Jersey Turnpike is white on green, the Garden State Parkway yellow on green, a California route
+  white on green, and a Kansas route black on yellow. Artwork of many colors, with no color for a plate, is left out.
+- A variant of a network, which has a banner over its shield in Americana (`US:US:Truck`, `US:I:Express`,
+  `US:CA:Business`), has the look of its network.
+- `MANUAL` in `shields/shields.mjs` wins over both, and a US state that neither lists has the pill.
+
+Left out, to keep the styles small: outside the United States, a network below a country or a state (a name of three
+parts and more, such as `FR:01:D-road` or `CA:ON:primary`); in the United States, the county roads (the blue pentagon)
+and each other network below a state whose sign is a black number on white. Each of these has the neutral plate.
+
+| Networks | Map Jr. GL style, gzip | MapLibre style, gzip | Sprite at 2x |
+|---|---|---|---|
+| As it is (about 550) | 30 KB | 13 KB | 314 images, 283 KB |
+| With the networks below a country or a state outside the United States (about 1,300) | about 35 KB | about 16 KB | about 350 images, 310 KB |
+| With each network of Americana, the US county roads too (about 2,000) | about 51 KB | about 60 KB | about 370 images, 320 KB |
 
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 

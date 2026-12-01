@@ -19,8 +19,6 @@ const SIGN = {background: '#ffffff', border: '#000000', text: '#000000'};
 const MANUAL = [
     {shape: 'us_interstate', background: BLUE, color: RED, border: '#ffffff', text: '#ffffff', networks: ['US:I']},
     {shape: 'us_highway', ...SIGN, networks: ['US:US']},
-    // (Most states have a shield of their own in Americana. Here each gets the pill, as the source styles did.)
-    {shape: 'pill', ...SIGN, networks: US_STATES},
     // White on blue is the sign of the Autobahn; the shade is the blue of Americana.
     {shape: 'hex', background: BLUE, border: '#ffffff', text: '#ffffff', networks: ['BAB']},
     // In Americana: an upright octagon (Italy), a fishhead (New Zealand) and an upright hexagon (Serbia), with these colors.
@@ -38,10 +36,13 @@ const MANUAL = [
 ];
 
 /**
- * The look of each network: MANUAL, then shields/networks.json (made by scripts/update-shields.mjs from Americana).
- * Each keeps the colors of the real sign in both color schemes; only a network that is not listed follows the scheme,
- * with the neutral plate of the style.
+ * The look of each network: MANUAL, then shields/networks.json (made by scripts/update-shields.mjs from Americana),
+ * then the pill for a US state that neither has. A variant of a network (US:US:Truck of US:US) has the look of its
+ * network. Each keeps the colors of the real sign in both color schemes; only a network that is not listed follows
+ * the scheme, with the neutral plate of the style.
  */
-const taken = new Set(MANUAL.flatMap(n => n.networks));
-export const NETWORKS = [...MANUAL, ...JSON.parse(readFileSync(new URL('./networks.json', import.meta.url), 'utf8'))
-    .map(n => ({...n, networks: n.networks.filter(x => !taken.has(x))})).filter(n => n.networks.length)];
+const {looks, variants} = JSON.parse(readFileSync(new URL('./networks.json', import.meta.url), 'utf8'));
+const taken = new Set();
+export const NETWORKS = [...MANUAL, ...looks, {shape: 'pill', ...SIGN, networks: US_STATES}]
+    .map(n => ({...n, networks: n.networks.filter(x => !taken.has(x) && taken.add(x))})).filter(n => n.networks.length);
+for (const [variant, network] of Object.entries(variants)) if (!taken.has(variant)) NETWORKS.find(n => n.networks.includes(network))?.networks.push(variant);

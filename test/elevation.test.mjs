@@ -61,6 +61,18 @@ test('a road shield is an image of its shape for the number of characters, and d
         assert.equal(forNetwork(params.background, network), '#ffffff', network);
         assert.equal(forNetwork(paint['text-color'], network), '#000000', network);
     }
+    // A network that Americana draws from artwork has the colors of the artwork, also below a state.
+    for (const [network, background, text] of [['US:NJ:NJTP', '#006747', '#ffffff'], ['US:NJ:GSP', '#006747', '#ffcd00'], ['US:CA', '#006747', '#ffffff'], ['US:KS', '#ffcd00', '#000000']]) {
+        assert.equal(forNetwork(params.background, network), background, network);
+        assert.equal(forNetwork(paint['text-color'], network), text, network);
+    }
+    assert.equal(forNetwork(name[1], 'US:CA'), 'shield_pill_');
+    // A variant of a network has the shield of its network.
+    assert.equal(forNetwork(name[1], 'US:US:Truck'), 'shield_us_highway_');
+    assert.equal(forNetwork(name[1], 'US:I:Express'), 'shield_us_interstate_');
+    assert.equal(forNetwork(params.background, 'US:CA:Business'), '#006747');
+    // (A county road is not listed.)
+    assert.deepEqual(forNetwork(params.background, 'US:NJ:CR').slice(0, 2), ['case', DARK]);
     assert.equal(forNetwork(params.background, 'US:I'), '#003f87');
     assert.equal(forNetwork(params.color, 'US:I'), '#bf2033');
     // Only a network that is not listed has the plate of the color scheme.
