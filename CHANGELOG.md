@@ -15,12 +15,14 @@ map increases the second number, and a fix increases the third. See [Release](RE
 - A sign keeps its colors in the dark scheme: a US Highway shield, a US state route and each other black number on a
   white sign are white in dark too. Only the neutral plate of a network that is not listed follows the scheme, and in
   light it has a grey outline in place of a black one.
-- More road networks have the colors of their signs. A network that OSM Americana draws from artwork has a plate in
-  the colors of the artwork: the New Jersey Turnpike is white on green, the Garden State Parkway yellow on green, a
-  California route white on green, a Minnesota route white on blue with a yellow outline, a Kansas route black on
-  yellow. In the United States this also covers the turnpikes, parkways and toll roads below a state
-  (`US:NJ:NJTP`, `US:PA:Turnpike`, `US:TX:NTTA`). A variant of a network (`US:US:Truck`, `US:I:Express`,
-  `US:CA:Business`) has the shield of its network in place of the neutral plate. County roads keep the neutral plate.
+- More road networks have the colors of their signs: 700, and 120 variants of them, in place of 207. A network that
+  OSM Americana draws from artwork has a plate in the colors of the artwork: the New Jersey Turnpike is white on
+  green, the Garden State Parkway yellow on green, a California route white on green, a Minnesota route white on blue
+  with a yellow outline, a Kansas route black on yellow. A network below a country or a state is kept when its sign
+  has colors of its own: the turnpikes, parkways and toll roads of the United States (`US:NJ:NJTP`,
+  `US:PA:Turnpike`, `US:TX:NTTA`), the departmental roads of France (`FR:77:D-road`), the expressways of China, the
+  prefectural roads of Japan. A variant of a network (`US:US:Truck`, `US:I:Express`, `US:CA:Business`) has the shield
+  of its network in place of the neutral plate. The county roads of the United States keep the neutral plate.
 - POI icons are badges: a white glyph on a disc in the color of its category (food, shops, leisure, lodging, outdoors,
   health, education, worship, services, transport), with a gradient and a darker rim, the same in light and dark.
   Public transport has a rounded square. The icon of an airport label is the badge too. See
@@ -32,8 +34,11 @@ map increases the second number, and a fix increases the third. See [Release](RE
   and has no `raster-saturation` and no `raster-brightness-min`; the ice of the land cover has its light color in
   dark too; the dashed outline of parks is gone (the layer `park_outline` is removed).
 - Elevation · radar: the water is `#d8dae2` in light and `#333e49` in dark.
-- MapLibre styles: the sprite has 314 images (104 KB at 1x, 283 KB at 2x). A badge and a sign have one image for both
-  color schemes, and there are more looks of road shields.
+- MapLibre styles: the sprite has 319 images (84 KB at 1x, 232 KB at 2x). A badge and a sign have one image for both
+  color schemes, there are more looks of road shields, and the PNG files are written smaller, with the same pixels.
+- Size: Elevation is 206 KB (31 KB with gzip), where 1.2.1 was 177 KB (27 KB). The shield layer names a network once
+  in an expression, the badges are written short, and the SVG images have single quotes, which are one character in
+  JSON. This also makes the OpenFreeMap styles up to 7 KB smaller; their images draw the same.
 
 ## 1.2.1 (2026-11-25)
 

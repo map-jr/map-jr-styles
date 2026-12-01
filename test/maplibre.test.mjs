@@ -6,6 +6,7 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {validateStyleMin} from '@maplibre/maplibre-gl-style-spec';
 import {maplibre, sheet} from '../lib/maplibre.mjs';
+import {decode, encode} from '../lib/png.mjs';
 
 const dir = new URL('../dist/', import.meta.url).pathname, read = f => JSON.parse(readFileSync(join(dir, f), 'utf8'));
 const names = readdirSync(join(dir, 'maplibre')).filter(f => f.endsWith('.min.json') && !f.startsWith('sprite')).map(f => f.slice(0, -'.min.json'.length));
@@ -56,18 +57,22 @@ test('an image has one name for each set of colors, and a dark one for the dark 
 
 test('a shield is one image for each shape, number of characters and set of colors, chosen by a step on the length', () => {
     const style = read('maplibre/elevation.min.json'), image = style.layers.find(l => l.id === 'road_shield').layout['icon-image'];
-    // (2 characters and fewer, then 3, 4, 5, and 6 and more.)
-    assert.deepEqual(image.slice(0, 2), ['step', ['length', ['coalesce', ['get', 'route_1_ref'], ['get', 'ref'], '']]]);
-    assert.deepEqual(image.slice(3).filter((_, i) => i % 2 === 0), [3, 4, 5, 6]);
-    const of = (network, length) => { let v = image[2]; for (let i = 3; i < image.length; i += 2) if (length >= image[i]) v = image[i + 1]; const at = v.findIndex(x => [x].flat().includes(network)); return at < 0 ? v.at(-1) : v[at + 1]; };
+    // A match on the network, which names a network once, with a step on the length of the number for each look.
+    assert.deepEqual(image.slice(0, 2), ['match', ['coalesce', ['get', 'route_1_network'], '']]);
+    assert.equal(JSON.stringify(image).split('"US:NJ:NJTP"').length, 2);
+    const arm = network => { const at = image.findIndex((x, i) => i > 1 && i % 2 === 0 && i < image.length - 1 && [x].flat().includes(network)); return at < 0 ? image.at(-1) : image[at + 1]; };
+    const of = (network, length) => { const step = arm(network); let v = step[2]; for (let i = 3; i < step.length; i += 2) if (length >= step[i]) v = step[i + 1]; return v; };
+    assert.deepEqual(arm('US:I').slice(0, 2), ['step', ['length', ['coalesce', ['get', 'route_1_ref'], ['get', 'ref'], '']]]);
     assert.match(of('US:I', 2), /^shield_us_interstate_2-[0-9a-f]{6}$/);
     assert.match(of('US:I', 3), /^shield_us_interstate_3-[0-9a-f]{6}$/);
-    // (An Interstate shield is drawn for 4 characters at most, a plate for 6.)
-    assert.equal(of('US:I', 6), of('US:I', 4));
+    // (An Interstate shield is drawn for 4 characters at most, a plate for 6: 2 and fewer, then 3, 4, 5, and 6 and more.)
+    assert.deepEqual(arm('US:I').slice(3).filter((_, i) => i % 2 === 0), [3, 4]);
+    assert.deepEqual(arm('FR:A-road').slice(3).filter((_, i) => i % 2 === 0), [3, 4, 5, 6]);
     assert.match(of('FR:A-road', 6), /^shield_rect_6-/);
+    assert.equal(of('US:US:Truck', 2), of('US:US', 2));
     // A sign keeps its colors in the dark branch: one image. A network that is not listed has the plate of each branch.
     assert.equal(typeof of('US:US', 2), 'string');
-    assert.deepEqual(of('no such network', 2).slice(0, 2), ['case', ['==', ['global-state', 'color-scheme'], 'dark']]);
+    assert.deepEqual(arm('no such network').slice(0, 2), ['case', ['==', ['global-state', 'color-scheme'], 'dark']]);
     // (A shield does not stretch.)
     for (const [id, v] of Object.entries(sprite)) if (id.startsWith('shield_')) assert.ok(!v.stretchX && !v.content, id);
 });
@@ -99,4 +104,19 @@ test('maplibre turns params into names, reads the filter, and keeps a step on th
     const files = sheet(entries);
     assert.deepEqual(Object.keys(files).sort(), ['.json', '.png', '@2x.json', '@2x.png']);
     assert.equal(Object.keys(JSON.parse(files['.json'])).length, 5);
+});
+
+test('the sprite is a PNG that decodes to the pixels it was made from', () => {
+    // (Each filter type: rows of a gradient, of noise, of one color, and of a pattern that repeats every pixel.)
+    const width = 9, height = 6, data = Buffer.from(Array.from({length: width * height * 4}, (_, i) => [i, i * 37 + (i >> 3) * 11, 200, (i >> 2) % 2 * 255, i * i][(i / (width * 4) | 0) % 5] & 255));
+    const file = encode({width, height, data}), back = decode(file);
+    assert.deepEqual([back.width, back.height], [width, height]);
+    assert.ok(back.data.equals(data));
+    assert.deepEqual([...file.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+    // The sprite of dist/: its size is the one of its index, at each ratio.
+    for (const [suffix, index] of [['', sprite], ['@2x', sprite2x]]) {
+        const png = decode(readFileSync(join(dir, `maplibre/sprite${suffix}.png`)));
+        assert.equal(png.width, 256 * (suffix ? 2 : 1));
+        assert.ok(Math.max(...Object.values(index).map(e => e.y + e.height)) <= png.height);
+    }
 });

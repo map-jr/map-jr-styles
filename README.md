@@ -80,7 +80,9 @@ Each differs from the Map Jr. GL style in three things:
   can have, named by the icon and a hash of its colors (`arrow-94b3af`). The `icon-image` of a layer chooses the name
   with a `match` on the class, and has a `case` on `color-scheme` where the two branches differ. A road shield is one
   image for each shape, number of characters and set of colors, chosen by a `step` on the length of the route number.
-  The sprite has 314 images: 104 KB at 1x, 283 KB at 2x.
+  The PNG files have the pixels that resvg draws, written with the filter of each row and the compression that make
+  the file smallest (`lib/png.mjs`).
+  The sprite has 319 images: 84 KB at 1x, 232 KB at 2x.
 - **The labels use glyphs.** The fonts of the system become the Noto Sans fonts of OpenFreeMap
   (`https://tiles.openfreemap.org/fonts/`): Regular, and Bold for Semibold and Bold, and Italic for both italics. So
   the labels look less like the platform than in Map Jr. GL.
@@ -245,6 +247,7 @@ styles/*.mjs           one module for each style (or family): its dark palette a
 styles/shared.mjs      the dark icon colors, the categories of the POI badges and the neutral shield plate
 lib/                   the build steps
 lib/badges.mjs         a POI icon as a badge
+lib/png.mjs            reads and writes the PNG of a sprite
 lib/maplibre.mjs       the MapLibre styles and their sprite
 ```
 
@@ -261,7 +264,9 @@ image: the layer draws it from the image of its target.
 **POI badges.** Elevation and Elevation · zero draw a POI icon as a badge (`lib/badges.mjs`): the glyph of the sprite
 icon in white, on a disc in the color of its category, with a gradient from light to dark and a darker rim. Public
 transport (stations, bus stops, airports) has a rounded square in place of the disc. A badge is 17 pixels, has one
-slot (`{{background}}`), and is the same in the light and in the dark scheme. `BADGES` in `styles/shared.mjs` has the
+slot (`{{background}}`), and is the same in the light and in the dark scheme. A style has more than a hundred badges,
+so each is written short, and the build writes the attributes of each SVG image with single quotes, which are one
+character in JSON where a double quote is two. `BADGES` in `styles/shared.mjs` has the
 categories:
 
 | Category | Color | Classes |
@@ -311,7 +316,7 @@ of a network that is not listed follows the scheme (`PLATE` in `styles/shared.mj
 dark with a light number in the dark scheme.
 
 The colors and shapes come from OSM Americana: `pnpm run update-shields` downloads its shield definitions and its
-shield artwork, and writes `shields/networks.json` (about 430 networks, and 120 variants of them).
+shield artwork, and writes `shields/networks.json` (700 networks, and 120 variants of them).
 
 - A network that Americana draws as a plain shape has that shape and its colors.
 - A network that Americana draws from artwork (most US states, the New Jersey Turnpike, the highways of Japan) has a
@@ -322,15 +327,16 @@ shield artwork, and writes `shields/networks.json` (about 430 networks, and 120 
   `US:CA:Business`), has the look of its network.
 - `MANUAL` in `shields/shields.mjs` wins over both, and a US state that neither lists has the pill.
 
-Left out, to keep the styles small: outside the United States, a network below a country or a state (a name of three
-parts and more, such as `FR:01:D-road` or `CA:ON:primary`); in the United States, the county roads (the blue pentagon)
-and each other network below a state whose sign is a black number on white. Each of these has the neutral plate.
+A network below a country or a state (a name of three parts and more) is kept when its sign has colors of its own:
+the turnpikes, parkways and toll roads of the United States (`US:NJ:NJTP`), the departmental roads of France
+(`FR:77:D-road`), the expressways of China, the prefectural roads of Japan, the state routes of Australia. Two kinds
+are left out, to keep the styles small, and have the neutral plate: the county roads of the United States (the blue
+pentagon with a yellow number, about 500 networks), and each network whose sign is a white plate with a black outline
+(about 650, such as `CA:ON:primary` and the roads of a Korean city).
 
-| Networks | Map Jr. GL style, gzip | MapLibre style, gzip | Sprite at 2x |
-|---|---|---|---|
-| As it is (about 550) | 30 KB | 13 KB | 314 images, 283 KB |
-| With the networks below a country or a state outside the United States (about 1,300) | about 35 KB | about 16 KB | about 350 images, 310 KB |
-| With each network of Americana, the US county roads too (about 2,000) | about 51 KB | about 60 KB | about 370 images, 320 KB |
+The shield layer names a network once in an expression: its `icon-image` is one `match` on the network, with the
+whole image of a look (the shape and its colors) in each arm, and `text-color` is another. So a network costs about
+40 bytes in a style, and the Elevation style with all 2,000 networks of Americana would be about 50 KB larger.
 
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 

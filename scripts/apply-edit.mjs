@@ -5,7 +5,7 @@
 // again, and keeps a change only when it removes differences and adds none. A difference that no change removes is
 // listed, and nothing is written for it. After writing, it builds from the files again and lists what still differs.
 import {buildIcons} from '../lib/icons.mjs';
-import {DARK} from '../lib/style.mjs';
+import {DARK, quoted} from '../lib/style.mjs';
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {resolve, basename} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -115,7 +115,7 @@ function run(s, source, pairs) {
     for (let again = true; again;) {
         again = false;
         if (pairs) use(pairs);
-        try { const style = structuredClone(source); s.build(style, icons); return style; }
+        try { const style = structuredClone(source); s.build(style, icons); return quoted(style); }
         catch (e) {
             const unused = pairs && /^palette: the style has no color pair (.*)$/.exec(e.message)?.[1].split('; ');
             if (unused) { unused.forEach(k => delete pairs[k]); again = true; }
@@ -184,7 +184,7 @@ if (applied.length) {
 const mod = await load(s.module, true), again = (mod.styles?.find(x => x.name === s.name) ?? mod).build;
 const style = JSON.parse(readFileSync(s.source, 'utf8'));
 again(style, icons);
-const left = differences(style, saved);
+const left = differences(quoted(style), saved);
 console.log(left.length ? `The build differs from the saved style in ${left.length} ${left.length === 1 ? 'place' : 'places'}:` : 'The build gives the saved style.');
 for (const d of left) console.log(`  differs  ${where(d)}`);
 process.exitCode = left.length ? 1 : 0;

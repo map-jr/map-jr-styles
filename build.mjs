@@ -3,6 +3,7 @@
 //   node build.mjs --check   fail when dist/ is not what the sources give (for CI)
 import {buildIcons} from './lib/icons.mjs';
 import {maplibre, sheet} from './lib/maplibre.mjs';
+import {quoted} from './lib/style.mjs';
 import {readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync} from 'node:fs';
 
 const check = process.argv.includes('--check'), out = {};
@@ -24,8 +25,8 @@ for (const file of readdirSync('styles').filter(f => f.endsWith('.mjs') && f !==
         // (The limits map-jr-gl sets for the images of a style.)
         if (images.length > 200) throw new Error(`${name}: ${images.length} images, and a style can carry 200.`);
         for (const [image, v] of images) if ((v.image ?? v).length > 200_000) throw new Error(`${name}: the image "${image}" is longer than 200,000 characters.`);
-        out[`styles/${name}.json`] = JSON.stringify(style, null, 2) + '\n';
-        out[`styles/${name}.min.json`] = JSON.stringify(style);
+        out[`styles/${name}.json`] = JSON.stringify(quoted(style), null, 2) + '\n';
+        out[`styles/${name}.min.json`] = JSON.stringify(quoted(style));
         // A style with a light and a dark branch has a MapLibre version too, with a sprite sheet. (The OpenFreeMap
         // styles are the ones of OpenFreeMap, which MapLibre reads already.)
         if (style.state?.['color-scheme'] === undefined) continue;

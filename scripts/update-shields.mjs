@@ -8,39 +8,18 @@
 // `variants`: a network that carries a banner in Americana (US:US:Truck, with "TRK" over the shield of US:US) is
 // listed with its network, and has the look of that network without the banner.
 //
-// Left out, to keep the styles small:
-// - A network below a country or a state (a name of three parts and more, as "FR:01:D-road" or "CA:ON:primary"),
-//   outside the United States: about 670 networks, which make a style a quarter larger.
-// - In the United States, the county roads (the blue pentagon with a yellow number, about 500 networks) and each
-//   other network below a state whose sign is a black number on white (about 250): that is the neutral plate of the
-//   styles. The others are kept: the turnpikes, the parkways, the toll roads and the business routes.
+// Left out, to keep the styles small, of the networks below a country or a state (a name of three parts and more, as
+// "US:NJ:Bergen" or "KR:41:Ansan"): the county roads of the United States (the blue pentagon with a yellow number,
+// about 500 networks), and each network whose sign is a white plate with a black outline (about 650), which is the
+// neutral plate of the styles but for the color of the number. The others are kept: the turnpikes, parkways and toll
+// roads of the United States, the departmental roads of France, the expressways of China, the prefectural roads of
+// Japan, the state routes of Australia.
 import {readFileSync, writeFileSync} from 'node:fs';
-import {inflateSync} from 'node:zlib';
+import {decode as png} from '../lib/png.mjs';
 
 const HOST = 'https://americanamap.org/', dir = process.argv[2];
 const get = async (file, as) => dir ? (as === 'json' ? JSON.parse(readFileSync(`${dir}/${file}`, 'utf8')) : readFileSync(`${dir}/${file}`)) : as === 'json' ? (await fetch(HOST + file)).json() : Buffer.from(await (await fetch(HOST + file)).arrayBuffer());
 const defs = await get('shields.json', 'json'), sprites = await get(dir ? 'sprite@2x.json' : 'sprites/sprite@2x.json', 'json'), sheet = png(await get(dir ? 'sprite@2x.png' : 'sprites/sprite@2x.png'));
-
-/** The pixels of a PNG of 8 bits for each of red, green, blue and alpha, not interlaced: {width, height, data}. */
-function png(file) {
-    const chunks = []; let width, height;
-    for (let at = 8; at < file.length;) {
-        const length = file.readUInt32BE(at), type = file.toString('latin1', at + 4, at + 8), body = file.subarray(at + 8, at + 8 + length);
-        if (type === 'IHDR') { width = body.readUInt32BE(0); height = body.readUInt32BE(4); if (body[8] !== 8 || body[9] !== 6 || body[12] !== 0) throw new Error('The sprite is not an RGBA PNG of 8 bits, not interlaced.'); }
-        if (type === 'IDAT') chunks.push(body);
-        at += length + 12;
-    }
-    const raw = inflateSync(Buffer.concat(chunks)), stride = width * 4, data = Buffer.alloc(stride * height);
-    for (let y = 0; y < height; y++) {
-        const filter = raw[y * (stride + 1)], line = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
-        for (let i = 0; i < stride; i++) {
-            const a = i >= 4 ? data[y * stride + i - 4] : 0, b = y ? data[(y - 1) * stride + i] : 0, c = y && i >= 4 ? data[(y - 1) * stride + i - 4] : 0;
-            const p = a + b - c, paeth = Math.abs(p - a) <= Math.abs(p - b) && Math.abs(p - a) <= Math.abs(p - c) ? a : Math.abs(p - b) <= Math.abs(p - c) ? b : c;
-            data[y * stride + i] = line[i] + [0, a, b, (a + b) >> 1, paeth][filter];
-        }
-    }
-    return {width, height, data};
-}
 
 // The sign colors of Americana. A color of the artwork becomes the nearest of them, so that the pixels between two
 // colors do not count as colors of their own.
@@ -95,14 +74,13 @@ function look(network, def) {
     return {shape: /^US:[A-Z]{2}$/.test(network) ? 'pill' : 'rect', background, border, text};
 }
 
-const SIGN = JSON.stringify(['#ffffff', '#000000', '#000000']);
 const looks = new Map(), variants = {};
 let skipped = 0;
 for (const [network, def] of Object.entries(defs.networks)) {
     if (network === 'default') continue;
     const v = look(network, def), local = network.split(':').length > 2;
     if (!v || !/^#[0-9a-f]{6}$/i.test(v.background + '')) { skipped++; continue; }
-    if (local && (!network.startsWith('US:') || def.shapeBlank?.drawFunc === 'pentagon' || JSON.stringify([v.background, v.border, v.text]) === SIGN)) { skipped++; continue; }
+    if (local && (def.shapeBlank?.drawFunc === 'pentagon' || v.background === '#ffffff' && v.border === '#000000')) { skipped++; continue; }
     const key = JSON.stringify(v);
     looks.set(key, [...(looks.get(key) ?? []), network]);
 }

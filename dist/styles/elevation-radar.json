@@ -3249,8 +3249,8 @@
     "studio:source": "https://whatismyelevation.com/styles/radar.json",
     "studio:palette": "Slate land, ink water, sage vegetation, warm arterial roads. Light branch preserves the source style.",
     "map-jr:images": {
-      "mountain_11": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 17 17\"><rect width=\"15\" height=\"15\" x=\"1\" y=\"1\" fill=\"{{border}}\" stroke=\"{{border}}\" stroke-linejoin=\"round\" stroke-width=\"2\" rx=\"7.5\" ry=\"7.5\"/><rect width=\"15\" height=\"15\" x=\"1\" y=\"1\" fill=\"{{background}}\" rx=\"7.5\" ry=\"7.5\"/><path fill=\"{{color}}\" d=\"M8.518 4.232a.56.56 0 0 0-.495.268l-4 6.66c-.222.37.045.84.477.84h8c.432 0 .7-.47.477-.84l-4-6.66a.56.56 0 0 0-.46-.268m.002.922L11.432 10h-.672L9.416 8.773 8.52 10l-.895-1.227L6.281 10H5.61z\"/></svg>",
-      "triangle_11": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 15 15\"><path fill=\"{{color}}\" d=\"M7.517 3.232a.56.56 0 0 0-.493.268l-4 6.66c-.223.37.044.84.476.84h8c.432 0 .699-.47.476-.84l-4-6.66a.56.56 0 0 0-.459-.268\"/></svg>"
+      "mountain_11": "<svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'><rect width='15' height='15' x='1' y='1' fill='{{border}}' stroke='{{border}}' stroke-linejoin='round' stroke-width='2' rx='7.5' ry='7.5'/><rect width='15' height='15' x='1' y='1' fill='{{background}}' rx='7.5' ry='7.5'/><path fill='{{color}}' d='M8.518 4.232a.56.56 0 0 0-.495.268l-4 6.66c-.222.37.045.84.477.84h8c.432 0 .7-.47.477-.84l-4-6.66a.56.56 0 0 0-.46-.268m.002.922L11.432 10h-.672L9.416 8.773 8.52 10l-.895-1.227L6.281 10H5.61z'/></svg>",
+      "triangle_11": "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'><path fill='{{color}}' d='M7.517 3.232a.56.56 0 0 0-.493.268l-4 6.66c-.223.37.044.84.476.84h8c.432 0 .699-.47.476-.84l-4-6.66a.56.56 0 0 0-.459-.268'/></svg>"
     }
   }
 }
