@@ -4,7 +4,7 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
-## 1.3.0 (unreleased)
+## 1.3.0 (2026-12-01)
 
 - Road shields are drawn again. A shield no longer stretches around its number: each shape is drawn for each number
   of characters (`shield_us_interstate_2`, `shield_us_interstate_3`), and the number is set in the middle of it, so
