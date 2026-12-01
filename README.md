@@ -290,7 +290,8 @@ Americana gives it in each file (its `padding`, and an ellipse where its `textLa
 `shields/networks.json` has as `box` and `fit`, and at most as large as on a plate. A route number that Americana
 draws in another way than its network (`overrideByRef`: the QEW of `CA:ON:primary`) is a network of its own in
 `shields/networks.json`, `<network>|<ref>`, and the shield layer matches on that name where a road has such a
-number. Where Americana sets the number
+number. A network with a logo for a route with no number (`noref`: the Natchez Trace Parkway) has `<network>|`, and
+the layer lets a road with no number through for those networks. Where Americana sets the number
 across the lines of the artwork with a halo (DC and Oklahoma), the file has a cutout in the color of the halo behind
 the number. The MapLibre styles have the plates and none of the artwork, because a
 sprite cannot have an image from a URL.

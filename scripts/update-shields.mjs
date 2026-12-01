@@ -91,14 +91,17 @@ function look(network, def) {
  * (`overrideByRef`): `<network>|<ref>`, with the definition of the network and what the number changes in it, as
  * the QEW of CA:ON:primary is blue and yellow, and each lake of GLCT has its own logo. The style chooses such an entry
  * for a road of the network with the number. (Left out: a route drawn by a function of Americana's own, the belts of
- * Pittsburgh and the routes of Branson.)
+ * Pittsburgh and the routes of Branson.) And `<network>|`, with no number, for the logo that Americana draws for a
+ * route of the network that has none (`noref`: the Natchez Trace Parkway, the Florida Turnpike): artwork only.
  */
 const CUSTOM = ['paBelt', 'branson'];
 const entries = Object.entries(defs.networks).filter(([network]) => network !== 'default').flatMap(([network, {overrideByRef, ...def}]) => [[network, def, network],
-    ...Object.entries(overrideByRef ?? {}).map(([ref, o]) => [`${network}|${ref}`, {...def, ...o}, network]).filter(([, d]) => !CUSTOM.includes(d.shapeBlank?.drawFunc))]);
+    ...Object.entries(overrideByRef ?? {}).map(([ref, o]) => [`${network}|${ref}`, {...def, ...o}, network]).filter(([, d]) => !CUSTOM.includes(d.shapeBlank?.drawFunc)),
+    ...def.noref?.spriteBlank ? [[`${network}|`, {...def, ...def.noref, notext: true, padding: undefined}, network]] : []]);
 const looks = new Map(), variants = {};
 let skipped = 0;
 for (const [network, def, of] of entries) {
+    if (network.endsWith('|')) continue;
     const v = look(of, def), local = of.split(':').length > 2;
     if (!v || !/^#[0-9a-f]{6}$/i.test(v.background + '')) { skipped++; continue; }
     if (local && (def.shapeBlank?.drawFunc === 'pentagon' || v.background === '#ffffff' && v.border === '#000000')) { skipped++; continue; }

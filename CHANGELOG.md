@@ -34,6 +34,11 @@ map increases the second number, and a fix increases the third. See [Release](RE
   routes of the Yukon theirs. `shields/networks.json` has each as a network of its own, `<network>|<ref>`, and each
   `match` of the shield layer is on that name where a road has such a number. (Not the belts of Pittsburgh and the
   routes of Branson, which Americana draws with functions of its own.)
+- A route with no number has the logo that OSM Americana draws for it (`noref`), where it is the first route of the
+  road: the Natchez Trace and the Blue Ridge Parkway, the Florida, Kansas and Indiana turnpikes, the Great River Road
+  and 10 more. The shield layer lets a road with no number through for those networks alone. (The New York Thruway
+  and the Massachusetts Turnpike are the second route of their roads, after an Interstate, and the layer draws the
+  first.) Not in the MapLibre styles, which have no artwork.
 - A playground has the slide of Pinhead (`slide`) in place of the person on a swing.
 - The name of a minor peak and of a pass is 0.6 em below its icon, as that of a major peak, in place of 1 em.
 - The train in the white disc of a metro badge is larger: 10.8 pixels in place of 9.6.

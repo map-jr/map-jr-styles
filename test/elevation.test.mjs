@@ -118,6 +118,14 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
     assert.equal(forNetwork(paint['text-color'], 'CA:ON:primary|QEW'), '#003f87');
     assert.deepEqual([look('US:MI|185').prefix, look('US:MI|185').background], ['shield_diamond_', '#693f23']);
     assert.equal(look('GLCT|LMCT').art, 'artwork_glct_lmct-006747-ffffff');
+    // A route with no number has the logo of its network where Americana has one (`<network>|`), and the layer lets
+    // such a road through: the Natchez Trace and the Blue Ridge Parkway.
+    assert.equal(look('US:NPS:Natchez_Trace|').art, 'artwork_us_nps_ntp');
+    assert.equal(forNetwork(layout['text-field'], 'US:NPS:Natchez_Trace|'), '');
+    const {filter} = elevation.layers.find(l => l.id === 'road_shield'), logos = filter.find(f => f[0] === 'any');
+    assert.deepEqual(logos.slice(0, 2), ['any', ['<=', 'ref_length', 6]]);
+    assert.deepEqual(logos[2].slice(0, 2), ['all', ['!has', 'ref']]);
+    for (const network of ['US:NPS:Natchez_Trace', 'US:NPS:Blue_Ridge', 'US:FL:Turnpike']) assert.ok(logos[2][2].includes(network), network);
     // A network that is not listed with a plate of its own has a white sign after its artwork.
     assert.deepEqual(look('CA:ON:primary'), {art: 'artwork_ca_on_primary.o0_2', prefix: 'shield_rect_', most: 6, background: '#ffffff', border: '#000000', shade: 'rgba(0,0,0,0)'});
     // (The states of Mexico and the departments of Peru have their shield with a crossbar. The plain white shapes

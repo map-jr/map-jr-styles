@@ -9603,9 +9603,39 @@
       "filter": [
         "all",
         [
-          "<=",
-          "ref_length",
-          6
+          "any",
+          [
+            "<=",
+            "ref_length",
+            6
+          ],
+          [
+            "all",
+            [
+              "!has",
+              "ref"
+            ],
+            [
+              "in",
+              "route_1_network",
+              "CA:AB:QEII",
+              "CA:transcanada:namedRoute",
+              "MX:CDMX:EJE:CENTRAL",
+              "US:FL:Turnpike",
+              "US:GLST",
+              "US:GRR",
+              "US:IL:Cook:Chicago:Skyway",
+              "US:IN:Toll",
+              "US:KS:Turnpike",
+              "US:MA:Turnpike",
+              "US:NPS:Blue_Ridge",
+              "US:NPS:Natchez_Trace",
+              "US:NY:Parkway:LOSP",
+              "US:NY:STE",
+              "US:NY:Thruway",
+              "US:PA:Turnpike"
+            ]
+          ]
         ],
         [
           "!=",
@@ -9658,6 +9688,7 @@
               ]
             ],
             [
+              "CA:AB:QEII|",
               "CA:ON:primary:Toll|QEW",
               "CA:ON:primary|QEW",
               "CA:YT|11",
@@ -9665,15 +9696,30 @@
               "CA:YT|3",
               "CA:YT|5",
               "CA:YT|6",
+              "CA:transcanada:namedRoute|",
               "GLCT:Loop|LMCT",
               "GLCT|LECT",
               "GLCT|LHCT",
               "GLCT|LMCT",
               "GLCT|LSCT",
+              "MX:CDMX:EJE:CENTRAL|",
               "US:AR|980",
+              "US:FL:Turnpike|",
               "US:GA|515",
               "US:GA|520",
-              "US:MI|185"
+              "US:GLST|",
+              "US:GRR|",
+              "US:IL:Cook:Chicago:Skyway|",
+              "US:IN:Toll|",
+              "US:KS:Turnpike|",
+              "US:MA:Turnpike|",
+              "US:MI|185",
+              "US:NPS:Blue_Ridge|",
+              "US:NPS:Natchez_Trace|",
+              "US:NY:Parkway:LOSP|",
+              "US:NY:STE|",
+              "US:NY:Thruway|",
+              "US:PA:Turnpike|"
             ],
             [
               "concat",
@@ -9708,6 +9754,10 @@
               ""
             ]
           ],
+          "CA:AB:QEII|",
+          "",
+          "CA:transcanada:namedRoute|",
+          "",
           "GLCT:Loop|LMCT",
           "",
           "GLCT|LECT",
@@ -9717,6 +9767,8 @@
           "GLCT|LMCT",
           "",
           "GLCT|LSCT",
+          "",
+          "MX:CDMX:EJE:CENTRAL|",
           "",
           "NZ:Touring:AH",
           "",
@@ -9748,11 +9800,25 @@
           "",
           "US:CO:Scenic",
           "",
+          "US:FL:Turnpike|",
+          "",
+          "US:GLST|",
+          "",
+          "US:GRR|",
+          "",
+          "US:IL:Cook:Chicago:Skyway|",
+          "",
           "US:IN:JHMHT",
+          "",
+          "US:IN:Toll|",
+          "",
+          "US:KS:Turnpike|",
           "",
           "US:LA:Causeway",
           "",
           "US:LHT",
+          "",
+          "US:MA:Turnpike|",
           "",
           "US:ME:Turnpike",
           "",
@@ -9761,6 +9827,16 @@
           "US:NJ:GSP",
           "",
           "US:NJ:NJTP",
+          "",
+          "US:NPS:Blue_Ridge|",
+          "",
+          "US:NPS:Natchez_Trace|",
+          "",
+          "US:NY:Parkway:LOSP|",
+          "",
+          "US:NY:STE|",
+          "",
+          "US:NY:Thruway|",
           "",
           "US:OH:JHMHT",
           "",
@@ -9771,6 +9847,8 @@
           "US:OK:Turnpike",
           "",
           "US:ORSB",
+          "",
+          "US:PA:Turnpike|",
           "",
           "US:PIPC",
           "",
@@ -9833,6 +9911,7 @@
               ]
             ],
             [
+              "CA:AB:QEII|",
               "CA:ON:primary:Toll|QEW",
               "CA:ON:primary|QEW",
               "CA:YT|11",
@@ -9840,15 +9919,30 @@
               "CA:YT|3",
               "CA:YT|5",
               "CA:YT|6",
+              "CA:transcanada:namedRoute|",
               "GLCT:Loop|LMCT",
               "GLCT|LECT",
               "GLCT|LHCT",
               "GLCT|LMCT",
               "GLCT|LSCT",
+              "MX:CDMX:EJE:CENTRAL|",
               "US:AR|980",
+              "US:FL:Turnpike|",
               "US:GA|515",
               "US:GA|520",
-              "US:MI|185"
+              "US:GLST|",
+              "US:GRR|",
+              "US:IL:Cook:Chicago:Skyway|",
+              "US:IN:Toll|",
+              "US:KS:Turnpike|",
+              "US:MA:Turnpike|",
+              "US:MI|185",
+              "US:NPS:Blue_Ridge|",
+              "US:NPS:Natchez_Trace|",
+              "US:NY:Parkway:LOSP|",
+              "US:NY:STE|",
+              "US:NY:Thruway|",
+              "US:PA:Turnpike|"
             ],
             [
               "concat",
@@ -10088,6 +10182,7 @@
               ]
             ],
             [
+              "CA:AB:QEII|",
               "CA:ON:primary:Toll|QEW",
               "CA:ON:primary|QEW",
               "CA:YT|11",
@@ -10095,15 +10190,30 @@
               "CA:YT|3",
               "CA:YT|5",
               "CA:YT|6",
+              "CA:transcanada:namedRoute|",
               "GLCT:Loop|LMCT",
               "GLCT|LECT",
               "GLCT|LHCT",
               "GLCT|LMCT",
               "GLCT|LSCT",
+              "MX:CDMX:EJE:CENTRAL|",
               "US:AR|980",
+              "US:FL:Turnpike|",
               "US:GA|515",
               "US:GA|520",
-              "US:MI|185"
+              "US:GLST|",
+              "US:GRR|",
+              "US:IL:Cook:Chicago:Skyway|",
+              "US:IN:Toll|",
+              "US:KS:Turnpike|",
+              "US:MA:Turnpike|",
+              "US:MI|185",
+              "US:NPS:Blue_Ridge|",
+              "US:NPS:Natchez_Trace|",
+              "US:NY:Parkway:LOSP|",
+              "US:NY:STE|",
+              "US:NY:Thruway|",
+              "US:PA:Turnpike|"
             ],
             [
               "concat",
@@ -13262,6 +13372,7 @@
                 ]
               ],
               [
+                "CA:AB:QEII|",
                 "CA:ON:primary:Toll|QEW",
                 "CA:ON:primary|QEW",
                 "CA:YT|11",
@@ -13269,15 +13380,30 @@
                 "CA:YT|3",
                 "CA:YT|5",
                 "CA:YT|6",
+                "CA:transcanada:namedRoute|",
                 "GLCT:Loop|LMCT",
                 "GLCT|LECT",
                 "GLCT|LHCT",
                 "GLCT|LMCT",
                 "GLCT|LSCT",
+                "MX:CDMX:EJE:CENTRAL|",
                 "US:AR|980",
+                "US:FL:Turnpike|",
                 "US:GA|515",
                 "US:GA|520",
-                "US:MI|185"
+                "US:GLST|",
+                "US:GRR|",
+                "US:IL:Cook:Chicago:Skyway|",
+                "US:IN:Toll|",
+                "US:KS:Turnpike|",
+                "US:MA:Turnpike|",
+                "US:MI|185",
+                "US:NPS:Blue_Ridge|",
+                "US:NPS:Natchez_Trace|",
+                "US:NY:Parkway:LOSP|",
+                "US:NY:STE|",
+                "US:NY:Thruway|",
+                "US:PA:Turnpike|"
               ],
               [
                 "concat",
@@ -13387,6 +13513,11 @@
                   }
                 }
               ]
+            ],
+            "CA:AB:QEII|",
+            [
+              "image",
+              "artwork_ca_ab_qeii"
             ],
             "CA:BC",
             [
@@ -14120,6 +14251,11 @@
                 }
               ]
             ],
+            "CA:transcanada:namedRoute|",
+            [
+              "image",
+              "artwork_ca_tch_2"
+            ],
             "CL:national",
             [
               "coalesce",
@@ -14498,6 +14634,11 @@
                   "shade": "rgba(0,0,0,0)"
                 }
               }
+            ],
+            "MX:CDMX:EJE:CENTRAL|",
+            [
+              "image",
+              "artwork_mx_cdmx_eje_central"
             ],
             "MX:CDMX:EJE:NTE",
             [
@@ -15536,6 +15677,11 @@
                 }
               ]
             ],
+            "US:FL:Turnpike|",
+            [
+              "image",
+              "artwork_us_fl_turnpike"
+            ],
             "US:GA|515",
             [
               "coalesce",
@@ -15627,6 +15773,16 @@
                   }
                 }
               ]
+            ],
+            "US:GLST|",
+            [
+              "image",
+              "artwork_us_glst"
+            ],
+            "US:GRR|",
+            [
+              "image",
+              "artwork_us_grr"
             ],
             "US:GU",
             [
@@ -15720,10 +15876,25 @@
                 }
               ]
             ],
+            "US:IL:Cook:Chicago:Skyway|",
+            [
+              "image",
+              "artwork_us_il_skyway"
+            ],
             "US:IN:JHMHT",
             [
               "image",
               "artwork_us_in_jhmht"
+            ],
+            "US:IN:Toll|",
+            [
+              "image",
+              "artwork_us_in_toll"
+            ],
+            "US:KS:Turnpike|",
+            [
+              "image",
+              "artwork_us_ks_turnpike"
             ],
             "US:LA:Causeway",
             [
@@ -15734,6 +15905,11 @@
             [
               "image",
               "artwork_us_lht"
+            ],
+            "US:MA:Turnpike|",
+            [
+              "image",
+              "artwork_us_ma_pike"
             ],
             "US:MD:Business",
             [
@@ -16103,6 +16279,16 @@
                 }
               ]
             ],
+            "US:NPS:Blue_Ridge|",
+            [
+              "image",
+              "artwork_us_nps_brp"
+            ],
+            "US:NPS:Natchez_Trace|",
+            [
+              "image",
+              "artwork_us_nps_ntp"
+            ],
             "US:NV",
             [
               "coalesce",
@@ -16228,6 +16414,11 @@
                 }
               ]
             ],
+            "US:NY:Parkway:LOSP|",
+            [
+              "image",
+              "artwork_us_ny_parkway_losp"
+            ],
             "US:NY:Parkway:NYC",
             [
               "coalesce",
@@ -16264,6 +16455,16 @@
                   }
                 }
               ]
+            ],
+            "US:NY:STE|",
+            [
+              "image",
+              "artwork_us_ny_ste"
+            ],
+            "US:NY:Thruway|",
+            [
+              "image",
+              "artwork_us_ny_thruway"
             ],
             "US:Navajo",
             [
@@ -16579,6 +16780,11 @@
                   }
                 }
               ]
+            ],
+            "US:PA:Turnpike|",
+            [
+              "image",
+              "artwork_us_pa_turnpike_noref-ffffff-006747"
             ],
             "US:PIPC",
             [
@@ -20520,6 +20726,7 @@
               ]
             ],
             [
+              "CA:AB:QEII|",
               "CA:ON:primary:Toll|QEW",
               "CA:ON:primary|QEW",
               "CA:YT|11",
@@ -20527,15 +20734,30 @@
               "CA:YT|3",
               "CA:YT|5",
               "CA:YT|6",
+              "CA:transcanada:namedRoute|",
               "GLCT:Loop|LMCT",
               "GLCT|LECT",
               "GLCT|LHCT",
               "GLCT|LMCT",
               "GLCT|LSCT",
+              "MX:CDMX:EJE:CENTRAL|",
               "US:AR|980",
+              "US:FL:Turnpike|",
               "US:GA|515",
               "US:GA|520",
-              "US:MI|185"
+              "US:GLST|",
+              "US:GRR|",
+              "US:IL:Cook:Chicago:Skyway|",
+              "US:IN:Toll|",
+              "US:KS:Turnpike|",
+              "US:MA:Turnpike|",
+              "US:MI|185",
+              "US:NPS:Blue_Ridge|",
+              "US:NPS:Natchez_Trace|",
+              "US:NY:Parkway:LOSP|",
+              "US:NY:STE|",
+              "US:NY:Thruway|",
+              "US:PA:Turnpike|"
             ],
             [
               "concat",
@@ -23789,6 +24011,7 @@
       "artwork_badge_crossbar_3-693f23-ffffff.o0_1": "https://styles.map-jr.org/1/shields/badge_crossbar_3-693f23-ffffff.o0_1.svg",
       "artwork_badge_crossbar_3-ffffff-006747.o0_1": "https://styles.map-jr.org/1/shields/badge_crossbar_3-ffffff-006747.o0_1.svg",
       "artwork_badge_crossbar_3.o0_1": "https://styles.map-jr.org/1/shields/badge_crossbar_3.o0_1.svg",
+      "artwork_ca_ab_qeii": "https://styles.map-jr.org/1/shields/ca_ab_qeii.svg",
       "artwork_ca_bc_2": "https://styles.map-jr.org/1/shields/ca_bc_2.svg",
       "artwork_ca_bc_3": "https://styles.map-jr.org/1/shields/ca_bc_3.svg",
       "artwork_ca_nb": "https://styles.map-jr.org/1/shields/ca_nb.svg",
@@ -23804,6 +24027,7 @@
       "artwork_ca_qc_a_3": "https://styles.map-jr.org/1/shields/ca_qc_a_3.svg",
       "artwork_ca_qc_r": "https://styles.map-jr.org/1/shields/ca_qc_r.svg",
       "artwork_ca_sk_secondary.o0_5": "https://styles.map-jr.org/1/shields/ca_sk_secondary.o0_5.svg",
+      "artwork_ca_tch_2": "https://styles.map-jr.org/1/shields/ca_tch_2.svg",
       "artwork_ca_tch_2.o0_1": "https://styles.map-jr.org/1/shields/ca_tch_2.o0_1.svg",
       "artwork_ca_tch_3.o0_1": "https://styles.map-jr.org/1/shields/ca_tch_3.o0_1.svg",
       "artwork_cn_expressway_2-bf2033-006747.o0_2": "https://styles.map-jr.org/1/shields/cn_expressway_2-bf2033-006747.o0_2.svg",
@@ -23830,6 +24054,7 @@
       "artwork_in_nh_4.o0_-2": "https://styles.map-jr.org/1/shields/in_nh_4.o0_-2.svg",
       "artwork_kr_expressway_2.o0_2": "https://styles.map-jr.org/1/shields/kr_expressway_2.o0_2.svg",
       "artwork_kr_expressway_3.o0_2": "https://styles.map-jr.org/1/shields/kr_expressway_3.o0_2.svg",
+      "artwork_mx_cdmx_eje_central": "https://styles.map-jr.org/1/shields/mx_cdmx_eje_central.svg",
       "artwork_mx_cdmx_eje_nte.o0_3": "https://styles.map-jr.org/1/shields/mx_cdmx_eje_nte.o0_3.svg",
       "artwork_mx_cdmx_eje_ote.o-3_0": "https://styles.map-jr.org/1/shields/mx_cdmx_eje_ote.o-3_0.svg",
       "artwork_mx_cdmx_eje_pte.o3_0": "https://styles.map-jr.org/1/shields/mx_cdmx_eje_pte.o3_0.svg",
@@ -23884,28 +24109,35 @@
       "artwork_us_fl_2.o-1_1": "https://styles.map-jr.org/1/shields/us_fl_2.o-1_1.svg",
       "artwork_us_fl_3.o-1_1": "https://styles.map-jr.org/1/shields/us_fl_3.o-1_1.svg",
       "artwork_us_fl_toll.o-1_2": "https://styles.map-jr.org/1/shields/us_fl_toll.o-1_2.svg",
+      "artwork_us_fl_turnpike": "https://styles.map-jr.org/1/shields/us_fl_turnpike.svg",
       "artwork_us_ga_2": "https://styles.map-jr.org/1/shields/us_ga_2.svg",
       "artwork_us_ga_2-003f87-ffffff": "https://styles.map-jr.org/1/shields/us_ga_2-003f87-ffffff.svg",
       "artwork_us_ga_2-006747-ffffff": "https://styles.map-jr.org/1/shields/us_ga_2-006747-ffffff.svg",
       "artwork_us_ga_3": "https://styles.map-jr.org/1/shields/us_ga_3.svg",
       "artwork_us_ga_3-003f87-ffffff": "https://styles.map-jr.org/1/shields/us_ga_3-003f87-ffffff.svg",
       "artwork_us_ga_3-006747-ffffff": "https://styles.map-jr.org/1/shields/us_ga_3-006747-ffffff.svg",
+      "artwork_us_glst": "https://styles.map-jr.org/1/shields/us_glst.svg",
+      "artwork_us_grr": "https://styles.map-jr.org/1/shields/us_grr.svg",
       "artwork_us_gu_2": "https://styles.map-jr.org/1/shields/us_gu_2.svg",
       "artwork_us_gu_3": "https://styles.map-jr.org/1/shields/us_gu_3.svg",
       "artwork_us_id_2.o2_-4": "https://styles.map-jr.org/1/shields/us_id_2.o2_-4.svg",
       "artwork_us_id_3.o2_-4": "https://styles.map-jr.org/1/shields/us_id_3.o2_-4.svg",
+      "artwork_us_il_skyway": "https://styles.map-jr.org/1/shields/us_il_skyway.svg",
       "artwork_us_in_jhmht": "https://styles.map-jr.org/1/shields/us_in_jhmht.svg",
+      "artwork_us_in_toll": "https://styles.map-jr.org/1/shields/us_in_toll.svg",
       "artwork_us_interstate_2": "https://styles.map-jr.org/1/shields/us_interstate_2.svg",
       "artwork_us_interstate_3": "https://styles.map-jr.org/1/shields/us_interstate_3.svg",
       "artwork_us_interstate_business_2": "https://styles.map-jr.org/1/shields/us_interstate_business_2.svg",
       "artwork_us_interstate_business_3": "https://styles.map-jr.org/1/shields/us_interstate_business_3.svg",
       "artwork_us_ks_2": "https://styles.map-jr.org/1/shields/us_ks_2.svg",
       "artwork_us_ks_3": "https://styles.map-jr.org/1/shields/us_ks_3.svg",
+      "artwork_us_ks_turnpike": "https://styles.map-jr.org/1/shields/us_ks_turnpike.svg",
       "artwork_us_ky_parkway.o0_-2": "https://styles.map-jr.org/1/shields/us_ky_parkway.o0_-2.svg",
       "artwork_us_la_2.o0_2": "https://styles.map-jr.org/1/shields/us_la_2.o0_2.svg",
       "artwork_us_la_3.o0_2": "https://styles.map-jr.org/1/shields/us_la_3.o0_2.svg",
       "artwork_us_la_causeway": "https://styles.map-jr.org/1/shields/us_la_causeway.svg",
       "artwork_us_lht": "https://styles.map-jr.org/1/shields/us_lht.svg",
+      "artwork_us_ma_pike": "https://styles.map-jr.org/1/shields/us_ma_pike.svg",
       "artwork_us_md_2-006747-ffffff.o0_2": "https://styles.map-jr.org/1/shields/us_md_2-006747-ffffff.o0_2.svg",
       "artwork_us_md_2.o0_2": "https://styles.map-jr.org/1/shields/us_md_2.o0_2.svg",
       "artwork_us_md_3-006747-ffffff.o0_2": "https://styles.map-jr.org/1/shields/us_md_3-006747-ffffff.o0_2.svg",
@@ -23932,6 +24164,8 @@
       "artwork_us_nj_gsp_noref": "https://styles.map-jr.org/1/shields/us_nj_gsp_noref.svg",
       "artwork_us_nj_njtp_noref": "https://styles.map-jr.org/1/shields/us_nj_njtp_noref.svg",
       "artwork_us_nm_frontage.o0_-1": "https://styles.map-jr.org/1/shields/us_nm_frontage.o0_-1.svg",
+      "artwork_us_nps_brp": "https://styles.map-jr.org/1/shields/us_nps_brp.svg",
+      "artwork_us_nps_ntp": "https://styles.map-jr.org/1/shields/us_nps_ntp.svg",
       "artwork_us_nv.o0_-2": "https://styles.map-jr.org/1/shields/us_nv.o0_-2.svg",
       "artwork_us_nv_clark.o0_-1": "https://styles.map-jr.org/1/shields/us_nv_clark.o0_-1.svg",
       "artwork_us_ny_2": "https://styles.map-jr.org/1/shields/us_ny_2.svg",
@@ -23939,7 +24173,10 @@
       "artwork_us_ny_3": "https://styles.map-jr.org/1/shields/us_ny_3.svg",
       "artwork_us_ny_3-ffffff-006747": "https://styles.map-jr.org/1/shields/us_ny_3-ffffff-006747.svg",
       "artwork_us_ny_parkway_li.o2_-3": "https://styles.map-jr.org/1/shields/us_ny_parkway_li.o2_-3.svg",
+      "artwork_us_ny_parkway_losp": "https://styles.map-jr.org/1/shields/us_ny_parkway_losp.svg",
       "artwork_us_ny_parkway_nyc.o0_-3": "https://styles.map-jr.org/1/shields/us_ny_parkway_nyc.o0_-3.svg",
+      "artwork_us_ny_ste": "https://styles.map-jr.org/1/shields/us_ny_ste.svg",
+      "artwork_us_ny_thruway": "https://styles.map-jr.org/1/shields/us_ny_thruway.svg",
       "artwork_us_oh_2-693f23-ffffff.o0_-1": "https://styles.map-jr.org/1/shields/us_oh_2-693f23-ffffff.o0_-1.svg",
       "artwork_us_oh_2.o0_-1": "https://styles.map-jr.org/1/shields/us_oh_2.o0_-1.svg",
       "artwork_us_oh_3-693f23-ffffff.o0_-1": "https://styles.map-jr.org/1/shields/us_oh_3-693f23-ffffff.o0_-1.svg",
@@ -23962,6 +24199,7 @@
       "artwork_us_pa_2-ffffff-006747": "https://styles.map-jr.org/1/shields/us_pa_2-ffffff-006747.svg",
       "artwork_us_pa_3": "https://styles.map-jr.org/1/shields/us_pa_3.svg",
       "artwork_us_pa_3-ffffff-006747": "https://styles.map-jr.org/1/shields/us_pa_3-ffffff-006747.svg",
+      "artwork_us_pa_turnpike_noref-ffffff-006747": "https://styles.map-jr.org/1/shields/us_pa_turnpike_noref-ffffff-006747.svg",
       "artwork_us_pipc": "https://styles.map-jr.org/1/shields/us_pipc.svg",
       "artwork_us_sc.o0_2": "https://styles.map-jr.org/1/shields/us_sc.o0_2.svg",
       "artwork_us_sd_2.o0_-1": "https://styles.map-jr.org/1/shields/us_sd_2.o0_-1.svg",
