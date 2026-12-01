@@ -1,4 +1,11 @@
 // What both styles share.
+import {readFileSync} from 'node:fs';
+
+/**
+ * The folder of the artwork of the road shields (shields/artwork/), in the folder of the major version, where
+ * scripts/publish.mjs uploads it. (And in /@main/ for the styles of the main branch, which the script changes.)
+ */
+export const SHIELDS = `https://styles.map-jr.org/${JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version.split('.')[0]}/shields/`;
 
 /** The dark value of each icon color, by slot and light value. */
 export const ICON_DARK = {

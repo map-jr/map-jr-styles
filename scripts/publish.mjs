@@ -6,6 +6,7 @@
 //   <name>.json            the style without white space (dist/styles/<name>.min.json), with its images inside it
 //   maplibre/<name>.json   the style for MapLibre GL JS (dist/maplibre/<name>.min.json), whose sprite is in the folder
 //   maplibre/sprite*       the sprite of the MapLibre styles: .json and .png, and @2x of each
+//   shields/<name>.svg     the artwork of the road shields (shields/artwork/), which the elevation styles load from here
 //   version.json           {version, commit} of what the folder has
 // Both also upload data/ to /data/, outside the version folders: files that examples read, such as natural-earth-5.1.2.pmtiles (a
 // PMTiles archive, read with HTTP range requests). A file there is live at the merge: a new build gets a new name, with the version of its data.
@@ -70,7 +71,10 @@ if (!dry && !main) {
 
 // The folder as it is served, made in a temporary directory.
 const out = mkdtempSync(join(tmpdir(), 'map-jr-styles-'));
-for (const f of readdirSync('dist/styles').filter(f => f.endsWith('.min.json'))) copyFileSync(join('dist/styles', f), join(out, f.replace(/\.min\.json$/, '.json')));
+// (The styles name the artwork of the road shields in /<major>/shields/: the main branch gives them its own.)
+for (const f of readdirSync('dist/styles').filter(f => f.endsWith('.min.json'))) writeFileSync(join(out, f.replace(/\.min\.json$/, '.json')), readFileSync(join('dist/styles', f), 'utf8').replaceAll(`"${HOST}/${m[1]}/shields/`, `"${HOST}/${folder}/shields/`));
+mkdirSync(join(out, 'shields'));
+for (const f of readdirSync('shields/artwork').filter(f => f.endsWith('.svg'))) copyFileSync(join('shields/artwork', f), join(out, 'shields', f));
 // (The MapLibre styles name the sprite of /<major>/: the main branch gives them its own.)
 mkdirSync(join(out, 'maplibre'));
 for (const f of readdirSync('dist/maplibre')) {
@@ -81,9 +85,10 @@ for (const f of readdirSync('dist/maplibre')) {
 writeFileSync(join(out, 'version.json'), JSON.stringify({version: main ? 'main' : release, commit}));
 const files = readdirSync(out, {recursive: true}).filter(f => /\.(json|png)$/.test(f)).sort();
 for (const f of files) console.log(`${HOST}/${folder}/${f}`);
+console.log(`${HOST}/${folder}/shields/*.svg  (${readdirSync(join(out, 'shields')).length} files)`);
 
-// (The images first, so that a style is never served before its sprite.)
-for (const [type, filter] of [['image/png', ['--exclude', '*', '--include', '*.png']], ['application/json', ['--exclude', '*.png']]]) {
+// (The images first, so that a style is never served before its sprite or the artwork of its shields.)
+for (const [type, filter] of [['image/svg+xml', ['--exclude', '*', '--include', '*.svg']], ['image/png', ['--exclude', '*', '--include', '*.png']], ['application/json', ['--exclude', '*.png', '--exclude', '*.svg']]]) {
     const args = ['s3', 'cp', out, `s3://${bucket}/${folder}/`, '--recursive', ...filter, '--content-type', type, '--cache-control', CACHE];
     console.log(`\naws ${args.join(' ')}`);
     if (!dry) aws(args, {stdio: 'inherit'});

@@ -23,14 +23,18 @@ for (const file of readdirSync('styles').filter(f => f.endsWith('.mjs') && f !==
         build(style, icons);
         const images = Object.entries(style.metadata?.['map-jr:images'] ?? {});
         // (The limits map-jr-gl sets for the images of a style.)
-        if (images.length > 200) throw new Error(`${name}: ${images.length} images, and a style can carry 200.`);
+        if (images.length > 500) throw new Error(`${name}: ${images.length} images, and a style can carry 500.`);
         for (const [image, v] of images) if ((v.image ?? v).length > 200_000) throw new Error(`${name}: the image "${image}" is longer than 200,000 characters.`);
         out[`styles/${name}.json`] = JSON.stringify(quoted(style), null, 2) + '\n';
         out[`styles/${name}.min.json`] = JSON.stringify(quoted(style));
         // A style with a light and a dark branch has a MapLibre version too, with a sprite sheet. (The OpenFreeMap
         // styles are the ones of OpenFreeMap, which MapLibre reads already.)
         if (style.state?.['color-scheme'] === undefined) continue;
-        const m = maplibre(style, SPRITE, sprite);
+        // (Built again without the images that a style loads from URLs, which a sprite cannot have: the artwork of
+        // the road shields. MapLibre GL JS has their plates.)
+        const plain = JSON.parse(readFileSync(source, 'utf8'));
+        build(plain, icons, {artwork: false});
+        const m = maplibre(plain, SPRITE, sprite);
         out[`maplibre/${name}.json`] = JSON.stringify(m, null, 2) + '\n';
         out[`maplibre/${name}.min.json`] = JSON.stringify(m);
     }

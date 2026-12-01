@@ -1,23 +1,30 @@
-// Writes shields/networks.json from the shield definitions of OSM Americana (https://americanamap.org/shields.json, CC0)
-// and from the colors of its shield artwork (https://americanamap.org/sprites/sprite@2x.json and .png, CC0).
-//   node scripts/update-shields.mjs [folder]     (local copies of shields.json, sprite@2x.json and sprite@2x.png in place of the download)
+// Writes shields/networks.json and shields/artwork/ from OSM Americana (CC0): its shield definitions
+// (https://americanamap.org/shields.json), the colors of its shield artwork (https://americanamap.org/sprites/sprite@2x.json
+// and .png) and the artwork itself (the folder icons/ of https://github.com/osm-americana/openstreetmap-americana).
+//   node scripts/update-shields.mjs [folder] [icons]
+// `folder` has local copies of shields.json, sprite@2x.json and sprite@2x.png in place of the download, and `icons`
+// is the folder icons/ of a checkout of Americana in place of the download of each file.
 //
 // `looks`: a network that Americana draws as a plain shape has that shape and its colors. A network that it draws from
 // artwork (most US states, the New Jersey Turnpike, the highways of Japan) has a plain plate in the colors of the
 // artwork: the most common color inside it, and the most common color along its edge.
 // `variants`: a network that carries a banner in Americana (US:US:Truck, with "TRK" over the shield of US:US) is
 // listed with its network, and has the look of that network without the banner.
+// `artwork`: the artwork of a network, which a style of map-jr-gl loads from a URL and draws in place of the plate:
+// the files of shields/artwork/ for a number of 2, 3 and 4 characters (or one file for each number), the color of the
+// number, where its middle is from the middle of the image (in pixels), and `notext` for a logo that has no number.
 //
-// Left out, to keep the styles small, of the networks below a country or a state (a name of three parts and more, as
-// "US:NJ:Bergen" or "KR:41:Ansan"): the county roads of the United States (the blue pentagon with a yellow number,
-// about 500 networks), and each network whose sign is a white plate with a black outline (about 650), which is the
-// neutral plate of the styles but for the color of the number. The others are kept: the turnpikes, parkways and toll
-// roads of the United States, the departmental roads of France, the expressways of China, the prefectural roads of
-// Japan, the state routes of Australia.
-import {readFileSync, writeFileSync} from 'node:fs';
+// Left out of `looks`, to keep the styles small, of the networks below a country or a state (a name of three parts
+// and more, as "US:NJ:Bergen" or "KR:41:Ansan"): the county roads of the United States (the blue pentagon with a
+// yellow number, about 500 networks), and each network whose sign is a white plate with a black outline (about 650),
+// which is the neutral plate of the styles but for the color of the number. The others are kept: the turnpikes,
+// parkways and toll roads of the United States, the departmental roads of France, the expressways of China, the
+// prefectural roads of Japan, the state routes of Australia.
+import {readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync} from 'node:fs';
+import {optimize} from 'svgo';
 import {decode as png} from '../lib/png.mjs';
 
-const HOST = 'https://americanamap.org/', dir = process.argv[2];
+const HOST = 'https://americanamap.org/', ICONS = 'https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/', [dir, icons] = process.argv.slice(2);
 const get = async (file, as) => dir ? (as === 'json' ? JSON.parse(readFileSync(`${dir}/${file}`, 'utf8')) : readFileSync(`${dir}/${file}`)) : as === 'json' ? (await fetch(HOST + file)).json() : Buffer.from(await (await fetch(HOST + file)).arrayBuffer());
 const defs = await get('shields.json', 'json'), sprites = await get(dir ? 'sprite@2x.json' : 'sprites/sprite@2x.json', 'json'), sheet = png(await get(dir ? 'sprite@2x.png' : 'sprites/sprite@2x.png'));
 
@@ -88,5 +95,42 @@ for (const [network, def] of Object.entries(defs.networks)) {
 for (const [network, def] of Object.entries(defs.networks)) for (const child of Object.keys(def.bannerMap ?? {})) if (!defs.networks[child]) variants[child] ??= network;
 const out = [...looks].map(([key, networks]) => ({...JSON.parse(key), networks: networks.sort()})).sort((a, b) => b.networks.length - a.networks.length);
 const sorted = Object.fromEntries(Object.entries(variants).sort(([a], [b]) => a < b ? -1 : 1));
-writeFileSync(new URL('../shields/networks.json', import.meta.url), `{\n"looks": [\n${out.map(o => '  ' + JSON.stringify(o)).join(',\n')}\n],\n"variants": ${JSON.stringify(sorted, null, 1).replace(/\n /g, '\n  ').replace(/\n\}$/, '\n}')}\n}\n`);
-console.log(`${out.reduce((n, o) => n + o.networks.length, 0)} networks in ${out.length} looks, and ${Object.keys(variants).length} variants; ${skipped} left out`);
+
+// The artwork. A file of shields/artwork/ is a file of Americana, made small, with its size and a viewBox. Americana
+// can draw artwork in other colors (its black as `colorLighten`, its white as `colorDarken`, and what is between
+// them in between): such a file has the colors in its name, and a filter that gives each color its place between them.
+const folder = new URL('../shields/artwork/', import.meta.url), files = new Map(), art = new Map();
+const read = async name => icons ? readFileSync(`${icons}/${name}.svg`, 'utf8') : (await fetch(`${ICONS}${name}.svg`)).text();
+const channels = c => rgb(hex(c)).map(v => v / 255), short = v => String(Math.round(v * 1000) / 1000);
+async function file(name, lighten, darken) {
+    const id = name.replace(/^shield_?/, '') + (lighten || darken ? `-${hex(lighten ?? 'black').slice(1)}-${hex(darken ?? 'white').slice(1)}` : '');
+    if (files.has(id)) return id;
+    let svg = optimize(await read(name), {multipass: true, floatPrecision: 2, plugins: ['preset-default']}).data;
+    const root = /<svg[^>]*>/.exec(svg)[0], size = ['width', 'height'].map(k => +new RegExp(` ${k}="([\\d.]+)"`).exec(root)?.[1]);
+    if (!size.every(v => v > 0)) throw new Error(`${name}: the artwork has no width and height.`);
+    if (!/viewBox=/.test(root)) svg = svg.replace('<svg', `<svg viewBox="0 0 ${size.join(' ')}"`);
+    if (lighten || darken) {
+        const l = channels(lighten ?? 'black'), d = channels(darken ?? 'white'), row = i => [0, 1, 2].map(j => i === j ? short(d[i] - l[i]) : 0).join(' ') + ` 0 ${short(l[i])}`;
+        if (/id="r"|<filter/.test(svg)) throw new Error(`${name}: the artwork has a filter already.`);
+        svg = svg.replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, `$1<filter id="r" filterUnits="userSpaceOnUse" x="0" y="0" width="${size[0]}" height="${size[1]}" color-interpolation-filters="sRGB"><feColorMatrix values="${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0"/></filter><g filter="url(#r)">$2</g></svg>`);
+    }
+    files.set(id, svg + '\n');
+    return id;
+}
+for (const [network, def] of Object.entries(defs.networks)) {
+    if (!def.spriteBlank) continue;
+    const images = [];
+    for (const name of [def.spriteBlank].flat()) images.push(await file(name, def.colorLighten, def.colorDarken));
+    // (The box of the number is the image less its padding.)
+    const p = def.padding ?? {}, offset = [((p.left ?? 0) - (p.right ?? 0)) / 2, ((p.top ?? 0) - (p.bottom ?? 0)) / 2];
+    const key = JSON.stringify({images, ...(def.notext ? {notext: true} : {text: hex(def.textColor ?? 'black'), offset})});
+    art.set(key, [...(art.get(key) ?? []), network]);
+}
+const pictures = [...art].map(([key, networks]) => ({...JSON.parse(key), networks: networks.sort()})).sort((a, b) => b.networks.length - a.networks.length || (a.images[0] < b.images[0] ? -1 : 1));
+rmSync(folder, {recursive: true, force: true});
+mkdirSync(folder);
+for (const [id, svg] of files) writeFileSync(new URL(id + '.svg', folder), svg);
+
+const lines = list => list.map(o => '  ' + JSON.stringify(o)).join(',\n');
+writeFileSync(new URL('../shields/networks.json', import.meta.url), `{\n"looks": [\n${lines(out)}\n],\n"variants": ${JSON.stringify(sorted, null, 1).replace(/\n /g, '\n  ').replace(/\n\}$/, '\n}')},\n"artwork": [\n${lines(pictures)}\n]\n}\n`);
+console.log(`${out.reduce((n, o) => n + o.networks.length, 0)} networks in ${out.length} looks, and ${Object.keys(variants).length} variants; ${skipped} left out; artwork for ${pictures.reduce((n, o) => n + o.networks.length, 0)} networks in ${readdirSync(folder).length} files`);

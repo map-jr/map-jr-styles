@@ -75,6 +75,12 @@ test('a shield is one image for each shape, number of characters and set of colo
     assert.deepEqual(arm('no such network').slice(0, 2), ['case', ['==', ['global-state', 'color-scheme'], 'dark']]);
     // (A shield does not stretch.)
     for (const [id, v] of Object.entries(sprite)) if (id.startsWith('shield_')) assert.ok(!v.stretchX && !v.content, id);
+    // A sprite cannot have an image from a URL: the MapLibre styles have the plates, and none of the artwork.
+    assert.match(of('US:CA', 2), /^shield_pill_2-/);
+    assert.match(of('US:NJ:NJTP', 4), /^shield_rect_4-/);
+    assert.ok(!/artwork_|\/shields\//.test(JSON.stringify(style)));
+    assert.ok(!Object.keys(sprite).some(k => k.startsWith('artwork_')));
+    assert.deepEqual(style.layers.find(l => l.id === 'road_shield').layout['text-field'], ['coalesce', ['get', 'route_1_ref'], ['get', 'ref']]);
 });
 
 test('maplibre turns params into names, reads the filter, and keeps a step on the zoom', () => {

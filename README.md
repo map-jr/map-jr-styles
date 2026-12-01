@@ -53,6 +53,7 @@ createMap('map', {style: 'https://styles.map-jr.org/1/elevation.json'});
 | Path | What it gives | Cached |
 |---|---|---|
 | `/1/<name>.json` | The latest release of version 1, without white space. It takes each change that does not break a map. | A day in the browser, then up to a week more while it is fetched again in the background; 5 minutes at the edge |
+| `/1/shields/<name>.svg` | The artwork of a road shield, which the elevation styles load when a road in view has its network | As its folder |
 | `/1/version.json` | `{version, commit}` of the folder | As its folder |
 
 A new major version (`/2/`) breaks a map: a layer id is renamed or removed, a global state property changes, or the
@@ -108,6 +109,9 @@ import style from '@map-jr/styles/elevation.json' with {type: 'json'};
 
 createMap('map', {style});
 ```
+
+The elevation styles load the artwork of the road shields from `https://styles.map-jr.org/1/shields/`, also from
+the package.
 
 The MapLibre styles are at `@map-jr/styles/maplibre/<name>.json`. Their sprite stays at `https://styles.map-jr.org/1/`:
 the package does not have it.
@@ -243,7 +247,8 @@ icons/extra/*.svg      the new icons (pnpm run update-icons)
 icons/custom/*.svg     icons drawn for this repository
 shields/shapes.mjs     the shapes of the road shields, as SVG templates for each number of characters
 shields/shields.mjs    the networks whose look is set by hand
-shields/networks.json  the look of each road network, from OSM Americana (pnpm run update-shields)
+shields/networks.json  the look and the artwork of each road network, from OSM Americana (pnpm run update-shields)
+shields/artwork/*.svg  the shield artwork of OSM Americana, which a style loads from a URL
 styles/src/*.json      the source styles, which use the sprite
 styles/*.mjs           one module for each style (or family): its dark palette and its fixes
 styles/shared.mjs      the dark icon colors, the categories of the POI badges and the neutral shield plate
@@ -317,8 +322,10 @@ a white sign are white in the dark scheme too, as the blue Interstate shield is 
 of a network that is not listed follows the scheme (`PLATE` in `styles/shared.mjs`): white with a grey outline, and
 dark with a light number in the dark scheme.
 
-The colors and shapes come from OSM Americana: `pnpm run update-shields` downloads its shield definitions and its
-shield artwork, and writes `shields/networks.json` (700 networks, and 120 variants of them).
+The colors, the shapes and the artwork come from OSM Americana: `pnpm run update-shields` downloads its shield
+definitions and its shield artwork, and writes `shields/networks.json` (700 networks with a plate, 120 variants of
+networks, and the artwork of 432 networks) and `shields/artwork/` (201 files). Pass the folder `icons/` of a checkout
+of Americana as the second argument to read the artwork from it: `node scripts/update-shields.mjs "" ../openstreetmap-americana/icons`.
 
 - A network that Americana draws as a plain shape has that shape and its colors.
 - A network that Americana draws from artwork (most US states, the New Jersey Turnpike, the highways of Japan) has a
@@ -329,6 +336,28 @@ shield artwork, and writes `shields/networks.json` (700 networks, and 120 varian
   `US:CA:Business`), has the look of its network.
 - `MANUAL` in `shields/shields.mjs` wins over both, and a US state that neither lists has the pill.
 
+**Artwork.** In the styles for Map Jr. GL, a network that Americana draws from artwork is drawn with that artwork: the
+spade of a California route, the keystone of Pennsylvania, the maple leaf of the Trans-Canada Highway, the logo of the
+New Jersey Turnpike. The artwork is not in the style. Each file of `shields/artwork/` is an image of the style by its
+URL (`"artwork_us_ca_2": "https://styles.map-jr.org/1/shields/us_ca_2.svg"`), and the map requests it when a road in
+view has its network, so a map of California loads the files of California.
+
+- The image of such a network is `["coalesce", ["image", <artwork>], ["image", <plate>, {params}]]`: the artwork, with
+  the plate of the network until the artwork has loaded and when it does not load. A network that has no plate of its
+  own has a white sign there.
+- Artwork has one file for each number, or a file for a number of 2, of 3 and of 4 characters. The number has the
+  color and the place that Americana gives it, and is smaller from 3 characters where one file is for each number.
+- A logo has no number (the New Jersey Turnpike, the Garden State Parkway, 33 networks): its image is the artwork
+  alone, and its `text-field` is empty. Artwork whose number is far from its middle has no plate either.
+- Americana draws some artwork in other colors (the keystone of the Pennsylvania Turnpike is the keystone of
+  Pennsylvania in green). Such a file has the colors in its name, and a filter that gives each color its place.
+- The Interstate and the US Highway shield are drawn here (`shields/shapes.mjs`), and have no artwork.
+- The MapLibre styles have the plates and none of the artwork: a sprite cannot have an image from a URL.
+
+This needs a Map Jr. GL that asks for the first image of a `coalesce` and draws the next one in the meantime
+([map-jr/map-jr-gl#2827](https://github.com/map-jr/map-jr-gl/issues/2827)). Map Jr. GL to 0.11.0 does not request
+the artwork when a template is after it: it draws the plate of the network, as the styles did before, and the logos.
+
 A network below a country or a state (a name of three parts and more) is kept when its sign has colors of its own:
 the turnpikes, parkways and toll roads of the United States (`US:NJ:NJTP`), the departmental roads of France
 (`FR:77:D-road`), the expressways of China, the prefectural roads of Japan, the state routes of Australia. Two kinds
@@ -337,8 +366,10 @@ pentagon with a yellow number, about 500 networks), and each network whose sign 
 (about 650, such as `CA:ON:primary` and the roads of a Korean city).
 
 The shield layer names a network once in an expression: its `icon-image` is one `match` on the network, with the
-whole image of a look (the shape and its colors) in each arm, and `text-color` is another. So a network costs about
-40 bytes in a style, and the Elevation style with all 2,000 networks of Americana would be about 50 KB larger.
+whole image of a look (the artwork, the shape and its colors) in each arm, and `text-color` is another. The arms of the
+expressions have the same lists of networks in the same order, the longest last, so that with gzip a list costs
+little after the first time. Elevation is 38 KB with gzip, of which the road shields (their layer, their shapes and
+the URLs of the artwork) are 14 KB.
 
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 

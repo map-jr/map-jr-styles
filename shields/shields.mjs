@@ -41,8 +41,17 @@ const MANUAL = [
  * network. Each keeps the colors of the real sign in both color schemes; only a network that is not listed follows
  * the scheme, with the neutral plate of the style.
  */
-const {looks, variants} = JSON.parse(readFileSync(new URL('./networks.json', import.meta.url), 'utf8'));
+const {looks, variants, artwork} = JSON.parse(readFileSync(new URL('./networks.json', import.meta.url), 'utf8'));
 const taken = new Set();
 export const NETWORKS = [...MANUAL, ...looks, {shape: 'pill', ...SIGN, networks: US_STATES}]
     .map(n => ({...n, networks: n.networks.filter(x => !taken.has(x) && taken.add(x))})).filter(n => n.networks.length);
 for (const [variant, network] of Object.entries(variants)) if (!taken.has(variant)) NETWORKS.find(n => n.networks.includes(network))?.networks.push(variant);
+
+/**
+ * The artwork of a network, by the name of the network: `{images, text, offset, notext}`, the files of
+ * shields/artwork/ (see scripts/update-shields.mjs). A variant of a network has the artwork of its network. A network
+ * with a shape that is drawn here (the Interstate and the US Highway shield) has none.
+ */
+const drawn = new Set(NETWORKS.filter(n => ['us_interstate', 'us_highway'].includes(n.shape)).flatMap(n => n.networks));
+export const ARTWORK = new Map(artwork.flatMap(({networks, ...a}) => networks.filter(n => !drawn.has(n)).map(n => [n, a])));
+for (const [variant, network] of Object.entries(variants)) if (!ARTWORK.has(variant) && !drawn.has(variant) && ARTWORK.has(network)) ARTWORK.set(variant, ARTWORK.get(network));
