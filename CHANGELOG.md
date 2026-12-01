@@ -16,9 +16,11 @@ map increases the second number, and a fix increases the third. See [Release](RE
   the blossom of Taiwan, a number of 3 and 4 characters on a file of one size). The room of each file is the padding
   that OSM Americana gives it, and an ellipse inside it where Americana has one (`box` and `fit` in
   `shields/networks.json`).
-- A route of Washington, DC is a white diamond with a black outline, the outline of the District, with the number
-  inside it (`shield_diamond_2` to `_4`), in place of the artwork of Americana, whose number was across the lines of
-  its map.
+- The number of a route of Washington, DC and of Oklahoma is readable: their artwork, which keeps the map of the
+  District and the outline of the state, has a white cutout behind the number, where OSM Americana draws it across
+  the lines with a white halo.
+- A route of Michigan and of North Carolina is a white diamond with a black outline (`shield_diamond_2` to `_4`), as
+  OSM Americana draws them, in place of the pill.
 - A playground has the slide of Pinhead (`slide`) in place of the person on a swing.
 - The name of a minor peak and of a pass is 0.6 em below its icon, as that of a major peak, in place of 1 em.
 - The train in the white disc of a metro badge is larger: 10.8 pixels in place of 9.6.

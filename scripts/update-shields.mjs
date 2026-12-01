@@ -57,7 +57,7 @@ function artwork(name) {
 }
 
 // The shapes Americana draws, as the shapes of this repository. A shape with no shape of its own here gets the plate.
-const SHAPE = {roundedRectangle: 'rect', pill: 'pill', ellipse: 'pill', hexagonHorizontal: 'hex'};
+const SHAPE = {roundedRectangle: 'rect', pill: 'pill', ellipse: 'pill', hexagonHorizontal: 'hex', diamond: 'diamond'};
 /** The look of a network: {shape, background, border, text}, or nothing for one that is left out. */
 function look(network, def) {
     if (def.shapeBlank) {
@@ -103,10 +103,14 @@ const sorted = Object.fromEntries(Object.entries(variants).sort(([a], [b]) => a 
 // - Americana sets the number in a box of the artwork, which is not always in its middle. A style sets the number in
 //   the middle of an image, so such a file has empty space on one side, which puts the box in the middle: its name
 //   has the pixels (`.o0_2`: the box is 2 pixels below the middle of the artwork). Less than a pixel is left as it is.
+// - Americana draws the number of a few networks across the lines of their artwork, with a halo (`textHaloColor`):
+//   the map of DC and the outline of Oklahoma. A style has no halo for a number on artwork, so such a file has a
+//   cutout in the color of the halo where the number goes: a rounded rectangle of the box of the number.
 const folder = new URL('../shields/artwork/', import.meta.url), files = new Map(), art = new Map(), drawing = new Map();
 const read = async name => icons ? readFileSync(`${icons}/${name}.svg`, 'utf8') : (await fetch(`${ICONS}${name}.svg`)).text();
+const n2 = v => String(Math.round(v * 100) / 100);
 const channels = c => rgb(hex(c)).map(v => v / 255), short = v => String(Math.round(v * 1000) / 1000);
-async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
+async function file(name, lighten, darken, [dx, dy] = [0, 0], padding, halo) {
     const id = name.replace(/^shield_?/, '') + (lighten || darken ? `-${hex(lighten ?? 'black').slice(1)}-${hex(darken ?? 'white').slice(1)}` : '') + (dx || dy ? `.o${dx}_${dy}` : '');
     if (files.has(id)) return id;
     // (A file of elements with the prefix `svg:`, as shield_us_pipc, is the same without it: else svgo keeps its
@@ -126,6 +130,11 @@ async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
     }
     // (After the filter, whose region is in the units of the drawing.)
     svg = pixels(svg);
+    if (halo) {
+        // (The box is in the middle of the file, which has grown for that: see above.)
+        const W = size[0] + 2 * Math.abs(dx), H = size[1] + 2 * Math.abs(dy), w = size[0] - (padding.left ?? 0) - (padding.right ?? 0), h = size[1] - (padding.top ?? 0) - (padding.bottom ?? 0);
+        svg = svg.replace(/<\/svg>$/, `<rect x="${n2((W - w) / 2)}" y="${n2((H - h) / 2)}" width="${n2(w)}" height="${n2(h)}" rx="1.5" fill="${hex(halo)}"/></svg>`);
+    }
     files.set(id, svg + '\n');
     drawing.set(id, size);
     return id;
@@ -140,7 +149,7 @@ for (const [network, def] of Object.entries(defs.networks)) {
     // (The box of the number is the image less its padding. A logo has no number.)
     const p = def.padding ?? {}, offset = def.notext ? [0, 0] : [((p.left ?? 0) - (p.right ?? 0)) / 2, ((p.top ?? 0) - (p.bottom ?? 0)) / 2].map(v => Math.abs(v) >= 1 ? Math.round(v) : 0);
     const images = [];
-    for (const name of [def.spriteBlank].flat()) images.push(await file(name, def.colorLighten, def.colorDarken, offset));
+    for (const name of [def.spriteBlank].flat()) images.push(await file(name, def.colorLighten, def.colorDarken, offset, p, !def.notext && def.textHaloColor));
     // (`box`: the room of the number in each file, the artwork less its padding, in pixels, and `fit` its shape when it
     // is no rectangle, as Americana's textLayout: "ellipse", "southHalfEllipse" or "triangleDown". The style sets the
     // number as large as fits in it.)

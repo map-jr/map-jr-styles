@@ -22,7 +22,7 @@ const hexagon = (w, h) => nested(w, h, (d, paint) => {
 });
 
 /**
- * A diamond, a point at each side: the outline of Washington, DC. (Each edge moves in by `d`: a point at the side by
+ * A diamond, a point at each side. (Each edge moves in by `d`: a point at the side by
  * `d` times the edge over the half height, and one at the top by `d` times the edge over the half width.)
  */
 const diamond = (w, h) => nested(w, h, (d, paint) => {
@@ -74,8 +74,8 @@ export const SHAPES = {
     rect: {sizes: [2, 3, 4, 5, 6], svg: s => rect({2: 21, 3: 27, 4: 32, 5: 38, 6: 44}[s], 17, 4.25)},
     pill: {sizes: [2, 3, 4, 5, 6], svg: s => rect({2: 20, 3: 27, 4: 32, 5: 38, 6: 44}[s], 18, 9)},
     hex: {sizes: [2, 3, 4, 5, 6], svg: s => hexagon({2: 26, 3: 32, 4: 37, 5: 43, 6: 49}[s], 17)},
-    // (The number is in the middle, where a diamond is widest: it is wider than high, and its number is a pixel smaller
-    // from 3 characters and two from 4, to stay off the points.)
+    // The diamond of Michigan and North Carolina. (The number is in the middle, where a diamond is widest: it is wider
+    // than high, and its number is a pixel smaller from 3 characters and two from 4, to stay off the points.)
     diamond: {sizes: [2, 3, 4], text: [0, -1, -1], svg: s => diamond({2: 26, 3: 33, 4: 37}[s], 24)},
     // The red crown and the white line under it; the number sits in the blue field below them.
     us_interstate: {sizes: [2, 3, 4], offset: [0, 0.16], svg: s => outlined({2: 24, 3: 33, 4: 38}[s], 23, 24, ['M', 'C', 'C', 'C', 'C'],

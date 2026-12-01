@@ -66,9 +66,9 @@ test('a road shield is an image of its shape for the number of characters, and d
     assert.deepEqual(Object.keys(images).filter(k => k.startsWith('shield_')).length, 3 * 5 + 3 * 3);
     assert.deepEqual([look('US:I').prefix, look('US:I').most], ['shield_us_interstate_', 4]);
     assert.deepEqual([look('no such network').prefix, look('no such network').most], ['shield_rect_', 6]);
-    // (DC is its own diamond, with the number inside it, and not the artwork of Americana, whose number is across its lines.)
-    assert.deepEqual([look('US:DC').prefix, look('US:DC').art, look('US:DC').background], ['shield_diamond_', undefined, '#ffffff']);
-    assert.deepEqual(forNetwork(layout['text-size'], 'US:DC'), ['step', LENGTH, 10, 3, 9, 4, 8]);
+    // (Michigan and North Carolina are a diamond, as Americana draws them, with a number a pixel smaller from 3 characters.)
+    for (const network of ['US:MI', 'US:NC']) assert.deepEqual([look(network).prefix, look(network).background, look(network).border], ['shield_diamond_', '#ffffff', '#000000'], network);
+    assert.deepEqual(forNetwork(layout['text-size'], 'US:MI'), ['step', LENGTH, 10, 3, 9, 4, 8]);
     // (An expression names a network once.)
     for (const v of [layout['icon-image'], paint['text-color']]) assert.equal(JSON.stringify(v).split('"US:CA"').length, 2);
     // A sign has its colors in both color schemes: a US Highway shield is white in the dark scheme too.
@@ -119,6 +119,10 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
     assert.deepEqual(forNetwork(layout['text-offset'], 'US:CA'), ['literal', [0, 0]]);
     assert.match(readFileSync(new URL('../shields/artwork/us_ca_2.o0_1.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 0 20 22" width="20" height="22"/);
     assert.match(readFileSync(new URL('../shields/artwork/us_id_2.o2_-4.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 0 24 28" width="24" height="28"[^>]*><g transform="matrix\(1 0 0 1 0 8\)">/);
+    // Where Americana sets the number across the lines of the artwork with a halo, the file has a white cutout behind
+    // the number: the box of the number, in the middle of the file (the map of DC, the outline of Oklahoma).
+    for (const [file, cutout] of [['us_dc.o0_3', '<rect x="2" y="10" width="16" height="8" rx="1.5" fill="#ffffff"/></svg>'], ['us_ok_3.o0_2', ' fill="#ffffff"/></svg>']])
+        assert.ok(readFileSync(new URL(`../shields/artwork/${file}.svg`, import.meta.url), 'utf8').trimEnd().endsWith(cutout), file);
     // Each file is in the units of its pixels (a drawing in millimetres was a speck in map-jr-gl: the national
     // highways of India, the Trans-Canada), names no shape that it does not have, and is an <svg> of the SVG namespace.
     for (const file of readdirSync(new URL('../shields/artwork/', import.meta.url))) {

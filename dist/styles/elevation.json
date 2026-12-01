@@ -10712,9 +10712,9 @@
             ],
             10,
             3,
-            9,
+            8,
             4,
-            8
+            6
           ],
           "US:DOE:Hanford",
           [
@@ -12423,6 +12423,38 @@
             7,
             5,
             6
+          ],
+          [
+            "US:MI",
+            "US:NC",
+            "US:MI:Business",
+            "US:MI:Connector",
+            "US:NC:Business",
+            "US:NC:Bypass",
+            "US:NC:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9,
+            4,
+            8
           ],
           [
             "US:GA",
@@ -14505,33 +14537,40 @@
             ],
             "US:DC",
             [
-              "image",
+              "coalesce",
               [
-                "concat",
-                "shield_diamond_",
-                [
-                  "to-string",
-                  [
-                    "min",
-                    [
-                      "max",
-                      [
-                        "var",
-                        "n"
-                      ],
-                      2
-                    ],
-                    4
-                  ]
-                ]
+                "image",
+                "artwork_us_dc.o0_3"
               ],
-              {
-                "params": {
-                  "background": "#ffffff",
-                  "border": "#000000",
-                  "shade": "rgba(0,0,0,0)"
+              [
+                "image",
+                [
+                  "concat",
+                  "shield_pill_",
+                  [
+                    "to-string",
+                    [
+                      "min",
+                      [
+                        "max",
+                        [
+                          "var",
+                          "n"
+                        ],
+                        2
+                      ],
+                      6
+                    ]
+                  ]
+                ],
+                {
+                  "params": {
+                    "background": "#ffffff",
+                    "border": "#000000",
+                    "shade": "rgba(0,0,0,0)"
+                  }
                 }
-              }
+              ]
             ],
             "US:DOE:Hanford",
             [
@@ -17802,6 +17841,44 @@
               }
             ],
             [
+              "US:MI",
+              "US:NC",
+              "US:MI:Business",
+              "US:MI:Connector",
+              "US:NC:Business",
+              "US:NC:Bypass",
+              "US:NC:Truck"
+            ],
+            [
+              "image",
+              [
+                "concat",
+                "shield_diamond_",
+                [
+                  "to-string",
+                  [
+                    "min",
+                    [
+                      "max",
+                      [
+                        "var",
+                        "n"
+                      ],
+                      2
+                    ],
+                    4
+                  ]
+                ]
+              ],
+              {
+                "params": {
+                  "background": "#ffffff",
+                  "border": "#000000",
+                  "shade": "rgba(0,0,0,0)"
+                }
+              }
+            ],
+            [
               "US:GA",
               "US:GA:Alternate",
               "US:GA:Business",
@@ -18368,6 +18445,85 @@
               }
             ],
             [
+              "AR:national",
+              "AR:provincial",
+              "BE:A-road",
+              "BE:B-road",
+              "BE:R-road",
+              "FO",
+              "HR:Lokalne ceste",
+              "IS",
+              "MA:RP",
+              "NL:binnenstedelijke_ring",
+              "NZ:UR",
+              "PH:N",
+              "SE:LS",
+              "TW:city",
+              "TW:county",
+              "TW:district",
+              "TW:township",
+              "US:CT",
+              "US:IL",
+              "US:IN",
+              "US:MA",
+              "US:ME",
+              "US:MT",
+              "US:NE",
+              "US:RI",
+              "US:TX",
+              "US:VA",
+              "US:WV",
+              "VN:national",
+              "fi:regional",
+              "np:regional",
+              "omt-gb-primary",
+              "omt-ie-regional",
+              "US:ME:Business",
+              "US:NE:Business",
+              "US:NE:Link",
+              "US:NE:Rec",
+              "US:NE:Spur",
+              "US:NE:Truck",
+              "US:TX:Beltway",
+              "US:TX:Business",
+              "US:TX:Loop",
+              "US:TX:NASA",
+              "US:TX:PA",
+              "US:TX:Park",
+              "US:TX:Spur",
+              "US:VA:Alternate",
+              "US:VA:Business"
+            ],
+            [
+              "image",
+              [
+                "concat",
+                "shield_rect_",
+                [
+                  "to-string",
+                  [
+                    "min",
+                    [
+                      "max",
+                      [
+                        "var",
+                        "n"
+                      ],
+                      2
+                    ],
+                    6
+                  ]
+                ]
+              ],
+              {
+                "params": {
+                  "background": "#ffffff",
+                  "border": "#000000",
+                  "shade": "rgba(0,0,0,0)"
+                }
+              }
+            ],
+            [
               "BAB",
               "JP:prefectural",
               "JP:prefectural:aichi",
@@ -18445,92 +18601,6 @@
                   "background": "#003f87",
                   "border": "#ffffff",
                   "shade": "rgba(0,0,0,0.3)"
-                }
-              }
-            ],
-            [
-              "AR:national",
-              "AR:provincial",
-              "BE:A-road",
-              "BE:B-road",
-              "BE:R-road",
-              "FO",
-              "HR:Lokalne ceste",
-              "IS",
-              "MA:RP",
-              "NL:binnenstedelijke_ring",
-              "NZ:UR",
-              "PH:N",
-              "SE:LS",
-              "TW:city",
-              "TW:county",
-              "TW:district",
-              "TW:township",
-              "US:CT",
-              "US:IL",
-              "US:IN",
-              "US:MA",
-              "US:ME",
-              "US:MI",
-              "US:MT",
-              "US:NC",
-              "US:NE",
-              "US:RI",
-              "US:TX",
-              "US:VA",
-              "US:WV",
-              "VN:national",
-              "fi:regional",
-              "np:regional",
-              "omt-gb-primary",
-              "omt-ie-regional",
-              "US:ME:Business",
-              "US:MI:Business",
-              "US:MI:Connector",
-              "US:NC:Business",
-              "US:NC:Bypass",
-              "US:NC:Truck",
-              "US:NE:Business",
-              "US:NE:Link",
-              "US:NE:Rec",
-              "US:NE:Spur",
-              "US:NE:Truck",
-              "US:TX:Beltway",
-              "US:TX:Business",
-              "US:TX:Loop",
-              "US:TX:NASA",
-              "US:TX:PA",
-              "US:TX:Park",
-              "US:TX:Spur",
-              "US:VA:Alternate",
-              "US:VA:Business"
-            ],
-            [
-              "image",
-              [
-                "concat",
-                "shield_rect_",
-                [
-                  "to-string",
-                  [
-                    "min",
-                    [
-                      "max",
-                      [
-                        "var",
-                        "n"
-                      ],
-                      2
-                    ],
-                    6
-                  ]
-                ]
-              ],
-              {
-                "params": {
-                  "background": "#ffffff",
-                  "border": "#000000",
-                  "shade": "rgba(0,0,0,0)"
                 }
               }
             ],
@@ -19493,6 +19563,16 @@
           ],
           "#ffffff",
           [
+            "US:MI",
+            "US:NC",
+            "US:MI:Business",
+            "US:MI:Connector",
+            "US:NC:Business",
+            "US:NC:Bypass",
+            "US:NC:Truck"
+          ],
+          "#000000",
+          [
             "US:GA",
             "US:GA:Alternate",
             "US:GA:Business",
@@ -19713,6 +19793,57 @@
           ],
           "#ffffff",
           [
+            "AR:national",
+            "AR:provincial",
+            "BE:A-road",
+            "BE:B-road",
+            "BE:R-road",
+            "FO",
+            "HR:Lokalne ceste",
+            "IS",
+            "MA:RP",
+            "NL:binnenstedelijke_ring",
+            "NZ:UR",
+            "PH:N",
+            "SE:LS",
+            "TW:city",
+            "TW:county",
+            "TW:district",
+            "TW:township",
+            "US:CT",
+            "US:IL",
+            "US:IN",
+            "US:MA",
+            "US:ME",
+            "US:MT",
+            "US:NE",
+            "US:RI",
+            "US:TX",
+            "US:VA",
+            "US:WV",
+            "VN:national",
+            "fi:regional",
+            "np:regional",
+            "omt-gb-primary",
+            "omt-ie-regional",
+            "US:ME:Business",
+            "US:NE:Business",
+            "US:NE:Link",
+            "US:NE:Rec",
+            "US:NE:Spur",
+            "US:NE:Truck",
+            "US:TX:Beltway",
+            "US:TX:Business",
+            "US:TX:Loop",
+            "US:TX:NASA",
+            "US:TX:PA",
+            "US:TX:Park",
+            "US:TX:Spur",
+            "US:VA:Alternate",
+            "US:VA:Business"
+          ],
+          "#000000",
+          [
             "BAB",
             "JP:prefectural",
             "JP:prefectural:aichi",
@@ -19765,64 +19896,6 @@
             "PK:national"
           ],
           "#ffffff",
-          [
-            "AR:national",
-            "AR:provincial",
-            "BE:A-road",
-            "BE:B-road",
-            "BE:R-road",
-            "FO",
-            "HR:Lokalne ceste",
-            "IS",
-            "MA:RP",
-            "NL:binnenstedelijke_ring",
-            "NZ:UR",
-            "PH:N",
-            "SE:LS",
-            "TW:city",
-            "TW:county",
-            "TW:district",
-            "TW:township",
-            "US:CT",
-            "US:IL",
-            "US:IN",
-            "US:MA",
-            "US:ME",
-            "US:MI",
-            "US:MT",
-            "US:NC",
-            "US:NE",
-            "US:RI",
-            "US:TX",
-            "US:VA",
-            "US:WV",
-            "VN:national",
-            "fi:regional",
-            "np:regional",
-            "omt-gb-primary",
-            "omt-ie-regional",
-            "US:ME:Business",
-            "US:MI:Business",
-            "US:MI:Connector",
-            "US:NC:Business",
-            "US:NC:Bypass",
-            "US:NC:Truck",
-            "US:NE:Business",
-            "US:NE:Link",
-            "US:NE:Rec",
-            "US:NE:Spur",
-            "US:NE:Truck",
-            "US:TX:Beltway",
-            "US:TX:Business",
-            "US:TX:Loop",
-            "US:TX:NASA",
-            "US:TX:PA",
-            "US:TX:Park",
-            "US:TX:Spur",
-            "US:VA:Alternate",
-            "US:VA:Business"
-          ],
-          "#000000",
           [
             "RO:A",
             "RS:motorway",
@@ -22112,9 +22185,6 @@
       "shield_us_highway_2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M11.5 1.1C12.36 1.82 13.44 2.25 14.66 2.25C15.84 2.25 16.92 1.82 17.78 1.1L21.9 5.22C21.15 6.3 20.68 7.63 20.68 9.03C20.68 10.03 20.93 11.03 21.33 11.89C21.68 12.65 21.9 13.47 21.9 14.37C21.9 17.52 19.32 20.11 16.16 20.11L15.27 20.11C13.76 20.11 12.4 20.79 11.5 21.9C10.6 20.79 9.24 20.11 7.73 20.11L6.84 20.11C3.68 20.11 1.1 17.52 1.1 14.37C1.1 13.47 1.32 12.65 1.67 11.89C2.07 11.03 2.32 10.03 2.32 9.03C2.32 7.63 1.85 6.3 1.1 5.22L5.22 1.1C6.08 1.82 7.16 2.25 8.34 2.25C9.56 2.25 10.64 1.82 11.5 1.1z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.05' stroke-linejoin='miter' stroke-miterlimit='3'/><use href='#p' fill='{{background}}'/><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.05' stroke-linejoin='miter' stroke-miterlimit='3'/></svg>",
       "shield_us_highway_3": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M14.5 1.1C15.58 1.82 16.95 2.25 18.48 2.25C19.97 2.25 21.33 1.82 22.42 1.1L27.61 5.22C26.67 6.3 26.07 7.63 26.07 9.03C26.07 10.03 26.39 11.03 26.89 11.89C27.34 12.65 27.61 13.47 27.61 14.37C27.61 17.52 24.36 20.11 20.38 20.11L19.25 20.11C17.35 20.11 15.63 20.79 14.5 21.9C13.37 20.79 11.65 20.11 9.75 20.11L8.62 20.11C4.64 20.11 1.39 17.52 1.39 14.37C1.39 13.47 1.66 12.65 2.11 11.89C2.61 11.03 2.93 10.03 2.93 9.03C2.93 7.63 2.33 6.3 1.39 5.22L6.58 1.1C7.67 1.82 9.03 2.25 10.52 2.25C12.05 2.25 13.42 1.82 14.5 1.1z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.05' stroke-linejoin='miter' stroke-miterlimit='3'/><use href='#p' fill='{{background}}'/><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.05' stroke-linejoin='miter' stroke-miterlimit='3'/></svg>",
       "shield_us_highway_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M17 1.1C18.27 1.82 19.87 2.25 21.67 2.25C23.42 2.25 25.01 1.82 26.28 1.1L32.37 5.22C31.27 6.3 30.57 7.63 30.57 9.03C30.57 10.03 30.94 11.03 31.53 11.89C32.05 12.65 32.37 13.47 32.37 14.37C32.37 17.52 28.56 20.11 23.89 20.11L22.57 20.11C20.34 20.11 18.33 20.79 17 21.9C15.67 20.79 13.66 20.11 11.43 20.11L10.11 20.11C5.44 20.11 1.63 17.52 1.63 14.37C1.63 13.47 1.95 12.65 2.47 11.89C3.06 11.03 3.43 10.03 3.43 9.03C3.43 7.63 2.73 6.3 1.63 5.22L7.72 1.1C8.99 1.82 10.58 2.25 12.33 2.25C14.13 2.25 15.73 1.82 17 1.1z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.05' stroke-linejoin='miter' stroke-miterlimit='3'/><use href='#p' fill='{{background}}'/><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.05' stroke-linejoin='miter' stroke-miterlimit='3'/></svg>",
-      "shield_diamond_2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M13 0L26 12L13 24L0 12z' stroke-linejoin='round' fill='{{shade}}'/><path d='M13 0.68L25.26 12L13 23.32L0.74 12z' stroke-linejoin='round' fill='{{border}}'/><path d='M13 2.25L23.57 12L13 21.75L2.43 12z' stroke-linejoin='round' fill='{{background}}'/><path d='M13 2.25L23.57 12L13 21.75L2.43 12z' stroke-linejoin='round' fill='url(#g)'/></svg>",
-      "shield_diamond_3": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 24'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M16.5 0L33 12L16.5 24L0 12z' stroke-linejoin='round' fill='{{shade}}'/><path d='M16.5 0.62L32.15 12L16.5 23.38L0.85 12z' stroke-linejoin='round' fill='{{border}}'/><path d='M16.5 2.04L30.19 12L16.5 21.96L2.81 12z' stroke-linejoin='round' fill='{{background}}'/><path d='M16.5 2.04L30.19 12L16.5 21.96L2.81 12z' stroke-linejoin='round' fill='url(#g)'/></svg>",
-      "shield_diamond_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 24'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M18.5 0L37 12L18.5 24L0 12z' stroke-linejoin='round' fill='{{shade}}'/><path d='M18.5 0.6L36.08 12L18.5 23.4L0.92 12z' stroke-linejoin='round' fill='{{border}}'/><path d='M18.5 1.97L33.97 12L18.5 22.03L3.03 12z' stroke-linejoin='round' fill='{{background}}'/><path d='M18.5 1.97L33.97 12L18.5 22.03L3.03 12z' stroke-linejoin='round' fill='url(#g)'/></svg>",
       "shield_hex_2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 17'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M4.5 0H21.5L26 8.5L21.5 17H4.5L0 8.5z' fill='{{shade}}'/><path d='M4.62 0.5H21.38L25.43 8.5L21.38 16.5H4.62L0.57 8.5z' fill='{{border}}'/><path d='M4.91 1.65H21.09L24.13 8.5L21.09 15.35H4.91L1.87 8.5z' fill='{{background}}'/><path d='M4.91 1.65H21.09L24.13 8.5L21.09 15.35H4.91L1.87 8.5z' fill='url(#g)'/></svg>",
       "shield_hex_3": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 17'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M4.5 0H27.5L32 8.5L27.5 17H4.5L0 8.5z' fill='{{shade}}'/><path d='M4.62 0.5H27.38L31.43 8.5L27.38 16.5H4.62L0.57 8.5z' fill='{{border}}'/><path d='M4.91 1.65H27.09L30.13 8.5L27.09 15.35H4.91L1.87 8.5z' fill='{{background}}'/><path d='M4.91 1.65H27.09L30.13 8.5L27.09 15.35H4.91L1.87 8.5z' fill='url(#g)'/></svg>",
       "shield_hex_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 17'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M4.5 0H32.5L37 8.5L32.5 17H4.5L0 8.5z' fill='{{shade}}'/><path d='M4.62 0.5H32.38L36.43 8.5L32.38 16.5H4.62L0.57 8.5z' fill='{{border}}'/><path d='M4.91 1.65H32.09L35.13 8.5L32.09 15.35H4.91L1.87 8.5z' fill='{{background}}'/><path d='M4.91 1.65H32.09L35.13 8.5L32.09 15.35H4.91L1.87 8.5z' fill='url(#g)'/></svg>",
@@ -22130,6 +22200,9 @@
       "shield_pill_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 18'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><rect x='0' y='0' width='32' height='18' rx='9' fill='{{shade}}'/><rect x='0.5' y='0.5' width='31' height='17' rx='8.5' fill='{{border}}'/><rect x='1.65' y='1.65' width='28.7' height='14.7' rx='7.35' fill='{{background}}'/><rect x='1.65' y='1.65' width='28.7' height='14.7' rx='7.35' fill='url(#g)'/></svg>",
       "shield_pill_5": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 18'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><rect x='0' y='0' width='38' height='18' rx='9' fill='{{shade}}'/><rect x='0.5' y='0.5' width='37' height='17' rx='8.5' fill='{{border}}'/><rect x='1.65' y='1.65' width='34.7' height='14.7' rx='7.35' fill='{{background}}'/><rect x='1.65' y='1.65' width='34.7' height='14.7' rx='7.35' fill='url(#g)'/></svg>",
       "shield_pill_6": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 18'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><rect x='0' y='0' width='44' height='18' rx='9' fill='{{shade}}'/><rect x='0.5' y='0.5' width='43' height='17' rx='8.5' fill='{{border}}'/><rect x='1.65' y='1.65' width='40.7' height='14.7' rx='7.35' fill='{{background}}'/><rect x='1.65' y='1.65' width='40.7' height='14.7' rx='7.35' fill='url(#g)'/></svg>",
+      "shield_diamond_2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M13 0L26 12L13 24L0 12z' stroke-linejoin='round' fill='{{shade}}'/><path d='M13 0.68L25.26 12L13 23.32L0.74 12z' stroke-linejoin='round' fill='{{border}}'/><path d='M13 2.25L23.57 12L13 21.75L2.43 12z' stroke-linejoin='round' fill='{{background}}'/><path d='M13 2.25L23.57 12L13 21.75L2.43 12z' stroke-linejoin='round' fill='url(#g)'/></svg>",
+      "shield_diamond_3": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 24'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M16.5 0L33 12L16.5 24L0 12z' stroke-linejoin='round' fill='{{shade}}'/><path d='M16.5 0.62L32.15 12L16.5 23.38L0.85 12z' stroke-linejoin='round' fill='{{border}}'/><path d='M16.5 2.04L30.19 12L16.5 21.96L2.81 12z' stroke-linejoin='round' fill='{{background}}'/><path d='M16.5 2.04L30.19 12L16.5 21.96L2.81 12z' stroke-linejoin='round' fill='url(#g)'/></svg>",
+      "shield_diamond_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 24'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M18.5 0L37 12L18.5 24L0 12z' stroke-linejoin='round' fill='{{shade}}'/><path d='M18.5 0.6L36.08 12L18.5 23.4L0.92 12z' stroke-linejoin='round' fill='{{border}}'/><path d='M18.5 1.97L33.97 12L18.5 22.03L3.03 12z' stroke-linejoin='round' fill='{{background}}'/><path d='M18.5 1.97L33.97 12L18.5 22.03L3.03 12z' stroke-linejoin='round' fill='url(#g)'/></svg>",
       "artwork_40_us_nm_2": "https://styles.map-jr.org/1/shields/40_us_nm_2.svg",
       "artwork_40_us_nm_3": "https://styles.map-jr.org/1/shields/40_us_nm_3.svg",
       "artwork_arab_mashreq_2.o0_-1": "https://styles.map-jr.org/1/shields/arab_mashreq_2.o0_-1.svg",
@@ -22228,6 +22301,7 @@
       "artwork_us_co_e470": "https://styles.map-jr.org/1/shields/us_co_e470.svg",
       "artwork_us_co_nw.o0_5": "https://styles.map-jr.org/1/shields/us_co_nw.o0_5.svg",
       "artwork_us_co_scenic": "https://styles.map-jr.org/1/shields/us_co_scenic.svg",
+      "artwork_us_dc.o0_3": "https://styles.map-jr.org/1/shields/us_dc.o0_3.svg",
       "artwork_us_fl_2.o-1_1": "https://styles.map-jr.org/1/shields/us_fl_2.o-1_1.svg",
       "artwork_us_fl_3.o-1_1": "https://styles.map-jr.org/1/shields/us_fl_3.o-1_1.svg",
       "artwork_us_fl_toll.o-1_2": "https://styles.map-jr.org/1/shields/us_fl_toll.o-1_2.svg",

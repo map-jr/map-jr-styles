@@ -7352,7 +7352,15 @@
             ],
             ""
           ],
-          "US:DC",
+          [
+            "US:MI",
+            "US:NC",
+            "US:MI:Business",
+            "US:MI:Connector",
+            "US:NC:Business",
+            "US:NC:Bypass",
+            "US:NC:Truck"
+          ],
           [
             "step",
             [
@@ -7608,6 +7616,7 @@
             "US:AR",
             "US:AZ",
             "US:CO",
+            "US:DC",
             "US:DE",
             "US:FL",
             "US:GA",
@@ -7765,30 +7774,6 @@
             "shield_rect_5-83f095",
             6,
             "shield_rect_6-af87ac"
-          ],
-          "US:DC",
-          [
-            "step",
-            [
-              "length",
-              [
-                "coalesce",
-                [
-                  "get",
-                  "route_1_ref"
-                ],
-                [
-                  "get",
-                  "ref"
-                ],
-                ""
-              ]
-            ],
-            "shield_diamond_2-92d13f",
-            3,
-            "shield_diamond_3-66f04c",
-            4,
-            "shield_diamond_4-8321f8"
           ],
           "US:OH:PER:Monday_Creek",
           [
@@ -8637,6 +8622,38 @@
             "shield_us_interstate_4-d4dd7f"
           ],
           [
+            "US:MI",
+            "US:NC",
+            "US:MI:Business",
+            "US:MI:Connector",
+            "US:NC:Business",
+            "US:NC:Bypass",
+            "US:NC:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            "shield_diamond_2-92d13f",
+            3,
+            "shield_diamond_3-66f04c",
+            4,
+            "shield_diamond_4-8321f8"
+          ],
+          [
             "Arab Mashreq International Road Network",
             "KR:11",
             "KR:26",
@@ -8708,9 +8725,7 @@
             "US:LHT",
             "US:MA",
             "US:ME",
-            "US:MI",
             "US:MT",
-            "US:NC",
             "US:NE",
             "US:RI",
             "US:TX",
@@ -8724,11 +8739,6 @@
             "omt-ie-regional",
             "ID:toll",
             "US:ME:Business",
-            "US:MI:Business",
-            "US:MI:Connector",
-            "US:NC:Business",
-            "US:NC:Bypass",
-            "US:NC:Truck",
             "US:NE:Business",
             "US:NE:Link",
             "US:NE:Rec",
@@ -9348,7 +9358,6 @@
             "CA:NB:secondary",
             "CA:ON:private_toll",
             "TR:motorway",
-            "US:DC",
             "US:OH:PER:Monday_Creek",
             "US:OH:SCI",
             "US:OH:TUS:Salem",
@@ -9366,6 +9375,13 @@
             "US:BIA",
             "US:Navajo",
             "US:OH:HOC:Falls",
+            "US:MI",
+            "US:NC",
+            "US:MI:Business",
+            "US:MI:Connector",
+            "US:NC:Business",
+            "US:NC:Bypass",
+            "US:NC:Truck",
             "US:US",
             "US:US:Alternate",
             "US:US:Alternate:Truck:Business",
@@ -9384,6 +9400,7 @@
             "US:AR",
             "US:AZ",
             "US:CO",
+            "US:DC",
             "US:DE",
             "US:FL",
             "US:GA",
@@ -9517,9 +9534,7 @@
             "US:LHT",
             "US:MA",
             "US:ME",
-            "US:MI",
             "US:MT",
-            "US:NC",
             "US:NE",
             "US:RI",
             "US:TX",
@@ -9533,11 +9548,6 @@
             "omt-ie-regional",
             "ID:toll",
             "US:ME:Business",
-            "US:MI:Business",
-            "US:MI:Connector",
-            "US:NC:Business",
-            "US:NC:Bypass",
-            "US:NC:Truck",
             "US:NE:Business",
             "US:NE:Link",
             "US:NE:Rec",
