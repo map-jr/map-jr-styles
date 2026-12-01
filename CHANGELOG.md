@@ -50,6 +50,8 @@ map increases the second number, and a fix increases the third. See [Release](RE
   15.
 - The peaks of rank 2 and of rank 3 and more are drawn: their layers compared the class of the peak with a number,
   and drew nothing. A volcano and a mountain pass have icons of their own, in Elevation and in Elevation · radar.
+- Elevation · radar draws the peaks as Elevation does: each with the triangle, and the peaks of rank 2 from zoom 9
+  and of rank 3 from zoom 11 (they had the mountain icon, from zoom 4 and 10).
 - Elevation: the global state `relief` (`true` by default) switches off the hillshade and the labels of peaks, as in
   Elevation · radar. With `relief` false and `terrain: null`, a map of Elevation is Elevation · zero and loads no
   elevation tiles.

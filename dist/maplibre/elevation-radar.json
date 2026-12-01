@@ -1646,7 +1646,7 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "mountain_peak",
-      "minzoom": 10,
+      "minzoom": 11,
       "maxzoom": 24,
       "filter": [
         "all",
@@ -1771,7 +1771,7 @@
             "mountain_pass-0171e1",
             "volcano",
             "peak-volcano-0a4f3f",
-            "mountain_11-72517d"
+            "triangle_11-b2b4f4"
           ],
           [
             "match",
@@ -1783,7 +1783,7 @@
             "mountain_pass-131954",
             "volcano",
             "peak-volcano-12d4da",
-            "mountain_11-4fff07"
+            "triangle_11-a87aee"
           ]
         ],
         "icon-optional": false,
@@ -1839,7 +1839,7 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "mountain_peak",
-      "minzoom": 4,
+      "minzoom": 9,
       "maxzoom": 24,
       "filter": [
         "all",
@@ -1964,7 +1964,7 @@
             "mountain_pass-0171e1",
             "volcano",
             "peak-volcano-0a4f3f",
-            "mountain_11-72517d"
+            "triangle_11-b2b4f4"
           ],
           [
             "match",
@@ -1976,7 +1976,7 @@
             "mountain_pass-131954",
             "volcano",
             "peak-volcano-12d4da",
-            "mountain_11-4fff07"
+            "triangle_11-a87aee"
           ]
         ],
         "icon-optional": false,

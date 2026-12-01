@@ -27,7 +27,6 @@ export const PAIRS = {
     '#17232c|rgba(255, 255, 255, 0.75)':'rgba(27, 31, 36, 0.8)','#17232c|rgba(255, 255, 255, 0.25)':'rgba(27, 31, 36, 0.8)','#17232c|#ffffff':'#1b1f24',
     '#070f19|hsl(39, 21%, 33%)':'#050608',
     '#dfbe92|#666':'#a4adb5','#dfbe92|rgba(165, 71, 8, 1)':'#eaa76b',
-    '#22303a|#fff':'#1b1f24','#5b6b76|#bbb':'#50575f',
 };
 
 export function build(style, icons) {

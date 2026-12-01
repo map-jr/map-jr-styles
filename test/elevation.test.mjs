@@ -219,7 +219,9 @@ test('the peaks of each rank are drawn, and a volcano and a pass have icons of t
             const image = layer(id).layout['icon-image'], of = c => evaluate(image, {class: c});
             assert.equal(of('volcano'), 'peak-volcano', id);
             assert.equal(of('saddle'), 'mountain_pass', id);
-            assert.match(of('peak'), /^(triangle|mountain)_11$/, id);
+            assert.equal(of('peak'), 'triangle_11', id);
+            // (Elevation · radar draws the peaks as Elevation does, from the same zooms.)
+            assert.equal(layer(id).minzoom, elevation.layers.find(l => l.id === id).minzoom, id);
             for (const c of ['volcano', 'saddle', 'peak']) assert.ok(style.metadata['map-jr:images'][of(c)], `${id} ${c}`);
         }
     }
