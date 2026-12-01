@@ -268,7 +268,8 @@ is not in the middle. Each shape has the slots `{{background}}`, `{{border}}`, `
 | `us_highway` | US Highways |
 | `pill` | US state routes, in the colors of the state where its sign has some, and the networks Americana draws as a pill or an ellipse |
 | `diamond` | Michigan and North Carolina, the networks Americana draws as a diamond |
-| `hex` | German Autobahn, Italian autostrade, and the networks Americana draws as a horizontal hexagon |
+| `hex` | German Autobahn, and the networks Americana draws as a horizontal hexagon |
+| `hex_upright`, `octagon`, `pentagon`, `trapezoid`, `escutcheon`, `fishhead` | The networks Americana draws so: the motorways of Greece, Croatia, Serbia, Turkey and Malaysia; Italy and Albania; Argentina, Uruguay and the Philippines; the regional roads of Ontario; Virginia, Puerto Rico, Nova Scotia and Hong Kong; the state routes of Australia and the state highways of New Zealand |
 | `rect` | The other networks, with the colors of their signs or of their artwork; a neutral plate for a network that is not listed |
 
 A sign keeps its colors in both color schemes. Only the neutral plate follows the scheme (`PLATE` in

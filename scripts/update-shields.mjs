@@ -56,13 +56,17 @@ function artwork(name) {
     return inside.size && inside.get(most(inside)) / pixels >= DOMINANT ? {background: most(inside), border: most(edge) ?? most(inside)} : undefined;
 }
 
-// The shapes Americana draws, as the shapes of this repository. A shape with no shape of its own here gets the plate.
-const SHAPE = {roundedRectangle: 'rect', pill: 'pill', ellipse: 'pill', hexagonHorizontal: 'hex', diamond: 'diamond'};
+// The shapes Americana draws, as the shapes of this repository (shields/shapes.mjs). A shape with no shape of its own
+// here gets the plate, and so does a pentagon with its point up and a trapezoid with its short side up, which are
+// drawn here the other way up (one network each: South Africa, the secondary highways of Ontario).
+const SAME = ['escutcheon', 'fishhead', 'diamond'];
+const SHAPE = ({drawFunc: f, params: p = {}}) => ({roundedRectangle: 'rect', pill: 'pill', ellipse: 'pill', hexagonHorizontal: 'hex', hexagonVertical: 'hex_upright', octagonVertical: 'octagon'})[f]
+    ?? (SAME.includes(f) || f === 'pentagon' && p.pointUp === false || f === 'trapezoid' && !p.shortSideUp ? f : 'rect');
 /** The look of a network: {shape, background, border, text}, or nothing for one that is left out. */
 function look(network, def) {
     if (def.shapeBlank) {
         const p = def.shapeBlank.params ?? {};
-        return {shape: SHAPE[def.shapeBlank.drawFunc] ?? 'rect', background: hex(p.fillColor), border: hex(p.strokeColor), text: hex(def.textColor ?? 'black')};
+        return {shape: SHAPE(def.shapeBlank), background: hex(p.fillColor), border: hex(p.strokeColor), text: hex(def.textColor ?? 'black')};
     }
     if (!def.spriteBlank) return;
     const art = artwork([def.spriteBlank].flat()[0]);

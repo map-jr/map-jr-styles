@@ -4,6 +4,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
+import {SHAPES} from '../shields/shapes.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL(`../dist/styles/${name}.min.json`, import.meta.url), 'utf8'));
 const elevation = read('elevation'), zero = read('elevation-zero'), radar = read('elevation-radar');
@@ -61,9 +62,12 @@ test('a road shield is an image of its shape for the number of characters, and d
     assert.equal(layout['icon-text-fit'], undefined);
     // (Each shape is in the style for each size that a number can ask for.)
     const prefixes = [...new Set(JSON.stringify(layout['icon-image']).match(/shield_[a-z_]+_(?=")/g))];
-    assert.deepEqual([...prefixes].sort(), ['shield_diamond_', 'shield_hex_', 'shield_pill_', 'shield_rect_', 'shield_us_highway_', 'shield_us_interstate_']);
-    for (const p of prefixes) for (let n = 2; n <= (/_us_|_diamond_/.test(p) ? 4 : 6); n++) assert.match(images[p + n], /^<svg [^>]*viewBox='0 0 [\d.]+ [\d.]+'/, p + n);
-    assert.deepEqual(Object.keys(images).filter(k => k.startsWith('shield_')).length, 3 * 5 + 3 * 3);
+    // (And the shapes of Americana's shield generator, for the networks that it draws so.)
+    assert.deepEqual([...prefixes].sort(), ['diamond', 'escutcheon', 'fishhead', 'hex', 'hex_upright', 'octagon', 'pentagon', 'pill', 'rect', 'trapezoid', 'us_highway', 'us_interstate'].map(s => `shield_${s}_`));
+    for (const p of prefixes) for (const n of SHAPES[p.slice('shield_'.length, -1)].sizes) assert.match(images[p + n], /^<svg [^>]*viewBox='0 0 [\d.]+ [\d.]+'/, p + n);
+    assert.deepEqual(Object.keys(images).filter(k => k.startsWith('shield_')).length, Object.values(SHAPES).reduce((a, s) => a + s.sizes.length, 0));
+    for (const [network, shape] of [['IT:A-road', 'octagon'], ['NZ:SH', 'fishhead'], ['AU:NSW:S', 'fishhead'], ['RS:motorway', 'hex_upright'], ['US:VA', 'escutcheon'], ['AR:national', 'pentagon'], ['CA:ON:Peel', 'trapezoid']])
+        assert.equal(look(network).prefix, `shield_${shape}_`, network);
     assert.deepEqual([look('US:I').prefix, look('US:I').most], ['shield_us_interstate_', 4]);
     assert.deepEqual([look('no such network').prefix, look('no such network').most], ['shield_rect_', 6]);
     // (Michigan and North Carolina are a diamond, as Americana draws them, with a number a pixel smaller from 3 characters.)
