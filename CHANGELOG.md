@@ -4,6 +4,52 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.3.0 (unreleased)
+
+- Road shields are drawn again. A shield no longer stretches around its number: each shape is drawn for each number
+  of characters (`shield_us_interstate_2`, `shield_us_interstate_3`), and the number is set in the middle of it, so
+  the number of an Interstate or US Highway shield sits where it belongs and a number of 3 characters has a wider
+  shield. The Interstate shield has a larger crown and a full blue field, and the US Highway shield has the outline of
+  the sign: three points along the top, a slanted edge to each shoulder, and a waist under it. Each shield has a
+  slight gradient, and a thin shade around a white outline, which keeps it visible on the light map.
+- A sign keeps its colors in the dark scheme: a US Highway shield, a US state route and each other black number on a
+  white sign are white in dark too. Only the neutral plate of a network that is not listed follows the scheme, and in
+  light it has a grey outline in place of a black one.
+- More road networks have the colors of their signs: 700, and 120 variants of them, in place of 207. A network that
+  OSM Americana draws from artwork has a plate in the colors of the artwork: the New Jersey Turnpike is white on
+  green, the Garden State Parkway yellow on green, a California route white on green, a Minnesota route white on blue
+  with a yellow outline, a Kansas route black on yellow. A network below a country or a state is kept when its sign
+  has colors of its own: the turnpikes, parkways and toll roads of the United States (`US:NJ:NJTP`,
+  `US:PA:Turnpike`, `US:TX:NTTA`), the departmental roads of France (`FR:77:D-road`), the expressways of China, the
+  prefectural roads of Japan. A variant of a network (`US:US:Truck`, `US:I:Express`, `US:CA:Business`) has the shield
+  of its network in place of the neutral plate. The county roads of the United States keep the neutral plate.
+- Road shields have the artwork of OSM Americana, for 229 networks that it draws from artwork and their variants:
+  the spade of a California route, the keystone of Pennsylvania, the maple leaf of the Trans-Canada Highway, the logo
+  of the New Jersey Turnpike. The artwork is not in the style: each file is an image of the style by its URL
+  (`https://styles.map-jr.org/1/shields/<name>.svg`, 196 files), which the map requests when a road in view has its
+  network. The image is the artwork, with the plate of the network after it in a `coalesce`, until the artwork has
+  loaded and when it does not load. This needs a Map Jr. GL with the fix of
+  [map-jr/map-jr-gl#2827](https://github.com/map-jr/map-jr-gl/issues/2827): Map Jr. GL to 0.11.0 draws the plates, as
+  before, and the 33 logos that have no number. The MapLibre styles have the plates.
+- POI icons are badges: a white glyph on a disc in the color of its category (food, shops, leisure, lodging, outdoors,
+  health, education, worship, services, transport), with a gradient and a darker rim, the same in light and dark.
+  Public transport has a rounded square. The icon of an airport label is the badge too. See
+  [POI badges](README.md#how-it-is-made).
+- Elevation: the global state `relief` (`true` by default) switches off the hillshade and the labels of peaks, as in
+  Elevation · radar. With `relief` false and `terrain: null`, a map of Elevation is Elevation · zero and loads no
+  elevation tiles.
+- Elevation and Elevation · zero: the shaded relief of Natural Earth is brighter in dark (`raster-brightness-max` 0.7)
+  and has no `raster-saturation` and no `raster-brightness-min`; the ice of the land cover has its light color in
+  dark too; the dashed outline of parks is gone (the layer `park_outline` is removed).
+- Elevation · radar: the water is `#d8dae2` in light and `#333e49` in dark.
+- MapLibre styles: the sprite has 319 images, in 27 KB at 1x and 61 KB at 2x, where 1.2.1 had 293 images in 63 KB and
+  154 KB. A badge and a sign have one image for both color schemes, and the PNG files have a palette of 256 colors:
+  a gradient has a few steps less, and the plain colors are exact.
+- Size: Elevation is 30 KB with gzip, where 1.2.1 was 27 KB, with the artwork, 700 networks in place of 207, and the
+  badges. The shield layer names a network once in an expression, with the same lists in each expression; a badge is
+  written short, and the paths of its glyph have one decimal; the SVG images have single quotes, which are one
+  character in JSON. The OpenFreeMap styles draw the same.
+
 ## 1.2.1 (2026-11-25)
 
 - `https://styles.map-jr.org/data/natural-earth-5.1.2.pmtiles`: a PMTiles archive of the countries and the states and

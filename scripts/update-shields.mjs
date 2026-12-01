@@ -1,30 +1,147 @@
-// Writes shields/networks.json from the shield definitions of OSM Americana (https://americanamap.org/shields.json, CC0).
-//   node scripts/update-shields.mjs [file]     (a local copy of shields.json in place of the download)
+// Writes shields/networks.json and shields/artwork/ from OSM Americana (CC0): its shield definitions
+// (https://americanamap.org/shields.json), the colors of its shield artwork (https://americanamap.org/sprites/sprite@2x.json
+// and .png) and the artwork itself (the folder icons/ of https://github.com/osm-americana/openstreetmap-americana).
+//   node scripts/update-shields.mjs [folder] [icons]
+// `folder` has local copies of shields.json, sprite@2x.json and sprite@2x.png in place of the download, and `icons`
+// is the folder icons/ of a checkout of Americana in place of the download of each file.
 //
-// Kept: the networks of a country or of a state or province (a name with at most two parts, as "US:I" or "FR:A-road"),
-// which have the major highways. County and city networks (three parts and more) are left out to keep the styles small.
-import {readFileSync, writeFileSync} from 'node:fs';
+// `looks`: a network that Americana draws as a plain shape has that shape and its colors. A network that it draws from
+// artwork (most US states, the New Jersey Turnpike, the highways of Japan) has a plain plate in the colors of the
+// artwork: the most common color inside it, and the most common color along its edge.
+// `variants`: a network that carries a banner in Americana (US:US:Truck, with "TRK" over the shield of US:US) is
+// listed with its network, and has the look of that network without the banner.
+// `artwork`: the artwork of a network, which a style of map-jr-gl loads from a URL and draws in place of the plate:
+// the files of shields/artwork/ for a number of 2, 3 and 4 characters (or one file for each number), the color of the
+// number, and `notext` for a logo that has no number.
+//
+// Left out of `looks`, to keep the styles small, of the networks below a country or a state (a name of three parts
+// and more, as "US:NJ:Bergen" or "KR:41:Ansan"): the county roads of the United States (the blue pentagon with a
+// yellow number, about 500 networks), and each network whose sign is a white plate with a black outline (about 650),
+// which is the neutral plate of the styles but for the color of the number. The others are kept: the turnpikes,
+// parkways and toll roads of the United States, the departmental roads of France, the expressways of China, the
+// prefectural roads of Japan, the state routes of Australia.
+import {readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync} from 'node:fs';
+import {optimize} from 'svgo';
+import {decode as png} from '../lib/png.mjs';
 
-const URL_ = 'https://americanamap.org/shields.json';
-const defs = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : await (await fetch(URL_)).json();
+const HOST = 'https://americanamap.org/', ICONS = 'https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/', [dir, icons] = process.argv.slice(2);
+const get = async (file, as) => dir ? (as === 'json' ? JSON.parse(readFileSync(`${dir}/${file}`, 'utf8')) : readFileSync(`${dir}/${file}`)) : as === 'json' ? (await fetch(HOST + file)).json() : Buffer.from(await (await fetch(HOST + file)).arrayBuffer());
+const defs = await get('shields.json', 'json'), sprites = await get(dir ? 'sprite@2x.json' : 'sprites/sprite@2x.json', 'json'), sheet = png(await get(dir ? 'sprite@2x.png' : 'sprites/sprite@2x.png'));
+
+// The sign colors of Americana. A color of the artwork becomes the nearest of them, so that the pixels between two
+// colors do not count as colors of their own.
+const PALETTE = ['#ffffff', '#000000', '#003f87', '#bf2033', '#006747', '#ffcd00', '#693f23', '#f38f00', '#652e7f'];
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const nearest = (r, g, b) => PALETTE.reduce((best, hex) => { const [x, y, z] = rgb(hex), d = (r - x) ** 2 + (g - y) ** 2 + (b - z) ** 2; return d < best.d ? {hex, d} : best; }, {d: Infinity}).hex;
+const light = hex => { const [r, g, b] = rgb(hex); return .299 * r + .587 * g + .114 * b > 150; };
 const NAMED = {white: '#ffffff', black: '#000000'};
+/** The share of the pixels inside a piece of artwork that its most common color has at least, to be the color of the plate. */
+const DOMINANT = 0.45;
 const hex = c => NAMED[c] ?? c;
-// The shapes Americana draws, as the templates of this repository. A shape with no template of its own gets the plate.
+
+/** The colors of a piece of artwork: the most common color of its opaque pixels, and the most common one along its edge. */
+function artwork(name) {
+    const s = sprites[name];
+    if (!s) return;
+    const at = (x, y) => x < 0 || y < 0 || x >= s.width || y >= s.height ? 0 : sheet.data[((s.y + y) * sheet.width + s.x + x) * 4 + 3];
+    const inside = new Map(), edge = new Map(), count = (m, k) => m.set(k, (m.get(k) ?? 0) + 1), most = m => [...m].sort((a, b) => b[1] - a[1])[0]?.[0];
+    for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) {
+        if (at(x, y) < 200) continue;
+        const i = ((s.y + y) * sheet.width + s.x + x) * 4, color = nearest(sheet.data[i], sheet.data[i + 1], sheet.data[i + 2]);
+        count([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => at(x + dx, y + dy) < 200) ? edge : inside, color);
+    }
+    // (A logo of many colors has no color that a plate can take: it is left out.)
+    const pixels = [...inside.values()].reduce((a, b) => a + b, 0);
+    return inside.size && inside.get(most(inside)) / pixels >= DOMINANT ? {background: most(inside), border: most(edge) ?? most(inside)} : undefined;
+}
+
+// The shapes Americana draws, as the shapes of this repository. A shape with no shape of its own here gets the plate.
 const SHAPE = {roundedRectangle: 'rect', pill: 'pill', ellipse: 'pill', hexagonHorizontal: 'hex'};
-const looks = new Map();
-let skipped = 0;
-for (const [network, def] of Object.entries(defs.networks)) {
-    if (network === 'default' || network.split(':').length > 2 || def.notext) continue;
-    let look;
+/** The look of a network: {shape, background, border, text}, or nothing for one that is left out. */
+function look(network, def) {
     if (def.shapeBlank) {
         const p = def.shapeBlank.params ?? {};
-        look = {shape: SHAPE[def.shapeBlank.drawFunc] ?? 'rect', background: hex(p.fillColor), border: hex(p.strokeColor), text: hex(def.textColor ?? 'black')};
-    } else if (def.spriteBlank) { skipped++; continue; }   // artwork of its own: see MANUAL in shields.mjs
-    else continue;
-    if (look.background && !/^#[0-9a-f]{6}$/i.test(look.background + '') ) { skipped++; continue; }
-    const key = JSON.stringify(look);
+        return {shape: SHAPE[def.shapeBlank.drawFunc] ?? 'rect', background: hex(p.fillColor), border: hex(p.strokeColor), text: hex(def.textColor ?? 'black')};
+    }
+    if (!def.spriteBlank) return;
+    const art = artwork([def.spriteBlank].flat()[0]);
+    if (!art) return;
+    // (Americana can draw the artwork in other colors: its white as `colorDarken`, and its black as `colorLighten`.)
+    let {background, border} = art;
+    if (def.colorDarken && background === '#ffffff') background = hex(def.colorDarken);
+    if (def.colorLighten && border === '#000000') border = hex(def.colorLighten);
+    // An edge in the color of the plate would not show, nor a black one around a dark plate: white around a dark
+    // plate, black around a light one.
+    if (border === background || border === '#000000' && !light(background)) border = light(background) ? '#000000' : '#ffffff';
+    // (Artwork with no number is a logo: the number that the style writes on the plate has the color of the edge,
+    // or black or white where that color would not show.)
+    const contrast = light(background) ? '#000000' : '#ffffff';
+    const text = def.textColor && light(hex(def.textColor)) !== light(background) ? hex(def.textColor) : light(border) !== light(background) ? border : contrast;
+    // (A route of a US state has the pill, as the states that Americana draws as an ellipse.)
+    return {shape: /^US:[A-Z]{2}$/.test(network) ? 'pill' : 'rect', background, border, text};
+}
+
+const looks = new Map(), variants = {};
+let skipped = 0;
+for (const [network, def] of Object.entries(defs.networks)) {
+    if (network === 'default') continue;
+    const v = look(network, def), local = network.split(':').length > 2;
+    if (!v || !/^#[0-9a-f]{6}$/i.test(v.background + '')) { skipped++; continue; }
+    if (local && (def.shapeBlank?.drawFunc === 'pentagon' || v.background === '#ffffff' && v.border === '#000000')) { skipped++; continue; }
+    const key = JSON.stringify(v);
     looks.set(key, [...(looks.get(key) ?? []), network]);
 }
+// (A variant of a network that has a definition of its own is no variant, and one of two networks is of the first.)
+for (const [network, def] of Object.entries(defs.networks)) for (const child of Object.keys(def.bannerMap ?? {})) if (!defs.networks[child]) variants[child] ??= network;
 const out = [...looks].map(([key, networks]) => ({...JSON.parse(key), networks: networks.sort()})).sort((a, b) => b.networks.length - a.networks.length);
-writeFileSync(new URL('../shields/networks.json', import.meta.url), '[\n' + out.map(o => '  ' + JSON.stringify(o)).join(',\n') + '\n]\n');
-console.log(`${out.reduce((n, o) => n + o.networks.length, 0)} networks in ${out.length} looks; ${skipped} with artwork of their own left to the plate`);
+const sorted = Object.fromEntries(Object.entries(variants).sort(([a], [b]) => a < b ? -1 : 1));
+
+// The artwork. A file of shields/artwork/ is a file of Americana, made small, with its size and a viewBox.
+// - Americana can draw artwork in other colors (its black as `colorLighten`, its white as `colorDarken`, and what is
+//   between them in between): such a file has the colors in its name, and a filter that gives each color its place.
+// - Americana sets the number in a box of the artwork, which is not always in its middle. A style sets the number in
+//   the middle of an image, so such a file has empty space on one side, which puts the box in the middle: its name
+//   has the pixels (`.o0_2`: the box is 2 pixels below the middle of the artwork). Less than a pixel is left as it is.
+const folder = new URL('../shields/artwork/', import.meta.url), files = new Map(), art = new Map();
+const read = async name => icons ? readFileSync(`${icons}/${name}.svg`, 'utf8') : (await fetch(`${ICONS}${name}.svg`)).text();
+const channels = c => rgb(hex(c)).map(v => v / 255), short = v => String(Math.round(v * 1000) / 1000);
+async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
+    const id = name.replace(/^shield_?/, '') + (lighten || darken ? `-${hex(lighten ?? 'black').slice(1)}-${hex(darken ?? 'white').slice(1)}` : '') + (dx || dy ? `.o${dx}_${dy}` : '');
+    if (files.has(id)) return id;
+    let svg = optimize(await read(name), {multipass: true, floatPrecision: 2, plugins: ['preset-default']}).data;
+    const root = /<svg[^>]*>/.exec(svg)[0], size = ['width', 'height'].map(k => +new RegExp(` ${k}="([\\d.]+)"`).exec(root)?.[1]);
+    if (!size.every(v => v > 0)) throw new Error(`${name}: the artwork has no width and height.`);
+    const box = (/viewBox="([^"]*)"/.exec(root)?.[1] ?? `0 0 ${size.join(' ')}`).split(/[\s,]+/).map(Number);
+    // (The canvas grows by two times the distance, on the side away from the box, in the units of the viewBox.)
+    const grown = [0, 1].map(i => [dx, dy][i] * box[i + 2] / size[i]), canvas = [box[0] + Math.min(0, 2 * grown[0]), box[1] + Math.min(0, 2 * grown[1]), box[2] + 2 * Math.abs(grown[0]), box[3] + 2 * Math.abs(grown[1])].map(v => Math.round(v * 100) / 100);
+    svg = svg.replace(root, root.replace(/ (?:viewBox|width|height)="[^"]*"/g, '').replace('<svg', `<svg viewBox="${canvas.join(' ')}" width="${size[0] + 2 * Math.abs(dx)}" height="${size[1] + 2 * Math.abs(dy)}"`));
+    if (lighten || darken) {
+        const l = channels(lighten ?? 'black'), d = channels(darken ?? 'white'), row = i => [0, 1, 2].map(j => i === j ? short(d[i] - l[i]) : 0).join(' ') + ` 0 ${short(l[i])}`;
+        if (/id="r"|<filter/.test(svg)) throw new Error(`${name}: the artwork has a filter already.`);
+        svg = svg.replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, `$1<filter id="r" filterUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" color-interpolation-filters="sRGB"><feColorMatrix values="${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0"/></filter><g filter="url(#r)">$2</g></svg>`);
+    }
+    files.set(id, svg + '\n');
+    return id;
+}
+// Left out: artwork that is a plain white shape with an outline, where the same shape is for each city or region of
+// a country (the cities and provinces of Korea, the states of Venezuela, the cities of the Netherlands). It is 203
+// networks, which a style would name for a shape that is little more than a plate. (The shield with a crossbar of
+// the states of Mexico and of the departments of Peru is kept: it is one shape for 54 networks.)
+const PLAIN = [[/^KR:/, /^shield_kr_municipal/], [/^VE:/, /^shield_ve_t/], [/^NL:/, /^shield_nl_city/]];
+for (const [network, def] of Object.entries(defs.networks)) {
+    if (!def.spriteBlank || PLAIN.some(([of, sprite]) => of.test(network) && sprite.test([def.spriteBlank].flat()[0]))) continue;
+    // (The box of the number is the image less its padding. A logo has no number.)
+    const p = def.padding ?? {}, offset = def.notext ? [0, 0] : [((p.left ?? 0) - (p.right ?? 0)) / 2, ((p.top ?? 0) - (p.bottom ?? 0)) / 2].map(v => Math.abs(v) >= 1 ? Math.round(v) : 0);
+    const images = [];
+    for (const name of [def.spriteBlank].flat()) images.push(await file(name, def.colorLighten, def.colorDarken, offset));
+    const key = JSON.stringify({images, ...(def.notext ? {notext: true} : {text: hex(def.textColor ?? 'black')})});
+    art.set(key, [...(art.get(key) ?? []), network]);
+}
+const pictures = [...art].map(([key, networks]) => ({...JSON.parse(key), networks: networks.sort()})).sort((a, b) => b.networks.length - a.networks.length || (a.images[0] < b.images[0] ? -1 : 1));
+rmSync(folder, {recursive: true, force: true});
+mkdirSync(folder);
+for (const [id, svg] of files) writeFileSync(new URL(id + '.svg', folder), svg);
+
+const lines = list => list.map(o => '  ' + JSON.stringify(o)).join(',\n');
+writeFileSync(new URL('../shields/networks.json', import.meta.url), `{\n"looks": [\n${lines(out)}\n],\n"variants": ${JSON.stringify(sorted, null, 1).replace(/\n /g, '\n  ').replace(/\n\}$/, '\n}')},\n"artwork": [\n${lines(pictures)}\n]\n}\n`);
+console.log(`${out.reduce((n, o) => n + o.networks.length, 0)} networks in ${out.length} looks, and ${Object.keys(variants).length} variants; ${skipped} left out; artwork for ${pictures.reduce((n, o) => n + o.networks.length, 0)} networks in ${readdirSync(folder).length} files`);

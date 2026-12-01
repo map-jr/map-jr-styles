@@ -1,7 +1,7 @@
 # Third-party material
 
 The MIT licence in `LICENSE` covers what is written for this repository: the build (`build.mjs`, `lib/`, `scripts/`,
-`test/`), the style modules (`styles/*.mjs`) and the shield templates (`shields/*.svg`, `shields/shields.mjs`).
+`test/`), the style modules (`styles/*.mjs`) and the shield templates (`shields/shapes.mjs`, `shields/shields.mjs`).
 The material below comes from other projects and keeps its own terms. `dist/` is built from both.
 
 | Material | From | Terms |
@@ -12,6 +12,8 @@ The material below comes from other projects and keeps its own terms. `dist/` is
 | `styles/src/elevation.json` | Based on [OSM Liberty](https://github.com/maputnik/osm-liberty), with the tiles and the sprite of OpenFreeMap | BSD 3-Clause for the style code and CC-BY 4.0 for the design, as `styles/src/openfreemap/LICENSE-liberty.md` |
 | `styles/src/elevation-radar.json` | Based on a style of the OpenMapTiles family; the closest is [MapTiler Basic](https://github.com/openmaptiles/maptiler-basic-gl-style) | BSD 3-Clause for the style code and CC-BY 4.0 for the design |
 | `data/natural-earth-5.1.2.pmtiles` | Countries and states and provinces at 1:50m of [Natural Earth](https://www.naturalearthdata.com/) 5.1.2, made into vector tiles (zoom 0 to 6) by `scripts/natural-earth-pmtiles.mjs` of [map-jr-gl](https://github.com/map-jr/map-jr-gl) | Public domain |
-| `shields/networks.json` | Made from the shield definitions of [OSM Americana](https://github.com/osm-americana/openstreetmap-americana) (`https://americanamap.org/shields.json`) | CC0 1.0 |
+| The outline of the US Route shield in `shields/shapes.mjs` | The proportions of [US_blank.svg](https://commons.wikimedia.org/wiki/File:US_blank.svg) of Wikimedia Commons, a drawing of the sign of the MUTCD | Public domain |
+| `shields/artwork/*.svg` | The shield artwork of [OSM Americana](https://github.com/osm-americana/openstreetmap-americana) (its folder `icons/`), made small, some of it in other colors. Some of it depicts logos or insignia that may be subject to trademark restrictions when used outside the context of a map, as Americana says | CC0 1.0 |
+| `shields/networks.json` | Made from the shield definitions of [OSM Americana](https://github.com/osm-americana/openstreetmap-americana) (`https://americanamap.org/shields.json`), and from the colors of its shield artwork (`https://americanamap.org/sprites/`) | CC0 1.0 |
 
 Map data shown with the styles: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap; terrain © Mapterhorn.

@@ -1,5 +1,6 @@
-// Tests of the variants of the elevation styles: Elevation · zero has no hillshade, no peaks and no elevation tiles, and
-// the relief and the peaks of Elevation · radar follow the global state `relief`.
+// Tests of the elevation styles: Elevation · zero has no hillshade, no peaks and no elevation tiles, the relief and the
+// peaks of Elevation and of Elevation · radar follow the global state `relief`, and the road shields and the POI
+// badges of Elevation.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -15,18 +16,153 @@ test('Elevation · zero is Elevation without the elevation tiles, the 3D terrain
     assert.ok(zero.layers.some(l => l.source === 'natural_earth_shaded_relief'));
     assert.ok(!zero.layers.some(l => l.type === 'hillshade' || l.id.startsWith('poi_peak_')));
     assert.ok(!JSON.stringify(zero).includes('elevation-unit'));
+    // (Nor the global state that switches them.)
+    assert.equal(zero.state.relief, undefined);
+    assert.ok(!JSON.stringify(zero.layers).includes('"relief"'));
     // (The other layers are those of Elevation, in the same order.)
     const kept = elevation.layers.filter(l => l.source !== 'terrarium' && !l.id.startsWith('poi_peak_'));
     assert.ok(kept.length < elevation.layers.length - 1);
     assert.deepEqual(zero.layers, kept);
 });
 
-test('the relief and the peaks of Elevation · radar follow the global state relief', () => {
-    assert.deepEqual(radar.state.relief, {default: true});
-    assert.equal(radar.state.peaks, undefined);
-    const switched = radar.layers.filter(l => Array.isArray(l.layout?.visibility)).map(l => l.id).sort();
-    assert.deepEqual(switched, ['poi_peak_1', 'poi_peak_2', 'poi_peak_3', 'terrain-rgb-terrarium']);
-    for (const id of switched) assert.deepEqual(radar.layers.find(l => l.id === id).layout.visibility, ['case', ['global-state', 'relief'], 'visible', 'none']);
-    // (The relief is the only layer of the elevation tiles: with it off, no layer uses them.)
-    assert.deepEqual(radar.layers.filter(l => l.source === 'terrarium').map(l => l.id), ['terrain-rgb-terrarium']);
+test('the relief and the peaks of Elevation and of Elevation · radar follow the global state relief', () => {
+    for (const style of [elevation, radar]) {
+        assert.deepEqual(style.state.relief, {default: true});
+        assert.equal(style.state.peaks, undefined);
+        const switched = style.layers.filter(l => Array.isArray(l.layout?.visibility)).map(l => l.id).sort();
+        assert.deepEqual(switched, ['poi_peak_1', 'poi_peak_2', 'poi_peak_3', 'terrain-rgb-terrarium']);
+        for (const id of switched) assert.deepEqual(style.layers.find(l => l.id === id).layout.visibility, ['case', ['global-state', 'relief'], 'visible', 'none']);
+        // (The relief is the only layer of the elevation tiles: with it off, no layer uses them.)
+        assert.deepEqual(style.layers.filter(l => l.source === 'terrarium').map(l => l.id), ['terrain-rgb-terrarium']);
+    }
+    // (With the relief off, Elevation has the layers that draw of Elevation · zero.)
+    const on = l => !Array.isArray(l.layout?.visibility);
+    assert.deepEqual(elevation.layers.filter(on).map(l => l.id), zero.layers.map(l => l.id));
+});
+
+// The value of an expression for one network, as far as these tests need it: a `match` on the network, or a plain value.
+const DARK = ['==', ['global-state', 'color-scheme'], 'dark'];
+const forNetwork = (v, network) => { if (!Array.isArray(v) || v[0] !== 'match') return v; const at = v.findIndex((x, i) => i > 1 && i % 2 === 0 && i < v.length - 1 && [x].flat().includes(network)); return at < 0 ? v.at(-1) : v[at + 1]; };
+
+// The length of the number of a shield, which the image has as the variable `n`.
+const LENGTH = ['length', ['coalesce', ['get', 'route_1_ref'], ['get', 'ref'], '']];
+/** The image of the shield layer for a network: `{art, plate, prefix, most, ...params}`. */
+function shield(style, network) {
+    const image = style.layers.find(l => l.id === 'road_shield').layout['icon-image'];
+    assert.deepEqual(image.slice(0, 3), ['let', 'n', LENGTH]);
+    assert.deepEqual(image[3].slice(0, 2), ['match', ['coalesce', ['get', 'route_1_network'], '']]);
+    const arm = forNetwork(image[3], network), [art, plate] = arm[0] === 'coalesce' ? arm.slice(1) : arm[1]?.[0] === 'concat' ? [undefined, arm] : [arm];
+    const [, [, prefix, size], {params} = {}] = plate ?? [0, []];
+    return {art: art?.[1], prefix, most: size?.[1][2], ...params};
+}
+
+test('a road shield is an image of its shape for the number of characters, and does not stretch', () => {
+    const images = elevation.metadata['map-jr:images'], {layout, paint} = elevation.layers.find(l => l.id === 'road_shield'), look = network => shield(elevation, network);
+    assert.equal(layout['icon-text-fit'], undefined);
+    // (Each shape is in the style for each size that a number can ask for.)
+    const prefixes = [...new Set(JSON.stringify(layout['icon-image']).match(/shield_[a-z_]+_(?=")/g))];
+    assert.deepEqual([...prefixes].sort(), ['shield_hex_', 'shield_pill_', 'shield_rect_', 'shield_us_highway_', 'shield_us_interstate_']);
+    for (const p of prefixes) for (let n = 2; n <= (p.includes('_us_') ? 4 : 6); n++) assert.match(images[p + n], /^<svg [^>]*viewBox='0 0 [\d.]+ [\d.]+'/, p + n);
+    assert.deepEqual(Object.keys(images).filter(k => k.startsWith('shield_')).length, 3 * 5 + 2 * 3);
+    assert.deepEqual([look('US:I').prefix, look('US:I').most], ['shield_us_interstate_', 4]);
+    assert.deepEqual([look('no such network').prefix, look('no such network').most], ['shield_rect_', 6]);
+    // (An expression names a network once.)
+    for (const v of [layout['icon-image'], paint['text-color']]) assert.equal(JSON.stringify(v).split('"US:CA"').length, 2);
+    // A sign has its colors in both color schemes: a US Highway shield is white in the dark scheme too.
+    for (const network of ['US:US', 'AR:national']) {
+        assert.equal(look(network).background, '#ffffff', network);
+        assert.equal(forNetwork(paint['text-color'], network), '#000000', network);
+    }
+    // A network with no artwork has a plate in the colors of its sign, also below a country or a state.
+    for (const [network, prefix, background, text] of [['FR:75:D-road', 'shield_rect_', '#ffcd00', '#000000'], ['JP:prefectural:tokyo', 'shield_hex_', '#003f87', '#ffffff'], ['US:TX:Toll', 'shield_rect_', '#003f87', '#ffffff']]) {
+        assert.deepEqual([look(network).art, look(network).prefix, look(network).background], [undefined, prefix, background], network);
+        assert.equal(forNetwork(paint['text-color'], network), text, network);
+    }
+    // A variant of a network has the shield of its network.
+    assert.equal(look('US:US:Truck').prefix, 'shield_us_highway_');
+    assert.equal(look('US:I:Express').prefix, 'shield_us_interstate_');
+    // Only a network that is not listed has the plate of the color scheme: a county road.
+    for (const network of ['no such network', 'US:NJ:CR']) assert.deepEqual(look(network).background.slice(0, 2), ['case', DARK], network);
+    assert.ok(JSON.stringify(layout['icon-image']).split('color-scheme').length <= 3);
+    // The crown of an Interstate shield is its second color; a shape with one color has no such slot.
+    assert.deepEqual([look('US:I').background, look('US:I').color], ['#003f87', '#bf2033']);
+    assert.equal(look('US:US').color, undefined);
+    // (A white outline gets a shade around it, a dark one none.)
+    assert.equal(look('US:I').shade, 'rgba(0,0,0,0.3)');
+    assert.equal(look('US:US').shade, 'rgba(0,0,0,0)');
+    // The number of an Interstate shield sits below the crown.
+    assert.deepEqual(forNetwork(layout['text-offset'], 'US:I'), ['literal', [0, 0.16]]);
+    assert.deepEqual(forNetwork(layout['text-offset'], 'US:US'), ['literal', [0, 0]]);
+});
+
+test('a network with artwork is drawn with it, from a URL, with its plate after it', () => {
+    const images = elevation.metadata['map-jr:images'], {layout, paint} = elevation.layers.find(l => l.id === 'road_shield'), look = network => shield(elevation, network);
+    // The artwork for the number of characters, or else the plate of the network in the colors of the artwork.
+    assert.deepEqual(look('US:CA'), {art: ['step', ['var', 'n'], 'artwork_us_ca_2.o0_1', 3, 'artwork_us_ca_3.o0_1'], prefix: 'shield_pill_', most: 6, background: '#006747', border: '#ffffff', shade: 'rgba(0,0,0,0.3)'});
+    assert.deepEqual([look('US:KS').art[2], look('US:KS').background], ['artwork_us_ks_2', '#ffcd00']);
+    assert.equal(forNetwork(paint['text-color'], 'US:CA'), '#ffffff');
+    assert.equal(forNetwork(paint['text-color'], 'US:KS'), '#000000');
+    // A network that is not listed with a plate of its own has a white sign after its artwork.
+    assert.deepEqual(look('CA:ON:primary'), {art: 'artwork_ca_on_primary.o0_2', prefix: 'shield_rect_', most: 6, background: '#ffffff', border: '#000000', shade: 'rgba(0,0,0,0)'});
+    // (The states of Mexico and the departments of Peru have their shield with a crossbar. The plain white shapes
+    // of the cities and regions of other countries are left out: such a network has its plate.)
+    for (const network of ['MX:JAL', 'PE:departmental:AM']) assert.deepEqual(look(network).art, ['step', ['var', 'n'], 'artwork_escutcheon_crossbar_2', 3, 'artwork_escutcheon_crossbar_3'], network);
+    for (const network of ['KR:41:Ansan', 'VE:T:AM', 'NL:S:Amsterdam']) assert.equal(look(network).art, undefined, network);
+    // (Artwork that Americana draws in other colors is a file of its own. A variant of a network has its artwork.)
+    assert.equal(look('US:PA:Turnpike').art[2], 'artwork_us_pa_2-ffffff-006747');
+    assert.deepEqual(look('US:CA:Business'), look('US:CA'));
+    // The number is in the middle of the image: a file has the box of its number there, with empty space on one side
+    // where the box is not in the middle of the artwork (the spade of California is 20 high, with its box 1 below).
+    assert.deepEqual(forNetwork(layout['text-offset'], 'US:CA'), ['literal', [0, 0]]);
+    assert.match(readFileSync(new URL('../shields/artwork/us_ca_2.o0_1.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 0 20 22" width="20" height="22"/);
+    assert.match(readFileSync(new URL('../shields/artwork/us_id_2.o2_-4.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 -8 24 28" width="24" height="28"/);
+    // The number is smaller from 3 characters where one file is for each number.
+    assert.deepEqual(forNetwork(layout['text-size'], 'US:WA'), ['step', LENGTH, 10, 3, 8, 4, 7]);
+    assert.deepEqual(forNetwork(layout['text-size'], 'US:CA'), ['case', ['>=', LENGTH, 4], 9, 10]);
+    // A logo has no number and no plate.
+    assert.deepEqual(look('US:NJ:NJTP'), {art: 'artwork_us_nj_njtp_noref', prefix: undefined, most: undefined});
+    assert.equal(forNetwork(layout['text-field'], 'US:NJ:NJTP'), '');
+    assert.deepEqual(forNetwork(layout['text-field'], 'US:CA'), ['coalesce', ['get', 'route_1_ref'], ['get', 'ref']]);
+    // The Interstate and the US Highway shield are drawn here, and have no artwork.
+    for (const network of ['US:I', 'US:US', 'US:US:Truck']) assert.equal(look(network).art, undefined, network);
+    // Each image of artwork is a URL in the folder of the major version, and its file is in shields/artwork/.
+    const art = Object.entries(images).filter(([k]) => k.startsWith('artwork_'));
+    assert.ok(art.length > 150 && Object.keys(images).length <= 500);
+    for (const [name, url] of art) {
+        assert.equal(url, `https://styles.map-jr.org/1/shields/${name.slice(8)}.svg`);
+        // (With a size, which an SVG from a URL needs, and a viewBox.)
+        const root = /^<svg[^>]*>/.exec(readFileSync(new URL(`../shields/artwork/${name.slice(8)}.svg`, import.meta.url), 'utf8'))[0];
+        for (const attribute of [/ viewBox="[-\d. ]+"/, / width="[\d.]+"/, / height="[\d.]+"/]) assert.match(root, attribute, name);
+    }
+    for (const name of JSON.stringify(layout['icon-image']).match(/artwork_[\w.-]+/g)) assert.ok(images[name], name);
+    // Elevation · zero has the same shields.
+    assert.deepEqual(zero.layers.find(l => l.id === 'road_shield'), elevation.layers.find(l => l.id === 'road_shield'));
+});
+
+test('a POI icon is a badge in the color of its category, the same in both color schemes', () => {
+    const images = elevation.metadata['map-jr:images'], [, name, {params}] = elevation.layers.find(l => l.id === 'poi_z16').layout['icon-image'];
+    assert.deepEqual(Object.keys(params), ['background']);
+    assert.ok(!JSON.stringify(params).includes('color-scheme'));
+    const of = c => { const v = params.background, at = v.findIndex((x, i) => i > 1 && i % 2 === 0 && i < v.length - 1 && [x].flat().includes(c)); return at < 0 ? v.at(-1) : v[at + 1]; };
+    assert.equal(of('restaurant'), of('cafe'));
+    assert.equal(of('museum'), of('cinema'));
+    assert.equal(new Set(['restaurant', 'shop', 'museum', 'lodging', 'park', 'hospital', 'school', 'place_of_worship', 'post', 'fuel'].map(of)).size, 10);
+    // (The badge: a white glyph on a plate with a gradient, and no slot but the color of the plate.)
+    for (const icon of ['restaurant_11', 'railway_11', 'airport_11', 'parking_11']) {
+        assert.match(images[icon], /^<svg [^>]*viewBox='0 0 17 17'><linearGradient/, icon);
+        assert.deepEqual([...new Set(images[icon].match(/\{\{\w+\}\}/g))], ['{{background}}'], icon);
+    }
+    // Public transport has a rounded square, the others a disc.
+    assert.match(images.railway_11, /<rect /);
+    assert.doesNotMatch(images.restaurant_11, /<rect /);
+    // (The paths of a glyph have one decimal.)
+    for (const [k, v] of Object.entries(images)) if (v.includes?.('linearGradient') && !k.startsWith('shield_')) assert.doesNotMatch(v.match(/ d='[^']*'/g).join(''), /\.\d\d/, k);
+    // (An alias is drawn from the image of its target, and the plain shapes of the sprite are no POI icons.)
+    assert.equal(images.atm_11, undefined);
+    assert.ok(JSON.stringify(name).includes('"atm","bank"'));
+    assert.equal(images.star_11, undefined);
+    // The icon of an airport label is the badge of the class.
+    assert.deepEqual(elevation.layers.find(l => l.id === 'aerodrome_label').layout['icon-image'], ['image', 'airport_11', {params: {background: of('airport')}}]);
+    // (In the JSON of a style a double quote is two characters: the images have single quotes.)
+    for (const style of [elevation, zero, radar]) for (const v of Object.values(style.metadata['map-jr:images'])) assert.ok(!(v.image ?? v).includes('"'));
 });

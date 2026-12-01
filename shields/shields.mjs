@@ -1,23 +1,15 @@
-// Road shields: a few SVG templates that stretch around the route number (`icon-text-fit`), and the look of each network.
+// Road shields: the look of each road network. The shapes are in shapes.mjs.
 //
 // `route_1_network` of the OpenMapTiles layer `transportation_name` names the network of the first route of a road.
-// A network that is not listed here gets the plain plate.
-
-/** How each shape stretches: the columns and rows that grow, and the box the text sits in (CSS pixels of the viewBox). */
-export const SHAPES = {
-    rect: {stretchX: [[5, 15]], stretchY: [[5, 11]], content: [4, 2, 16, 14]},
-    pill: {stretchX: [[9, 13]], stretchY: [[7.5, 8.5]], content: [5.5, 2, 16.5, 14]},
-    hex: {stretchX: [[8, 16]], stretchY: [[7.5, 8.5]], content: [6, 2, 18, 14]},
-    // (The stretch columns stay clear of the point at the top and bottom centre.)
-    us_interstate: {stretchX: [[5, 8], [14, 17]], stretchY: [[11, 14]], content: [5.6, 8.6, 16.4, 18.2]},
-    us_highway: {stretchX: [[9.2, 10.4], [11.6, 12.8]], stretchY: [[7, 12]], content: [5.5, 3, 16.5, 15]},
-};
+// A network that is not listed here gets the neutral plate of the style.
 
 import {readFileSync} from 'node:fs';
 
 const US_STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ').map(s => 'US:' + s);
 // The sign colors of OSM Americana.
 const BLUE = '#003f87', RED = '#bf2033', GREEN = '#006747';
+// A black number on a white sign. It is white in the dark scheme too, as the sign is.
+const SIGN = {background: '#ffffff', border: '#000000', text: '#000000'};
 
 /**
  * Networks whose look is set by hand: shields that Americana draws from artwork, and networks of the OpenFreeMap
@@ -26,9 +18,7 @@ const BLUE = '#003f87', RED = '#bf2033', GREEN = '#006747';
  */
 const MANUAL = [
     {shape: 'us_interstate', background: BLUE, color: RED, border: '#ffffff', text: '#ffffff', networks: ['US:I']},
-    {shape: 'us_highway', plate: true, networks: ['US:US']},
-    // (Most states have a shield of their own in Americana. Here each gets the pill, as the source styles did.)
-    {shape: 'pill', plate: true, networks: US_STATES},
+    {shape: 'us_highway', ...SIGN, networks: ['US:US']},
     // White on blue is the sign of the Autobahn; the shade is the blue of Americana.
     {shape: 'hex', background: BLUE, border: '#ffffff', text: '#ffffff', networks: ['BAB']},
     // In Americana: an upright octagon (Italy), a fishhead (New Zealand) and an upright hexagon (Serbia), with these colors.
@@ -46,11 +36,22 @@ const MANUAL = [
 ];
 
 /**
- * The look of each network: MANUAL, then shields/networks.json (made by scripts/update-shields.mjs from Americana).
- * `plate: true` is the neutral plate, which follows the color scheme of the map: a black-on-white sign gets it.
- * The others keep the colors of the real signs in both schemes.
+ * The look of each network: MANUAL, then shields/networks.json (made by scripts/update-shields.mjs from Americana),
+ * then the pill for a US state that neither has. A variant of a network (US:US:Truck of US:US) has the look of its
+ * network. Each keeps the colors of the real sign in both color schemes; only a network that is not listed follows
+ * the scheme, with the neutral plate of the style.
  */
-const taken = new Set(MANUAL.flatMap(n => n.networks));
-export const NETWORKS = [...MANUAL, ...JSON.parse(readFileSync(new URL('./networks.json', import.meta.url), 'utf8'))
-    .map(n => ({...n, networks: n.networks.filter(x => !taken.has(x))})).filter(n => n.networks.length)
-    .map(n => n.background === '#ffffff' && n.border === '#000000' && n.text === '#000000' ? {shape: n.shape, plate: true, networks: n.networks} : n)];
+const {looks, variants, artwork} = JSON.parse(readFileSync(new URL('./networks.json', import.meta.url), 'utf8'));
+const taken = new Set();
+export const NETWORKS = [...MANUAL, ...looks, {shape: 'pill', ...SIGN, networks: US_STATES}]
+    .map(n => ({...n, networks: n.networks.filter(x => !taken.has(x) && taken.add(x))})).filter(n => n.networks.length);
+for (const [variant, network] of Object.entries(variants)) if (!taken.has(variant)) NETWORKS.find(n => n.networks.includes(network))?.networks.push(variant);
+
+/**
+ * The artwork of a network, by the name of the network: `{images, text, offset, notext}`, the files of
+ * shields/artwork/ (see scripts/update-shields.mjs). A variant of a network has the artwork of its network. A network
+ * with a shape that is drawn here (the Interstate and the US Highway shield) has none.
+ */
+const drawn = new Set(NETWORKS.filter(n => ['us_interstate', 'us_highway'].includes(n.shape)).flatMap(n => n.networks));
+export const ARTWORK = new Map(artwork.flatMap(({networks, ...a}) => networks.filter(n => !drawn.has(n)).map(n => [n, a])));
+for (const [variant, network] of Object.entries(variants)) if (!ARTWORK.has(variant) && !drawn.has(variant) && ARTWORK.has(network)) ARTWORK.set(variant, ARTWORK.get(network));

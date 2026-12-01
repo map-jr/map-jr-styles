@@ -1,8 +1,8 @@
 // "Elevation": a full-color terrain map. Dark is the same map under bright moonlight. "Elevation · zero" is the same
 // map without the elevation tiles: no hillshade, no 3D terrain and no labels of peaks. It keeps the shaded relief of
 // Natural Earth at low zooms, which is an image source.
-import {useIcons, useShields, retune, scheme, peaks, layer, names, ssr} from '../lib/style.mjs';
-import {ICON_DARK, PLATE} from './shared.mjs';
+import {useIcons, useShields, retune, scheme, peaks, relief, layer, names, ssr} from '../lib/style.mjs';
+import {ICON_DARK, PLATE, BADGES, SHIELDS} from './shared.mjs';
 
 export const source = 'styles/src/elevation.json';
 
@@ -14,11 +14,10 @@ export const PAIRS = {
     '#80b7d1|#5d60be':'#c2c9ff',
     '#203b35|rgba(148, 228, 93, 1)':'#4fb35a','#203b35|rgba(143, 221, 90, 1)':'#5cbd66',
     '#203b35|rgba(212, 240, 183, 1)':'#4fa468','#203b35|rgba(95, 208, 100, 1)':'#6cc884',
-    '#203b35|rgba(227, 239, 210, 1)':'#5aaa78','#203b35|rgba(206, 235, 173, 1)':'#4f9068',
+    '#203b35|rgba(206, 235, 173, 1)':'#4f9068',
     '#413e32|rgba(239, 230, 179, 0.4)':'rgba(226, 208, 132, 0.16)',
     '#46323e|rgba(246, 197, 227, 0.2)':'rgba(234, 150, 200, 0.13)',
     '#494338|rgba(247, 239, 195, 0.3)':'rgba(232, 214, 150, 0.18)',
-    '#617c87|rgba(245, 245, 245, 1)':'#b9cad1',
     '#536570|rgba(229, 228, 224, 1)':'#3e4d57','#536570|#f0ede9':'#5a6a74',
     '#3c4a54|rgba(242, 239, 232, 1)':'#465661','#3c4a54|rgba(228, 221, 206, 1)':'#4d5d68',
     '#3c4a54|hsl(35, 6%, 79%)':'#586873','#3c4a54|hsla(35, 6%, 79%, 0.32)':'rgba(88, 104, 115, 0.32)',
@@ -44,7 +43,8 @@ const OLD = {'#152029': '#27343c', '#17232c': '#22303a', '#82929c': '#9eabb3', '
 
 const FURNITURE = ['bollard', 'gate', 'lift_gate', 'cycle_barrier', 'stile', 'sally_port', 'toll_booth', 'border_control', 'bicycle_parking', 'motorcycle_parking'];
 
-function build(style, icons) {
+/** `artwork: false` leaves out the artwork of the road shields, which a style loads from URLs: for MapLibre GL JS. */
+function build(style, icons, {artwork = true} = {}) {
     // The POI class of a station is `railway`: the source style asks for `rail`, which the tiles never have.
     const transit = layer(style, 'poi_transit');
     transit.filter = ['all', ['in', 'class', 'bus', 'railway', 'airport']];
@@ -57,7 +57,7 @@ function build(style, icons) {
     for (const id of ['place_city_rank_0_3', 'place_city_rank_4+']) layer(style, id).filter.push(['!=', 'capital', 2]);
     style.layers.splice(style.layers.indexOf(city) + 1, 0, capital);
 
-    useIcons(style, icons, ICON_DARK, PLATE.dark);
+    useIcons(style, icons, ICON_DARK, PLATE.dark, BADGES);
     names(style);
 
     // Stations from zoom 12; bus and tram stops only when close in.
@@ -80,8 +80,6 @@ function build(style, icons) {
 
     retune(style, PAIRS, OLD);
 
-    const relief = layer(style, 'natural_earth').paint;
-    Object.assign(relief, {'raster-saturation': scheme(0.35, 0), 'raster-brightness-max': scheme(0.66, 1), 'raster-brightness-min': scheme(0.06, 0)});
     // The default highlight is white, which embosses every ridge on a dark map; and shadows have less room there,
     // so the dark branch leans harder on the relief.
     Object.assign(layer(style, 'terrain-rgb-terrarium').paint, {
@@ -92,20 +90,22 @@ function build(style, icons) {
     layer(style, 'aeroway_fill').paint['fill-color'][3] = 'rgba(222, 220, 213, 1)';
     for (const id of ['aeroway_runway', 'aeroway_taxiway']) layer(style, id).paint['line-color'][3] = '#d3d0c9';
 
-    useShields(style, 'road_shield', PLATE);
+    useShields(style, 'road_shield', PLATE, {artwork: artwork ? SHIELDS : undefined});
+    relief(style);
     ssr(style);
     delete style.name;
 }
 
 /** "Elevation · zero": the elevation tiles are removed, with their layers, `terrain` and the peaks. */
-function zero(style, icons) {
-    build(style, icons);
+function zero(style, icons, options) {
+    build(style, icons, options);
     const dem = Object.keys(style.sources).filter(k => style.sources[k].type === 'raster-dem');
     style.layers = style.layers.filter(l => !dem.includes(l.source) && !l.id.startsWith('poi_peak_'));
     for (const k of dem) delete style.sources[k];
     delete style.terrain;
-    // (`elevation-unit` was for the labels of peaks only.)
+    // (`elevation-unit` was for the labels of peaks only, and `relief` switches what this style does not have.)
     delete style.state['elevation-unit'];
+    delete style.state.relief;
 }
 
 export const styles = [{name: 'elevation', source, build}, {name: 'elevation-zero', source, build: zero}];

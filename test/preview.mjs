@@ -28,6 +28,11 @@ let next = 0, failed = 0;
 await Promise.all([0, 1, 2].map(async () => {
     while (next < jobs.length) {
         const [style, view, lng, lat, z] = jobs[next++], page = await browser.newPage({viewport: {width: 1400, height: 520}});
+        // (The artwork of the road shields, from the checkout in place of its URL, where a release puts it.)
+        await page.route('https://styles.map-jr.org/*/shields/*', async route => {
+            try { await route.fulfill({status: 200, contentType: 'image/svg+xml', headers: {'access-control-allow-origin': '*'}, body: await readFile(join(root, 'shields/artwork', route.request().url().split('/').pop()))}); }
+            catch { await route.fulfill({status: 404}); }
+        });
         await page.goto(`http://localhost:${port}/test/preview.html?s=/dist/styles/${style}.json&lng=${lng}&lat=${lat}&z=${z}${process.env.STATE ? `&g=${encodeURIComponent(process.env.STATE)}` : ""}`);
         await page.waitForTimeout(+(process.env.WAIT ?? 14000));
         await page.screenshot({path: join(root, `test/shots/${style}-${view}.png`)});

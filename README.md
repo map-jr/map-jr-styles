@@ -11,9 +11,9 @@ Pass a link as the `style` of the map. Each one is the latest release of version
 
 | Style | Map Jr. GL | MapLibre GL JS 5.16+ | What it is |
 |---|---|---|---|
-| Elevation | [elevation.json](https://styles.map-jr.org/1/elevation.json) | [maplibre/elevation.json](https://styles.map-jr.org/1/maplibre/elevation.json) | A full-color terrain map. Dark is the same map under bright moonlight. |
+| Elevation | [elevation.json](https://styles.map-jr.org/1/elevation.json) | [maplibre/elevation.json](https://styles.map-jr.org/1/maplibre/elevation.json) | A full-color terrain map. Dark is the same map under bright moonlight. The global state `relief` switches off the hillshade and the labels of peaks. |
 | Elevation · zero | [elevation-zero.json](https://styles.map-jr.org/1/elevation-zero.json) | [maplibre/elevation-zero.json](https://styles.map-jr.org/1/maplibre/elevation-zero.json) | Elevation without the elevation tiles: no hillshade, no 3D terrain, no labels of peaks. It keeps the shaded relief of Natural Earth at low zooms. |
-| Elevation · radar | [elevation-radar.json](https://styles.map-jr.org/1/elevation-radar.json) | [maplibre/elevation-radar.json](https://styles.map-jr.org/1/maplibre/elevation-radar.json) | A neutral base for an overlay (a choropleth, snowfall), with relief and peaks for context, which the global state `relief` switches off. |
+| Elevation · radar | [elevation-radar.json](https://styles.map-jr.org/1/elevation-radar.json) | [maplibre/elevation-radar.json](https://styles.map-jr.org/1/maplibre/elevation-radar.json) | A neutral base for an overlay (a choropleth, snowfall), with relief and peaks for context, which the global state `relief` switches off too. |
 | OpenFreeMap Bright | [openfreemap-bright.json](https://styles.map-jr.org/1/openfreemap-bright.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/bright) | The styles of OpenFreeMap as they are, with the images of the sprite inside the style. For MapLibre, use the styles of OpenFreeMap itself. |
 | OpenFreeMap Dark | [openfreemap-dark.json](https://styles.map-jr.org/1/openfreemap-dark.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/dark) | 〃 |
 | OpenFreeMap Fiord | [openfreemap-fiord.json](https://styles.map-jr.org/1/openfreemap-fiord.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/fiord) | 〃 |
@@ -53,6 +53,7 @@ createMap('map', {style: 'https://styles.map-jr.org/1/elevation.json'});
 | Path | What it gives | Cached |
 |---|---|---|
 | `/1/<name>.json` | The latest release of version 1, without white space. It takes each change that does not break a map. | A day in the browser, then up to a week more while it is fetched again in the background; 5 minutes at the edge |
+| `/1/shields/<name>.svg` | The artwork of a road shield, which the elevation styles load when a road in view has its network | As its folder |
 | `/1/version.json` | `{version, commit}` of the folder | As its folder |
 
 A new major version (`/2/`) breaks a map: a layer id is renamed or removed, a global state property changes, or the
@@ -78,15 +79,21 @@ Each differs from the Map Jr. GL style in three things:
 
 - **The icons are in a sprite.** Each icon with `params` becomes one image of the sprite for each set of colors that it
   can have, named by the icon and a hash of its colors (`arrow-94b3af`). The `icon-image` of a layer chooses the name
-  with a `match` on the class, for each branch of `color-scheme`. The sprite has 293 images: 63 KB at 1x, 154 KB at 2x.
+  with a `match` on the class, and has a `case` on `color-scheme` where the two branches differ. A road shield is one
+  image for each shape, number of characters and set of colors, chosen by a `step` on the length of the route number.
+  The sprite has 319 images: 27 KB at 1x, 61 KB at 2x.
+  The PNG files have a palette of 256 colors (`encodeIndexed` in `lib/png.mjs`), which makes them a quarter of the
+  size. A sheet has about 5,000 colors, mostly the steps of the gradients and the edges of the shapes: each pixel gets
+  the nearest color of the palette, a gradient has a few steps less, and the color of a plain icon or of an outline
+  stays exact. `encode` writes each color as it is, in 232 KB at 2x.
 - **The labels use glyphs.** The fonts of the system become the Noto Sans fonts of OpenFreeMap
   (`https://tiles.openfreemap.org/fonts/`): Regular, and Bold for Semibold and Bold, and Italic for both italics. So
   the labels look less like the platform than in Map Jr. GL.
 - **No `map-jr:` metadata.** MapLibre has no server render and no SVG images, so `map-jr:ssr` and `map-jr:images` are
   removed.
 
-MapLibre GL JS reads the global state `relief` of Elevation · radar from 5.16.0. With `relief` false it loads no
-elevation tiles, and its attribution leaves out Mapterhorn. The OpenFreeMap styles have no MapLibre version: OpenFreeMap
+MapLibre GL JS reads the global state `relief` of Elevation and of Elevation · radar from 5.16.0. With `relief` false
+Elevation · radar loads no elevation tiles, and its attribution leaves out Mapterhorn. The OpenFreeMap styles have no MapLibre version: OpenFreeMap
 serves them for MapLibre already (`https://tiles.openfreemap.org/styles/liberty`).
 
 ### From npm
@@ -102,6 +109,9 @@ import style from '@map-jr/styles/elevation.json' with {type: 'json'};
 
 createMap('map', {style});
 ```
+
+The elevation styles load the artwork of the road shields from `https://styles.map-jr.org/1/shields/`, also from
+the package.
 
 The MapLibre styles are at `@map-jr/styles/maplibre/<name>.json`. Their sprite stays at `https://styles.map-jr.org/1/`:
 the package does not have it.
@@ -220,8 +230,8 @@ adds none.
 | The dark value of a `case` on `color-scheme` | `PAIRS` in `styles/<name>.mjs`, by the `dark\|light` pair of the source. When other layers share the pair and keep their value, the dark value goes into the source. |
 | The light value of such a `case` | The source, and the pair in `PAIRS` moves to the new light value |
 
-The command does not map a value that a module makes: the images and their colors (`useIcons`, `ICON_DARK`), the
-road shields, the peak and name labels, the layers that a module adds (`place_capital`), and a value that a module
+The command does not map a value that a module makes: the images and their colors (`useIcons`, `ICON_DARK`, `BADGES`),
+the road shields, the peak and name labels, the layers that a module adds (`place_capital`), and a value that a module
 sets (the hillshade colors, the light airport colors). It does not map an edit that changes the length of a filter to
 which a module adds a clause. It lists each of these with its layer and property and writes nothing for it, so that
 you can change the module by hand. At the end it builds from the files again, lists each property that still differs
@@ -235,13 +245,16 @@ icons/upstream/*.svg   the SVG sources of the OpenFreeMap sprite (ofm_f384), one
 icons/extra.json       POI classes the sprite has no icon for: new icons from Maki glyphs, and aliases
 icons/extra/*.svg      the new icons (pnpm run update-icons)
 icons/custom/*.svg     icons drawn for this repository
-shields/*.svg          road shield templates, written by hand
-shields/shields.mjs    how each shield stretches, and the networks whose look is set by hand
-shields/networks.json  the look of each road network, from OSM Americana (pnpm run update-shields)
+shields/shapes.mjs     the shapes of the road shields, as SVG templates for each number of characters
+shields/shields.mjs    the networks whose look is set by hand
+shields/networks.json  the look and the artwork of each road network, from OSM Americana (pnpm run update-shields)
+shields/artwork/*.svg  the shield artwork of OSM Americana, which a style loads from a URL
 styles/src/*.json      the source styles, which use the sprite
 styles/*.mjs           one module for each style (or family): its dark palette and its fixes
-styles/shared.mjs      the dark icon colors and the neutral shield plate
+styles/shared.mjs      the dark icon colors, the categories of the POI badges and the neutral shield plate
 lib/                   the build steps
+lib/badges.mjs         a POI icon as a badge
+lib/png.mjs            reads and writes the PNG of a sprite
 lib/maplibre.mjs       the MapLibre styles and their sprite
 ```
 
@@ -255,27 +268,117 @@ from a [Maki](https://github.com/mapbox/maki) glyph in the look of the sprite, a
 class that has one (`atm` is `bank`, `yoga` is `sports_centre`). In the styles of this repository an alias costs no
 image: the layer draws it from the image of its target.
 
+**POI badges.** Elevation and Elevation · zero draw a POI icon as a badge (`lib/badges.mjs`): the glyph of the sprite
+icon in white, on a disc in the color of its category, with a gradient from light to dark and a darker rim. Public
+transport (stations, bus stops, airports) has a rounded square in place of the disc. A badge is 17 pixels, has one
+slot (`{{background}}`), and is the same in the light and in the dark scheme. A style has more than a hundred badges,
+so each is written short, the paths of its glyph have one decimal (a tenth of a pixel, which does not show, and 5 KB
+of the style with gzip), and the build writes the attributes of each SVG image with single quotes, which are one
+character in JSON where a double quote is two. `BADGES` in `styles/shared.mjs` has the
+categories:
+
+| Category | Color | Classes |
+|---|---|---|
+| `food` | `#ee7d22` | Restaurants, cafes, bars, bakeries |
+| `shop` | `#e0a011` | Shops, groceries, hairdressers, laundries |
+| `leisure` | `#dc5195` | Museums, theatres, cinemas, attractions, zoos, castles, monuments |
+| `lodging` | `#8a68d6` | Hotels |
+| `outdoors` | `#3fa552` | Parks, gardens, sports, playgrounds, campsites |
+| `health` | `#e5493f` | Hospitals, doctors, dentists, pharmacies, fire stations |
+| `education` | `#a8794c` | Schools, colleges, libraries |
+| `worship` | `#93847a` | Places of worship, cemeteries |
+| `services` | `#70839a` | Banks, post offices, town halls, police, toilets, offices |
+| `transport` | `#2f80ed` | Stations, bus stops, airports, ferries, parking, fuel, bicycles |
+
+A class that no category lists gets the category of the color that its icon has in the sprite (`byColor`), so a new
+icon of the sprite has a badge with no change here. To move a class, add it to `classes` of a category.
+
 **Styles.** A style module gets the source style and changes it: `useIcons` puts the templates that the layers use
 into `metadata["map-jr:images"]`, turns each `icon-image` into an `image` expression with the colors as `params`,
 and removes `sprite`. `retune` gives the dark branch of the source style new values, by its `dark|light` pair.
 
-**Road shields.** `useShields` gives the shield layer one template for each shape, which stretches around the route
-number with `icon-text-fit`. The shape and the colors come from `route_1_network` of the OpenMapTiles layer
-`transportation_name`. To add a network, add its name to an entry of `NETWORKS` in `shields/shields.mjs`, or add an
-entry. To add a shape, add an SVG with slots to `shields/` and its stretch columns to `SHAPES`.
+**Road shields.** `useShields` gives the shield layer one image for each shape and number of characters (2 and
+fewer, 3, 4, 5, 6 and more), such as `shield_us_interstate_3`, and sets the route number in the middle of it. A shield
+does not stretch (no `icon-text-fit`), so its curves and its outline stay as they are drawn, and a number of 3
+characters has a wider shield than one of 2, as on the road. The shape and the colors come from `route_1_network` of
+the OpenMapTiles layer `transportation_name`. To add a network, add its name to an entry of `MANUAL` in
+`shields/shields.mjs`, or add an entry. To add a shape, add it to `SHAPES` in `shields/shapes.mjs`: the sizes that it
+is drawn for, a function that returns the SVG with slots for a size, and the offset of the number when it is not in
+the middle (below the crown of an Interstate shield).
+
+Each shape has the slots `{{background}}`, `{{border}}`, `{{color}}` (a second color: the crown of an Interstate
+shield) and `{{shade}}`, a thin dark line around a light outline, which keeps a white outline visible on a light map.
+The field has a slight gradient from light to dark.
 
 | Shape | Networks |
 |---|---|
 | `us_interstate` | US Interstates |
 | `us_highway` | US Highways |
-| `pill` | US state routes, and the networks Americana draws as a pill or an ellipse |
+| `pill` | US state routes, in the colors of the state where its sign has some, and the networks Americana draws as a pill or an ellipse |
 | `hex` | German Autobahn, Italian autostrade, and the networks Americana draws as a horizontal hexagon |
-| `rect` | The other networks, with the colors of their signs; a neutral plate for a network that is not listed |
+| `rect` | The other networks, with the colors of their signs or of their artwork; a neutral plate for a network that is not listed |
 
-The colors and shapes come from the shield definitions of OSM Americana: `pnpm run update-shields` downloads them
-and writes `shields/networks.json`. It keeps the networks of a country, state or province (about 200) and leaves out
-county and city networks. A shield that Americana draws from artwork (most US states, Mexico, Korea) gets the pill or
-the neutral plate here, unless `MANUAL` in `shields/shields.mjs` gives it a look.
+A sign keeps its colors in both color schemes: a US Highway shield, a US state route and each other black number on
+a white sign are white in the dark scheme too, as the blue Interstate shield is blue in both. Only the neutral plate
+of a network that is not listed follows the scheme (`PLATE` in `styles/shared.mjs`): white with a grey outline, and
+dark with a light number in the dark scheme.
+
+The colors, the shapes and the artwork come from OSM Americana: `pnpm run update-shields` downloads its shield
+definitions and its shield artwork, and writes `shields/networks.json` (700 networks with a plate, 120 variants of
+networks, and the artwork of 229 networks) and `shields/artwork/` (196 files). Pass the folder `icons/` of a checkout
+of Americana as the second argument to read the artwork from it: `node scripts/update-shields.mjs "" ../openstreetmap-americana/icons`.
+
+- A network that Americana draws as a plain shape has that shape and its colors.
+- A network that Americana draws from artwork (most US states, the New Jersey Turnpike, the highways of Japan) has a
+  plain plate in the colors of the artwork: the most common color inside it, and the most common color along its
+  edge. So the New Jersey Turnpike is white on green, the Garden State Parkway yellow on green, a California route
+  white on green, and a Kansas route black on yellow. Artwork of many colors, with no color for a plate, is left out.
+- A variant of a network, which has a banner over its shield in Americana (`US:US:Truck`, `US:I:Express`,
+  `US:CA:Business`), has the look of its network.
+- `MANUAL` in `shields/shields.mjs` wins over both, and a US state that neither lists has the pill.
+
+**Artwork.** In the styles for Map Jr. GL, a network that Americana draws from artwork is drawn with that artwork: the
+spade of a California route, the keystone of Pennsylvania, the maple leaf of the Trans-Canada Highway, the logo of the
+New Jersey Turnpike. The artwork is not in the style. Each file of `shields/artwork/` is an image of the style by its
+URL (`"artwork_us_ca_2": "https://styles.map-jr.org/1/shields/us_ca_2.svg"`), and the map requests it when a road in
+view has its network, so a map of California loads the files of California.
+
+- The image of such a network is `["coalesce", ["image", <artwork>], ["image", <plate>, {params}]]`: the artwork, with
+  the plate of the network until the artwork has loaded and when it does not load. A network that has no plate of its
+  own has a white sign there.
+- Artwork has one file for each number, or a file for a number of 2, of 3 and of 4 characters. The number has the
+  color that Americana gives it, and is smaller from 3 characters where one file is for each number.
+- Americana sets the number in a box of the artwork, which is not always in its middle (the number of a California
+  route is below the middle of the spade). A style sets the number in the middle of an image, so such a file has
+  empty space on one side, which puts the box in the middle, and the pixels in its name (`us_ca_2.o0_1`). The number
+  is then in the same place on the artwork and on the plate, and the style needs no place for each network.
+- A logo has no number (the New Jersey Turnpike, the Garden State Parkway, 33 networks): its image is the artwork
+  alone, and its `text-field` is empty.
+- Americana draws some artwork in other colors (the keystone of the Pennsylvania Turnpike is the keystone of
+  Pennsylvania in green). Such a file has the colors in its name, and a filter that gives each color its place.
+- The Interstate and the US Highway shield are drawn here (`shields/shapes.mjs`), and have no artwork.
+- Artwork that is a plain white shape with an outline, the same for each city or region of a country, is left out
+  (the cities and provinces of Korea, the states of Venezuela, the cities of the Netherlands: 203 networks, 2 KB of
+  a style with gzip). These networks have their plate. The states of Mexico and the departments of Peru keep their
+  shield with a crossbar.
+- The MapLibre styles have the plates and none of the artwork: a sprite cannot have an image from a URL.
+
+This needs a Map Jr. GL that asks for the first image of a `coalesce` and draws the next one in the meantime
+([map-jr/map-jr-gl#2827](https://github.com/map-jr/map-jr-gl/issues/2827)). Map Jr. GL to 0.11.0 does not request
+the artwork when a template is after it: it draws the plate of the network, as the styles did before, and the logos.
+
+A network below a country or a state (a name of three parts and more) is kept when its sign has colors of its own:
+the turnpikes, parkways and toll roads of the United States (`US:NJ:NJTP`), the departmental roads of France
+(`FR:77:D-road`), the expressways of China, the prefectural roads of Japan, the state routes of Australia. Two kinds
+are left out, to keep the styles small, and have the neutral plate: the county roads of the United States (the blue
+pentagon with a yellow number, about 500 networks), and each network whose sign is a white plate with a black outline
+(about 650, such as `CA:ON:primary` and the roads of a Korean city).
+
+The shield layer names a network once in an expression: its `icon-image` is one `match` on the network, with the
+whole image of a look (the artwork, the shape and its colors) in each arm, and `text-color` is another. The arms of the
+expressions have the same lists of networks in the same order, the longest last, so that with gzip a list costs
+little after the first time. Elevation is 30 KB with gzip, of which the road shields (their layer, their shapes and
+the URLs of the artwork) are 12 KB and the badges 12 KB.
 
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 
@@ -283,12 +386,20 @@ the neutral plate here, unless `MANUAL` in `shields/shields.mjs` gives it a look
 |---|---|---|
 | `color-scheme` | `light` (default), `dark` | The branch of the style. Map Jr. GL sets it from `colorScheme`. |
 | `elevation-unit` | `ft` (default), `m` | The unit of the elevation in peak labels. Set it with `globalState: {'elevation-unit': 'm'}`. |
-| `relief` | `true` (default), `false` | Elevation · radar: the hillshade and the labels of peaks. With `false` they are hidden, and no elevation tiles load. |
+| `relief` | `true` (default), `false` | Elevation and Elevation · radar: the hillshade and the labels of peaks. With `false` they are hidden, and their layers load no elevation tiles. |
 | `language` | none (default), or a language code of the tiles such as `de`, `fr`, `ja` | The language of the names; without it, a name in a script other than Latin also shows its Latin form, and other names are English. |
 
 `relief` switches layers with a `global-state` expression in `visibility`, which MapLibre GL JS reads from
 5.16.0, and Map Jr. GL from 0.9.0. An
 older Map Jr. GL shows the layers and loads their tiles whatever the state is.
+
+Elevation with `relief` false has the layers of Elevation · zero, so a map changes between the two with its
+configuration and no new style. Elevation also has a 3D terrain, which reads the elevation tiles while it is on: a
+map switches it off with `terrain: null`, and then loads no elevation tiles.
+
+```js
+createMap('map', {style: 'https://styles.map-jr.org/1/elevation.json', globalState: {relief: false}, terrain: null});
+```
 
 **OpenFreeMap styles.** `styles/openfreemap.mjs` builds the five styles of OpenFreeMap with `inlineSprite`: the
 images that a layer can ask for go into the style as plain SVG, and the layers are not changed, except for

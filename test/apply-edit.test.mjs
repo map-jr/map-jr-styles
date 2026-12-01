@@ -34,10 +34,10 @@ test('a light color goes to the source, and its dark pair moves with it', () => 
 });
 
 test('a dark color goes to the palette of the module', () => {
-    const r = apply(s => { layer(s, 'park_outline').paint['line-color'][2] = '#123456'; });
+    const r = apply(s => { layer(s, 'park').paint['fill-outline-color'][2] = '#123456'; });
     assert.equal(r.run.status, 0, r.out);
     assert.deepEqual(r.dist, r.saved);
-    assert.match(r.module, /'#203b35\|rgba\(227, 239, 210, 1\)':'#123456'/);
+    assert.match(r.module, /'#203b35\|rgba\(95, 208, 100, 1\)':'#123456'/);
 });
 
 test('a filter goes to the source', () => {
