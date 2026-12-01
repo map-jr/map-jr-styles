@@ -103,7 +103,7 @@ const sorted = Object.fromEntries(Object.entries(variants).sort(([a], [b]) => a 
 // - Americana sets the number in a box of the artwork, which is not always in its middle. A style sets the number in
 //   the middle of an image, so such a file has empty space on one side, which puts the box in the middle: its name
 //   has the pixels (`.o0_2`: the box is 2 pixels below the middle of the artwork). Less than a pixel is left as it is.
-const folder = new URL('../shields/artwork/', import.meta.url), files = new Map(), art = new Map();
+const folder = new URL('../shields/artwork/', import.meta.url), files = new Map(), art = new Map(), drawing = new Map();
 const read = async name => icons ? readFileSync(`${icons}/${name}.svg`, 'utf8') : (await fetch(`${ICONS}${name}.svg`)).text();
 const channels = c => rgb(hex(c)).map(v => v / 255), short = v => String(Math.round(v * 1000) / 1000);
 async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
@@ -119,13 +119,15 @@ async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
     // (The canvas grows by two times the distance, on the side away from the box, in the units of the viewBox.)
     const grown = [0, 1].map(i => [dx, dy][i] * box[i + 2] / size[i]), canvas = [box[0] + Math.min(0, 2 * grown[0]), box[1] + Math.min(0, 2 * grown[1]), box[2] + 2 * Math.abs(grown[0]), box[3] + 2 * Math.abs(grown[1])].map(v => Math.round(v * 100) / 100);
     svg = svg.replace(root, root.replace(/ (?:viewBox|width|height)="[^"]*"/g, '').replace('<svg', `<svg viewBox="${canvas.join(' ')}" width="${size[0] + 2 * Math.abs(dx)}" height="${size[1] + 2 * Math.abs(dy)}"`));
-    svg = pixels(svg);
     if (lighten || darken) {
         const l = channels(lighten ?? 'black'), d = channels(darken ?? 'white'), row = i => [0, 1, 2].map(j => i === j ? short(d[i] - l[i]) : 0).join(' ') + ` 0 ${short(l[i])}`;
         if (/id="r"|<filter/.test(svg)) throw new Error(`${name}: the artwork has a filter already.`);
         svg = svg.replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, `$1<filter id="r" filterUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" color-interpolation-filters="sRGB"><feColorMatrix values="${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0"/></filter><g filter="url(#r)">$2</g></svg>`);
     }
+    // (After the filter, whose region is in the units of the drawing.)
+    svg = pixels(svg);
     files.set(id, svg + '\n');
+    drawing.set(id, size);
     return id;
 }
 // Left out: artwork that is a plain white shape with an outline, where the same shape is for each city or region of
@@ -139,7 +141,11 @@ for (const [network, def] of Object.entries(defs.networks)) {
     const p = def.padding ?? {}, offset = def.notext ? [0, 0] : [((p.left ?? 0) - (p.right ?? 0)) / 2, ((p.top ?? 0) - (p.bottom ?? 0)) / 2].map(v => Math.abs(v) >= 1 ? Math.round(v) : 0);
     const images = [];
     for (const name of [def.spriteBlank].flat()) images.push(await file(name, def.colorLighten, def.colorDarken, offset));
-    const key = JSON.stringify({images, ...(def.notext ? {notext: true} : {text: hex(def.textColor ?? 'black')})});
+    // (`box`: the room of the number in each file, the artwork less its padding, in pixels, and `fit` its shape when it
+    // is no rectangle, as Americana's textLayout: "ellipse", "southHalfEllipse" or "triangleDown". The style sets the
+    // number as large as fits in it.)
+    const box = images.map(id => [drawing.get(id)[0] - (p.left ?? 0) - (p.right ?? 0), drawing.get(id)[1] - (p.top ?? 0) - (p.bottom ?? 0)].map(v => Math.round(v * 10) / 10));
+    const key = JSON.stringify({images, ...(def.notext ? {notext: true} : {text: hex(def.textColor ?? 'black'), box, ...(def.textLayout && {fit: def.textLayout.constraintFunc})})});
     art.set(key, [...(art.get(key) ?? []), network]);
 }
 const pictures = [...art].map(([key, networks]) => ({...JSON.parse(key), networks: networks.sort()})).sort((a, b) => b.networks.length - a.networks.length || (a.images[0] < b.images[0] ? -1 : 1));

@@ -61,11 +61,14 @@ test('a road shield is an image of its shape for the number of characters, and d
     assert.equal(layout['icon-text-fit'], undefined);
     // (Each shape is in the style for each size that a number can ask for.)
     const prefixes = [...new Set(JSON.stringify(layout['icon-image']).match(/shield_[a-z_]+_(?=")/g))];
-    assert.deepEqual([...prefixes].sort(), ['shield_hex_', 'shield_pill_', 'shield_rect_', 'shield_us_highway_', 'shield_us_interstate_']);
-    for (const p of prefixes) for (let n = 2; n <= (p.includes('_us_') ? 4 : 6); n++) assert.match(images[p + n], /^<svg [^>]*viewBox='0 0 [\d.]+ [\d.]+'/, p + n);
-    assert.deepEqual(Object.keys(images).filter(k => k.startsWith('shield_')).length, 3 * 5 + 2 * 3);
+    assert.deepEqual([...prefixes].sort(), ['shield_diamond_', 'shield_hex_', 'shield_pill_', 'shield_rect_', 'shield_us_highway_', 'shield_us_interstate_']);
+    for (const p of prefixes) for (let n = 2; n <= (/_us_|_diamond_/.test(p) ? 4 : 6); n++) assert.match(images[p + n], /^<svg [^>]*viewBox='0 0 [\d.]+ [\d.]+'/, p + n);
+    assert.deepEqual(Object.keys(images).filter(k => k.startsWith('shield_')).length, 3 * 5 + 3 * 3);
     assert.deepEqual([look('US:I').prefix, look('US:I').most], ['shield_us_interstate_', 4]);
     assert.deepEqual([look('no such network').prefix, look('no such network').most], ['shield_rect_', 6]);
+    // (DC is its own diamond, with the number inside it, and not the artwork of Americana, whose number is across its lines.)
+    assert.deepEqual([look('US:DC').prefix, look('US:DC').art, look('US:DC').background], ['shield_diamond_', undefined, '#ffffff']);
+    assert.deepEqual(forNetwork(layout['text-size'], 'US:DC'), ['step', LENGTH, 10, 3, 9, 4, 8]);
     // (An expression names a network once.)
     for (const v of [layout['icon-image'], paint['text-color']]) assert.equal(JSON.stringify(v).split('"US:CA"').length, 2);
     // A sign has its colors in both color schemes: a US Highway shield is white in the dark scheme too.
@@ -124,9 +127,13 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
         assert.ok(w === W && h === H, file);
         for (const [, id] of svg.matchAll(/href="#([^"]+)"/g)) assert.ok(svg.includes(` id="${id}"`), `${file}: #${id}`);
     }
-    // The number is smaller from 3 characters where one file is for each number.
-    assert.deepEqual(forNetwork(layout['text-size'], 'US:WA'), ['step', LENGTH, 10, 3, 8, 4, 7]);
-    assert.deepEqual(forNetwork(layout['text-size'], 'US:CA'), ['case', ['>=', LENGTH, 4], 9, 10]);
+    // The number on artwork is as large as fits in its room in the file for that many characters (`box`, from the
+    // padding of Americana): smaller from 3 characters where one file is for each number, and on a narrow file.
+    // (And in the ellipse that Americana gives the outline of Washington, inside its box.)
+    assert.deepEqual(forNetwork(layout['text-size'], 'US:WA'), ['step', LENGTH, 9, 3, 7, 4, 6]);
+    assert.deepEqual(forNetwork(layout['text-size'], 'US:CA'), ['step', LENGTH, 9, 3, 8.5, 4, 6.5, 5, 6]);
+    assert.deepEqual(forNetwork(layout['text-size'], 'IN:NH'), ['step', LENGTH, 9, 5, 7.5, 6, 6]);
+    assert.deepEqual(forNetwork(layout['text-size'], 'no such network'), ['case', ['>=', LENGTH, 4], 9, 10]);
     // A logo has no number and no plate.
     assert.deepEqual(look('US:NJ:NJTP'), {art: 'artwork_us_nj_njtp_noref', prefix: undefined, most: undefined});
     assert.equal(forNetwork(layout['text-field'], 'US:NJ:NJTP'), '');

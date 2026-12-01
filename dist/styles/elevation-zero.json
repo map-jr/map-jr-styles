@@ -8841,6 +8841,58 @@
             ],
             ""
           ],
+          "BO:fundamental",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          "CA:BC",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
           "CA:NB:primary",
           [
             "step",
@@ -8861,9 +8913,9 @@
             ],
             10,
             3,
-            8,
+            6.5,
             4,
-            7
+            6
           ],
           "CA:NB:secondary",
           [
@@ -8885,9 +8937,9 @@
             ],
             10,
             3,
-            8,
+            6.5,
             4,
-            7
+            6
           ],
           "CA:NB:tertiary",
           [
@@ -8909,9 +8961,35 @@
             ],
             10,
             3,
-            8,
+            6.5,
             4,
-            7
+            6
+          ],
+          "CA:NS:T",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
           ],
           "CA:NT",
           [
@@ -8935,7 +9013,7 @@
             3,
             8,
             4,
-            7
+            6
           ],
           "CA:ON:Toronto:Expressway",
           [
@@ -8955,11 +9033,9 @@
                 ""
               ]
             ],
-            10,
+            6.5,
             3,
-            8,
-            4,
-            7
+            6
           ],
           "CA:ON:primary",
           [
@@ -8981,9 +9057,11 @@
             ],
             10,
             3,
-            8,
+            8.5,
             4,
-            7
+            6.5,
+            5,
+            6
           ],
           "CA:ON:primary:Toll",
           [
@@ -9005,9 +9083,11 @@
             ],
             10,
             3,
-            8,
+            8.5,
             4,
-            7
+            6.5,
+            5,
+            6
           ],
           "CA:PE",
           [
@@ -9031,7 +9111,33 @@
             3,
             8,
             4,
-            7
+            6
+          ],
+          "CA:QC:A",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            8,
+            5,
+            6.5,
+            6,
+            6
           ],
           "CA:QC:R",
           [
@@ -9053,9 +9159,11 @@
             ],
             10,
             3,
-            8,
+            8.5,
             4,
-            7
+            6.5,
+            5,
+            6
           ],
           "CA:SK:secondary",
           [
@@ -9079,7 +9187,163 @@
             3,
             8,
             4,
-            7
+            6
+          ],
+          "CA:transcanada",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            4,
+            6.5,
+            5,
+            6
+          ],
+          "CL:national",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          "CN:expressway",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            9,
+            5,
+            8,
+            6,
+            6.5
+          ],
+          "EC:primaria",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            4,
+            6.5,
+            5,
+            6
+          ],
+          "EC:secundaria",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            5,
+            6.5,
+            6,
+            6
+          ],
+          "KR:expressway",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            4,
+            6.5,
+            5,
+            6
           ],
           "MX:CDMX:EJE:NTE",
           [
@@ -9103,7 +9367,7 @@
             3,
             8,
             4,
-            7
+            6
           ],
           "MX:CDMX:EJE:OTE",
           [
@@ -9127,7 +9391,7 @@
             3,
             8,
             4,
-            7
+            6
           ],
           "MX:CDMX:EJE:PTE",
           [
@@ -9151,7 +9415,7 @@
             3,
             8,
             4,
-            7
+            6
           ],
           "MX:CDMX:EJE:SUR",
           [
@@ -9175,7 +9439,33 @@
             3,
             8,
             4,
-            7
+            6
+          ],
+          "MX:MX",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            8.5,
+            4,
+            8,
+            5,
+            7,
+            6,
+            6
           ],
           "NL:DR:Hunebed_Highway",
           [
@@ -9197,9 +9487,63 @@
             ],
             10,
             3,
-            8,
+            8.5,
             4,
-            7
+            6.5,
+            5,
+            6
+          ],
+          "PA:national",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          "PE:national",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
           ],
           "PK:motorway",
           [
@@ -9220,12 +9564,12 @@
               ]
             ],
             10,
-            3,
-            8,
             4,
-            7
+            9,
+            6,
+            7.5
           ],
-          "TW:freeway",
+          "TW:expressway",
           [
             "step",
             [
@@ -9245,9 +9589,33 @@
             ],
             10,
             3,
-            8,
+            9,
             4,
-            7
+            7.5,
+            5,
+            6
+          ],
+          "TW:freeway",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            8,
+            3,
+            6
           ],
           "US:AK",
           [
@@ -9269,9 +9637,35 @@
             ],
             10,
             3,
-            8,
+            6.5,
             4,
-            7
+            6
+          ],
+          "US:AR",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
           ],
           "US:AS",
           [
@@ -9293,9 +9687,9 @@
             ],
             10,
             3,
-            8,
+            7.5,
             4,
-            7
+            6
           ],
           "US:AZ:Indian",
           [
@@ -9319,7 +9713,7 @@
             3,
             8,
             4,
-            7
+            6
           ],
           "US:BIA",
           [
@@ -9343,7 +9737,7 @@
             3,
             8,
             4,
-            7
+            6
           ],
           "US:CO:NW",
           [
@@ -9365,9 +9759,9 @@
             ],
             10,
             3,
-            8,
+            7,
             4,
-            7
+            6
           ],
           "US:DC",
           [
@@ -9389,9 +9783,35 @@
             ],
             10,
             3,
-            8,
+            9,
             4,
-            7
+            8
+          ],
+          "US:DOE:Hanford",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            4,
+            6.5,
+            5,
+            6
           ],
           "US:FL:Toll",
           [
@@ -9413,9 +9833,139 @@
             ],
             10,
             3,
-            8,
+            6.5,
             4,
-            7
+            6
+          ],
+          "US:GU",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            8.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          "US:HI",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9,
+            4,
+            7.5,
+            5,
+            6
+          ],
+          "US:MD:Business",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            8,
+            5,
+            6.5,
+            6,
+            6
+          ],
+          "US:MN:Business",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            4,
+            6.5,
+            5,
+            6
+          ],
+          "US:MP",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
           ],
           "US:MT:secondary",
           [
@@ -9439,7 +9989,35 @@
             3,
             8,
             4,
-            7
+            6.5,
+            5,
+            6
+          ],
+          "US:NM",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            8,
+            5,
+            6.5,
+            6,
+            6
           ],
           "US:NM:Frontage",
           [
@@ -9461,9 +10039,11 @@
             ],
             10,
             3,
-            8,
+            8.5,
             4,
-            7
+            6.5,
+            5,
+            6
           ],
           "US:NV",
           [
@@ -9484,10 +10064,12 @@
               ]
             ],
             10,
-            3,
-            8,
             4,
-            7
+            8.5,
+            5,
+            6.5,
+            6,
+            6
           ],
           "US:NV:Clark",
           [
@@ -9507,11 +10089,35 @@
                 ""
               ]
             ],
-            10,
+            7,
             3,
-            8,
+            6
+          ],
+          "US:NY:Parkway",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
             4,
-            7
+            8.5,
+            5,
+            6.5,
+            6,
+            6
           ],
           "US:NY:Parkway:LI",
           [
@@ -9531,11 +10137,9 @@
                 ""
               ]
             ],
-            10,
+            9,
             3,
-            8,
-            4,
-            7
+            6
           ],
           "US:NY:Parkway:NYC",
           [
@@ -9559,7 +10163,35 @@
             3,
             8,
             4,
-            7
+            6
+          ],
+          "US:Navajo",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            9.5,
+            4,
+            9,
+            5,
+            7.5,
+            6,
+            6.5
           ],
           "US:OH:HOL",
           [
@@ -9580,10 +10212,62 @@
               ]
             ],
             10,
-            3,
-            8,
             4,
-            7
+            8.5,
+            5,
+            7,
+            6,
+            6
+          ],
+          "US:OH:ODNR",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          "US:OH:SCI",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            7.5,
+            5,
+            6
           ],
           "US:OH:TUS:Salem",
           [
@@ -9605,11 +10289,13 @@
             ],
             10,
             3,
-            8,
+            9.5,
             4,
-            7
+            7,
+            5,
+            6
           ],
-          "US:SD:Custer:CSP",
+          "US:PA:Turnpike",
           [
             "step",
             [
@@ -9629,9 +10315,37 @@
             ],
             10,
             3,
-            8,
+            9.5,
             4,
-            7
+            7,
+            5,
+            6
+          ],
+          "US:SD:Custer:CSP",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9.5,
+            3,
+            7.5,
+            4,
+            6.5,
+            5,
+            6
           ],
           "US:TX:Fort_Bend:FBCTRA",
           [
@@ -9653,9 +10367,9 @@
             ],
             10,
             3,
-            8,
+            7,
             4,
-            7
+            6
           ],
           "US:TX:Recreational",
           [
@@ -9677,9 +10391,61 @@
             ],
             10,
             3,
-            8,
+            8.5,
             4,
-            7
+            7,
+            5,
+            6
+          ],
+          "US:US:Historic",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          "US:UT",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            4,
+            7,
+            5,
+            6
           ],
           "US:UT:San_Juan",
           [
@@ -9703,7 +10469,7 @@
             3,
             8,
             4,
-            7
+            6
           ],
           "US:UT:Uintah",
           [
@@ -9725,9 +10491,11 @@
             ],
             10,
             3,
-            8,
+            9,
             4,
-            7
+            7,
+            5,
+            6
           ],
           "US:WI:Rustic",
           [
@@ -9747,11 +10515,66 @@
                 ""
               ]
             ],
-            10,
+            9,
             3,
             8,
             4,
-            7
+            6
+          ],
+          "co:national",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            4,
+            6.5,
+            5,
+            6
+          ],
+          [
+            "Arab Mashreq International Road Network",
+            "OM:N-road"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7.5,
+            5,
+            6
           ],
           [
             "ID:national",
@@ -9776,9 +10599,125 @@
             ],
             10,
             3,
-            8,
+            8.5,
             4,
-            7
+            6.5,
+            5,
+            6
+          ],
+          [
+            "IN:NE",
+            "IN:NH"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            5,
+            7.5,
+            6,
+            6
+          ],
+          [
+            "JP:national",
+            "TW:provincial"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9,
+            4,
+            7.5,
+            5,
+            6
+          ],
+          [
+            "US:AL",
+            "US:AL:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          [
+            "US:CA",
+            "US:CA:Business"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            4,
+            6.5,
+            5,
+            6
           ],
           [
             "US:CO",
@@ -9805,7 +10744,36 @@
             3,
             8,
             4,
-            7
+            6
+          ],
+          [
+            "US:FL",
+            "US:FL:Business"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
           ],
           [
             "US:KY:AA",
@@ -9832,7 +10800,92 @@
             3,
             8,
             4,
-            7
+            6
+          ],
+          [
+            "US:MN",
+            "US:MN:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            4,
+            6.5,
+            5,
+            6
+          ],
+          [
+            "US:NH",
+            "US:NH:Bypass"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            7.5,
+            5,
+            6
+          ],
+          [
+            "US:NY",
+            "US:NY:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            8.5,
+            5,
+            6.5,
+            6,
+            6
           ],
           [
             "US:OH:ASD",
@@ -9857,9 +10910,160 @@
             ],
             10,
             3,
-            8,
+            9,
             4,
-            7
+            7,
+            5,
+            6
+          ],
+          [
+            "US:OR",
+            "US:OR:Business"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            8,
+            5,
+            6.5,
+            6,
+            6
+          ],
+          [
+            "US:ID",
+            "US:ID:Business",
+            "US:ID:Spur"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9,
+            4,
+            7,
+            5,
+            6
+          ],
+          [
+            "US:MD",
+            "US:MD:Alternate",
+            "US:MD:Bypass"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            8,
+            5,
+            6.5,
+            6,
+            6
+          ],
+          [
+            "US:OH",
+            "US:OH:Business",
+            "US:OH:Bypass"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          [
+            "US:SD",
+            "US:SD:Business",
+            "US:SD:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            8.5,
+            5,
+            7,
+            6,
+            6
           ],
           [
             "US:TX:FM",
@@ -9885,9 +11089,222 @@
             ],
             10,
             3,
-            8,
+            8.5,
             4,
-            7
+            7,
+            5,
+            6
+          ],
+          [
+            "US:VT",
+            "US:VT:Alternate",
+            "US:VT:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            7.5,
+            5,
+            6
+          ],
+          [
+            "US:WI",
+            "US:WI:Business",
+            "US:WI:Spur"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            7.5,
+            5,
+            6
+          ],
+          [
+            "US:I:Business:Loop",
+            "US:I:Business:Spur",
+            "US:I:Downtown:Loop",
+            "US:I:Downtown:Spur"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            4,
+            6.5,
+            5,
+            6
+          ],
+          [
+            "US:KS",
+            "US:KS:Alternate",
+            "US:KS:Spur",
+            "US:KS:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7.5,
+            5,
+            6
+          ],
+          [
+            "US:LA",
+            "US:LA:Business",
+            "US:LA:Spur",
+            "US:LA:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            8,
+            5,
+            6.5,
+            6,
+            6
+          ],
+          [
+            "US:MO",
+            "US:MO:Alternate",
+            "US:MO:Business",
+            "US:MO:Spur"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            9,
+            3,
+            8.5,
+            4,
+            6.5,
+            5,
+            6
+          ],
+          [
+            "US:PA",
+            "US:PA:Alternate",
+            "US:PA:Business",
+            "US:PA:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
           ],
           [
             "US:TN:primary",
@@ -9913,10 +11330,12 @@
               ]
             ],
             10,
-            3,
-            8,
             4,
-            7
+            8,
+            5,
+            6.5,
+            6,
+            6
           ],
           [
             "US:WA",
@@ -9941,10 +11360,74 @@
                 ""
               ]
             ],
+            9,
+            3,
+            7,
+            4,
+            6
+          ],
+          [
+            "US:AZ",
+            "US:AZ:Business",
+            "US:AZ:Loop",
+            "US:AZ:Spur",
+            "US:AZ:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
             10,
             3,
-            8,
+            9,
             4,
+            7,
+            5,
+            6
+          ],
+          [
+            "US:ND",
+            "US:ND:Alternate",
+            "US:ND:Business",
+            "US:ND:Bypass",
+            "US:ND:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            9,
+            5,
+            8.5,
+            6,
             7
           ],
           [
@@ -9972,10 +11455,246 @@
               ]
             ],
             10,
-            3,
-            8,
             4,
-            7
+            8,
+            5,
+            6.5,
+            6,
+            6
+          ],
+          [
+            "US:OK",
+            "US:OK:Business",
+            "US:OK:Loop",
+            "US:OK:Spur",
+            "US:OK:Toll",
+            "US:OK:Truck"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          [
+            "US:GA",
+            "US:GA:Alternate",
+            "US:GA:Business",
+            "US:GA:Bypass",
+            "US:GA:Connector",
+            "US:GA:Loop",
+            "US:GA:Spur",
+            "US:GA:Truck:Bypass"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            3,
+            9.5,
+            4,
+            7,
+            5,
+            6
+          ],
+          [
+            "PE:departmental:AM",
+            "PE:departmental:AN",
+            "PE:departmental:AP",
+            "PE:departmental:AR",
+            "PE:departmental:AY",
+            "PE:departmental:CA",
+            "PE:departmental:CU",
+            "PE:departmental:HU",
+            "PE:departmental:HV",
+            "PE:departmental:IC",
+            "PE:departmental:JU",
+            "PE:departmental:LA",
+            "PE:departmental:LI",
+            "PE:departmental:LM",
+            "PE:departmental:LO",
+            "PE:departmental:MD",
+            "PE:departmental:MO",
+            "PE:departmental:PA",
+            "PE:departmental:PI",
+            "PE:departmental:PU",
+            "PE:departmental:SM",
+            "PE:departmental:TA",
+            "PE:departmental:TU",
+            "PE:departmental:UC"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            8,
+            5,
+            6.5,
+            6,
+            6
+          ],
+          [
+            "MX:AGS",
+            "MX:BC",
+            "MX:BCS",
+            "MX:CAMP",
+            "MX:CHIH",
+            "MX:CHIS",
+            "MX:COAH",
+            "MX:COL",
+            "MX:DGO",
+            "MX:GRO",
+            "MX:GTO",
+            "MX:HGO",
+            "MX:JAL",
+            "MX:MICH",
+            "MX:MOR",
+            "MX:NAY",
+            "MX:NL",
+            "MX:OAX",
+            "MX:PUE",
+            "MX:QRO",
+            "MX:QROO",
+            "MX:SIN",
+            "MX:SLP",
+            "MX:SON",
+            "MX:TAB",
+            "MX:TAM",
+            "MX:TLAX",
+            "MX:VER",
+            "MX:YUC",
+            "MX:ZAC"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            8,
+            5,
+            6.5,
+            6,
+            6
+          ],
+          [
+            "CN:AH:expressway",
+            "CN:BJ:expressway",
+            "CN:CQ:expressway",
+            "CN:FJ:expressway",
+            "CN:GD:expressway",
+            "CN:GS:expressway",
+            "CN:GX:expressway",
+            "CN:GZ:expressway",
+            "CN:HA:expressway",
+            "CN:HB:expressway",
+            "CN:HE:expressway",
+            "CN:HI:expressway",
+            "CN:HL:expressway",
+            "CN:HN:expressway",
+            "CN:JL:expressway",
+            "CN:JS:expressway",
+            "CN:JX:expressway",
+            "CN:LN:expressway",
+            "CN:NM:expressway",
+            "CN:NX:expressway",
+            "CN:QH:expressway",
+            "CN:SC:expressway",
+            "CN:SD:expressway",
+            "CN:SH:expressway",
+            "CN:SN:expressway",
+            "CN:SX:expressway",
+            "CN:TJ:expressway",
+            "CN:XJ:expressway",
+            "CN:XZ:expressway",
+            "CN:YN:expressway",
+            "CN:ZJ:expressway"
+          ],
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            10,
+            4,
+            9,
+            5,
+            8,
+            6,
+            6.5
           ],
           [
             "case",
@@ -11857,40 +13576,33 @@
             ],
             "US:DC",
             [
-              "coalesce",
+              "image",
               [
-                "image",
-                "artwork_us_dc.o0_3"
-              ],
-              [
-                "image",
+                "concat",
+                "shield_diamond_",
                 [
-                  "concat",
-                  "shield_pill_",
+                  "to-string",
                   [
-                    "to-string",
+                    "min",
                     [
-                      "min",
+                      "max",
                       [
-                        "max",
-                        [
-                          "var",
-                          "n"
-                        ],
-                        2
+                        "var",
+                        "n"
                       ],
-                      6
-                    ]
+                      2
+                    ],
+                    4
                   ]
-                ],
-                {
-                  "params": {
-                    "background": "#ffffff",
-                    "border": "#000000",
-                    "shade": "rgba(0,0,0,0)"
-                  }
+                ]
+              ],
+              {
+                "params": {
+                  "background": "#ffffff",
+                  "border": "#000000",
+                  "shade": "rgba(0,0,0,0)"
                 }
-              ]
+              }
             ],
             "US:DOE:Hanford",
             [
@@ -19421,7 +21133,7 @@
       "poi-pharmacy": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.26'/><stop offset='1' stop-opacity='.14'/></linearGradient><circle cx='9.5' cy='9.5' r='9.5' fill='#e5493f'/><circle cx='9.5' cy='9.5' r='9.1' fill='url(#g)' stroke='#000' stroke-opacity='.22' stroke-width='.8'/><g fill='#fff' transform='translate(3 3) scale(0.8667)'><path d='M9.5 5 11 3h.2q1.5-.1 1.6-1.4Q12.7 0 11.2 0 9.7.1 9.6 1.6v.1L6.5 5zM13 7V6H2v1l1.5 3.5L2 14v1h11v-1l-1.5-3.5zm-4.5.5v2h2v2h-2v2h-2v-2h-2v-2h2v-2z'/></g></svg>",
       "poi-picnic_site": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.26'/><stop offset='1' stop-opacity='.14'/></linearGradient><circle cx='9.5' cy='9.5' r='9.5' fill='#3fa552'/><circle cx='9.5' cy='9.5' r='9.1' fill='url(#g)' stroke='#000' stroke-opacity='.22' stroke-width='.8'/><g fill='#fff' transform='translate(-0.545 -0.545) scale(1.1818)'><path d='M5.8 5a.7.7 0 1 0 0 1.5H7L6.5 8H4.8a.7.7 0 1 0 0 1.5H6L5 13h1l1-3.5h3l1 3.5h1l-1-3.5h1.2a.7.7 0 1 0 0-1.5h-1.7L10 6.5h1.3a.7.7 0 1 0 0-1.5zM8 6.5h1L9.5 8h-2z'/></g></svg>",
       "poi-place_of_worship": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.26'/><stop offset='1' stop-opacity='.14'/></linearGradient><circle cx='9.5' cy='9.5' r='9.5' fill='#93847a'/><circle cx='9.5' cy='9.5' r='9.1' fill='url(#g)' stroke='#000' stroke-opacity='.22' stroke-width='.8'/><g fill='#fff' transform='translate(3 3) scale(0.8667)'><path d='m7.5 0-2 2v2h4V2zm-2 4.5L4 6h7L9.5 4.5zM2 6.5a1 1 0 0 0-1 1V13h2V7.5q-.1-.9-1-1m2 0V13h7V6.5zm9 0a1 1 0 0 0-1 1V13h2V7.5q0-.9-1-1'/></g></svg>",
-      "poi-playground": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.26'/><stop offset='1' stop-opacity='.14'/></linearGradient><circle cx='9.5' cy='9.5' r='9.5' fill='#3fa552'/><circle cx='9.5' cy='9.5' r='9.1' fill='url(#g)' stroke='#000' stroke-opacity='.22' stroke-width='.8'/><g fill='#fff' transform='translate(3 3) scale(0.8667)'><path d='M14 12.3q.1.9-.8 1.2a1 1 0 0 1-1-.5l-1.8-3.4L9 10l-.2.1v2.1l.5-.1h.2q.5 0 .5.5 0 .3-.3.5l-5 1h-.2a1 1 0 0 1-.5-.5q0-.3.3-.5l4.1-.8V10l-3.2.6h-.5a1 1 0 0 1-.7-.7l-1-4v-.5q.1-.6.8-.8l4.7-.5V0h.2v4.1H9l.4-.1h.2q.4 0 .4.6-.1.3-.5.4h-.7v3l.2-.1 1.8-.4q.7 0 1 .6l2 4zM8.5 5.1 6 5.4l.7 3L8.5 8z'/></g></svg>",
+      "poi-playground": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.26'/><stop offset='1' stop-opacity='.14'/></linearGradient><circle cx='9.5' cy='9.5' r='9.5' fill='#3fa552'/><circle cx='9.5' cy='9.5' r='9.1' fill='url(#g)' stroke='#000' stroke-opacity='.22' stroke-width='.8'/><g fill='#fff' transform='translate(3 3) scale(0.8667)'><path d='M1 11h3V9H1zm0 1v2H0V5.6a1.5 1.5 0 0 1 0-2.2V1.5Q0 1 .5 1t.5.5V3h3V1.5q0-.5.5-.5t.5.5V3q.9.3 1.5 1l5.3 7h1.7a1.5 1.5 0 1 1 0 3h-2q-1.2 0-2-1L5 7v7H4v-2zm0-4h3V6H1z'/></g></svg>",
       "poi-police": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.26'/><stop offset='1' stop-opacity='.14'/></linearGradient><circle cx='9.5' cy='9.5' r='9.5' fill='#70839a'/><circle cx='9.5' cy='9.5' r='9.1' fill='url(#g)' stroke='#000' stroke-opacity='.22' stroke-width='.8'/><g fill='#fff' transform='translate(3 3) scale(0.8667)'><path d='m11.5 0 3 2.8c-.5.7-1.6 1.9-1.6 3q0 1 .6 2 .4.8.6 1.8c0 2.3-1.8 3-3.6 3.9l-.7.3c-.8.4-1.6.4-2.3 1.2-.7-.7-1.5-.8-2.3-1.2l-.7-.3c-1.7-1-3.6-1.7-3.6-4q.1-1 .6-1.7.5-1 .6-2c0-1.1-1-2.3-1.6-3l3-2.8c.4.4 1.2 1.3 2 1.3S7.1.4 7.5 0c.4.4 1.2 1.3 2 1.3s1.6-.9 2-1.3m-4 3-1 3.1H3.2l2.6 2-1 3 2.7-1.9 2.7 2-1-3.2 2.6-1.9H8.5z'/></g></svg>",
       "poi-post": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.26'/><stop offset='1' stop-opacity='.14'/></linearGradient><circle cx='9.5' cy='9.5' r='9.5' fill='#70839a'/><circle cx='9.5' cy='9.5' r='9.1' fill='url(#g)' stroke='#000' stroke-opacity='.22' stroke-width='.8'/><g fill='#fff' transform='translate(3 3) scale(0.8667)'><path d='M13.5 3.7q0 .3-.3.5L7.5 8 1.8 4.2A.6.6 0 0 1 2.2 3h10.6q.7 0 .7.6m0 2.3v5q0 1-1 1h-10a1 1 0 0 1-1-1V6q0-.3.4-.2l5.6 3.7 5.6-3.7q.3-.1.4.2'/></g></svg>",
       "poi-prison": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.26'/><stop offset='1' stop-opacity='.14'/></linearGradient><circle cx='9.5' cy='9.5' r='9.5' fill='#70839a'/><circle cx='9.5' cy='9.5' r='9.1' fill='url(#g)' stroke='#000' stroke-opacity='.22' stroke-width='.8'/><g fill='#fff' transform='translate(-0.545 -0.545) scale(1.1818)'><path d='M5 4v9h7V4zm1 1h1v3H6zm2 0h1v3H8zm2 0h1v2h-1zm.5 3a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1M6 9h1v3H6zm2 0h1v3H8zm2 1h1v2h-1z'/></g></svg>",
@@ -19458,6 +21170,9 @@
       "shield_us_highway_2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M11.5 1.1C12.36 1.82 13.44 2.25 14.66 2.25C15.84 2.25 16.92 1.82 17.78 1.1L21.9 5.22C21.15 6.3 20.68 7.63 20.68 9.03C20.68 10.03 20.93 11.03 21.33 11.89C21.68 12.65 21.9 13.47 21.9 14.37C21.9 17.52 19.32 20.11 16.16 20.11L15.27 20.11C13.76 20.11 12.4 20.79 11.5 21.9C10.6 20.79 9.24 20.11 7.73 20.11L6.84 20.11C3.68 20.11 1.1 17.52 1.1 14.37C1.1 13.47 1.32 12.65 1.67 11.89C2.07 11.03 2.32 10.03 2.32 9.03C2.32 7.63 1.85 6.3 1.1 5.22L5.22 1.1C6.08 1.82 7.16 2.25 8.34 2.25C9.56 2.25 10.64 1.82 11.5 1.1z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.05' stroke-linejoin='miter' stroke-miterlimit='3'/><use href='#p' fill='{{background}}'/><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.05' stroke-linejoin='miter' stroke-miterlimit='3'/></svg>",
       "shield_us_highway_3": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M14.5 1.1C15.58 1.82 16.95 2.25 18.48 2.25C19.97 2.25 21.33 1.82 22.42 1.1L27.61 5.22C26.67 6.3 26.07 7.63 26.07 9.03C26.07 10.03 26.39 11.03 26.89 11.89C27.34 12.65 27.61 13.47 27.61 14.37C27.61 17.52 24.36 20.11 20.38 20.11L19.25 20.11C17.35 20.11 15.63 20.79 14.5 21.9C13.37 20.79 11.65 20.11 9.75 20.11L8.62 20.11C4.64 20.11 1.39 17.52 1.39 14.37C1.39 13.47 1.66 12.65 2.11 11.89C2.61 11.03 2.93 10.03 2.93 9.03C2.93 7.63 2.33 6.3 1.39 5.22L6.58 1.1C7.67 1.82 9.03 2.25 10.52 2.25C12.05 2.25 13.42 1.82 14.5 1.1z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.05' stroke-linejoin='miter' stroke-miterlimit='3'/><use href='#p' fill='{{background}}'/><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.05' stroke-linejoin='miter' stroke-miterlimit='3'/></svg>",
       "shield_us_highway_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 23'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient><path id='p' d='M17 1.1C18.27 1.82 19.87 2.25 21.67 2.25C23.42 2.25 25.01 1.82 26.28 1.1L32.37 5.22C31.27 6.3 30.57 7.63 30.57 9.03C30.57 10.03 30.94 11.03 31.53 11.89C32.05 12.65 32.37 13.47 32.37 14.37C32.37 17.52 28.56 20.11 23.89 20.11L22.57 20.11C20.34 20.11 18.33 20.79 17 21.9C15.67 20.79 13.66 20.11 11.43 20.11L10.11 20.11C5.44 20.11 1.63 17.52 1.63 14.37C1.63 13.47 1.95 12.65 2.47 11.89C3.06 11.03 3.43 10.03 3.43 9.03C3.43 7.63 2.73 6.3 1.63 5.22L7.72 1.1C8.99 1.82 10.58 2.25 12.33 2.25C14.13 2.25 15.73 1.82 17 1.1z'/><clipPath id='c'><use href='#p'/></clipPath></defs><use href='#p' fill='none' stroke='{{shade}}' stroke-width='2.05' stroke-linejoin='miter' stroke-miterlimit='3'/><use href='#p' fill='{{background}}'/><use href='#p' fill='url(#g)'/><use href='#p' fill='none' stroke='{{border}}' stroke-width='1.05' stroke-linejoin='miter' stroke-miterlimit='3'/></svg>",
+      "shield_diamond_2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M13 0L26 12L13 24L0 12z' stroke-linejoin='round' fill='{{shade}}'/><path d='M13 0.68L25.26 12L13 23.32L0.74 12z' stroke-linejoin='round' fill='{{border}}'/><path d='M13 2.25L23.57 12L13 21.75L2.43 12z' stroke-linejoin='round' fill='{{background}}'/><path d='M13 2.25L23.57 12L13 21.75L2.43 12z' stroke-linejoin='round' fill='url(#g)'/></svg>",
+      "shield_diamond_3": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 24'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M16.5 0L33 12L16.5 24L0 12z' stroke-linejoin='round' fill='{{shade}}'/><path d='M16.5 0.62L32.15 12L16.5 23.38L0.85 12z' stroke-linejoin='round' fill='{{border}}'/><path d='M16.5 2.04L30.19 12L16.5 21.96L2.81 12z' stroke-linejoin='round' fill='{{background}}'/><path d='M16.5 2.04L30.19 12L16.5 21.96L2.81 12z' stroke-linejoin='round' fill='url(#g)'/></svg>",
+      "shield_diamond_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 24'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M18.5 0L37 12L18.5 24L0 12z' stroke-linejoin='round' fill='{{shade}}'/><path d='M18.5 0.6L36.08 12L18.5 23.4L0.92 12z' stroke-linejoin='round' fill='{{border}}'/><path d='M18.5 1.97L33.97 12L18.5 22.03L3.03 12z' stroke-linejoin='round' fill='{{background}}'/><path d='M18.5 1.97L33.97 12L18.5 22.03L3.03 12z' stroke-linejoin='round' fill='url(#g)'/></svg>",
       "shield_hex_2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 17'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M4.5 0H21.5L26 8.5L21.5 17H4.5L0 8.5z' fill='{{shade}}'/><path d='M4.62 0.5H21.38L25.43 8.5L21.38 16.5H4.62L0.57 8.5z' fill='{{border}}'/><path d='M4.91 1.65H21.09L24.13 8.5L21.09 15.35H4.91L1.87 8.5z' fill='{{background}}'/><path d='M4.91 1.65H21.09L24.13 8.5L21.09 15.35H4.91L1.87 8.5z' fill='url(#g)'/></svg>",
       "shield_hex_3": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 17'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M4.5 0H27.5L32 8.5L27.5 17H4.5L0 8.5z' fill='{{shade}}'/><path d='M4.62 0.5H27.38L31.43 8.5L27.38 16.5H4.62L0.57 8.5z' fill='{{border}}'/><path d='M4.91 1.65H27.09L30.13 8.5L27.09 15.35H4.91L1.87 8.5z' fill='{{background}}'/><path d='M4.91 1.65H27.09L30.13 8.5L27.09 15.35H4.91L1.87 8.5z' fill='url(#g)'/></svg>",
       "shield_hex_4": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 17'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='#fff' stop-opacity='.14'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-opacity='.1'/></linearGradient></defs><path d='M4.5 0H32.5L37 8.5L32.5 17H4.5L0 8.5z' fill='{{shade}}'/><path d='M4.62 0.5H32.38L36.43 8.5L32.38 16.5H4.62L0.57 8.5z' fill='{{border}}'/><path d='M4.91 1.65H32.09L35.13 8.5L32.09 15.35H4.91L1.87 8.5z' fill='{{background}}'/><path d='M4.91 1.65H32.09L35.13 8.5L32.09 15.35H4.91L1.87 8.5z' fill='url(#g)'/></svg>",
@@ -19571,7 +21286,6 @@
       "artwork_us_co_e470": "https://styles.map-jr.org/1/shields/us_co_e470.svg",
       "artwork_us_co_nw.o0_5": "https://styles.map-jr.org/1/shields/us_co_nw.o0_5.svg",
       "artwork_us_co_scenic": "https://styles.map-jr.org/1/shields/us_co_scenic.svg",
-      "artwork_us_dc.o0_3": "https://styles.map-jr.org/1/shields/us_dc.o0_3.svg",
       "artwork_us_fl_2.o-1_1": "https://styles.map-jr.org/1/shields/us_fl_2.o-1_1.svg",
       "artwork_us_fl_3.o-1_1": "https://styles.map-jr.org/1/shields/us_fl_3.o-1_1.svg",
       "artwork_us_fl_toll.o-1_2": "https://styles.map-jr.org/1/shields/us_fl_toll.o-1_2.svg",

@@ -8241,9 +8241,18 @@
         ],
         "text-rotation-alignment": "viewport",
         "text-size": [
-          "case",
+          "match",
           [
-            ">=",
+            "coalesce",
+            [
+              "get",
+              "route_1_network"
+            ],
+            ""
+          ],
+          "US:DC",
+          [
+            "step",
             [
               "length",
               [
@@ -8259,10 +8268,36 @@
                 ""
               ]
             ],
-            4
+            10,
+            3,
+            9,
+            4,
+            8
           ],
-          9,
-          10
+          [
+            "case",
+            [
+              ">=",
+              [
+                "length",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "route_1_ref"
+                  ],
+                  [
+                    "get",
+                    "ref"
+                  ],
+                  ""
+                ]
+              ],
+              4
+            ],
+            9,
+            10
+          ]
         ],
         "icon-size": 1,
         "text-letter-spacing": 0,
@@ -8471,7 +8506,6 @@
             "US:AR",
             "US:AZ",
             "US:CO",
-            "US:DC",
             "US:DE",
             "US:FL",
             "US:GA",
@@ -8629,6 +8663,30 @@
             "shield_rect_5-83f095",
             6,
             "shield_rect_6-af87ac"
+          ],
+          "US:DC",
+          [
+            "step",
+            [
+              "length",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "route_1_ref"
+                ],
+                [
+                  "get",
+                  "ref"
+                ],
+                ""
+              ]
+            ],
+            "shield_diamond_2-92d13f",
+            3,
+            "shield_diamond_3-66f04c",
+            4,
+            "shield_diamond_4-8321f8"
           ],
           "US:OH:PER:Monday_Creek",
           [
@@ -10188,6 +10246,7 @@
             "CA:NB:secondary",
             "CA:ON:private_toll",
             "TR:motorway",
+            "US:DC",
             "US:OH:PER:Monday_Creek",
             "US:OH:SCI",
             "US:OH:TUS:Salem",
@@ -10223,7 +10282,6 @@
             "US:AR",
             "US:AZ",
             "US:CO",
-            "US:DC",
             "US:DE",
             "US:FL",
             "US:GA",

@@ -22,6 +22,15 @@ const hexagon = (w, h) => nested(w, h, (d, paint) => {
 });
 
 /**
+ * A diamond, a point at each side: the outline of Washington, DC. (Each edge moves in by `d`: a point at the side by
+ * `d` times the edge over the half height, and one at the top by `d` times the edge over the half width.)
+ */
+const diamond = (w, h) => nested(w, h, (d, paint) => {
+    const edge = Math.hypot(w / 2, h / 2), x = d * edge / (h / 2), y = d * edge / (w / 2);
+    return `<path d="M${n(w / 2)} ${n(y)}L${n(w - x)} ${n(h / 2)}L${n(w / 2)} ${n(h - y)}L${n(x)} ${n(h / 2)}z" stroke-linejoin="round" ${paint}/>`;
+});
+
+/**
  * A shield from one outline, which is the middle of its border: the shade, the field, what `inside` draws on the
  * field (clipped to the outline), the gradient, and the border. `points` are the numbers of the path for the
  * narrowest shield, as [x, y] pairs; a wider shield moves them apart from the middle.
@@ -57,12 +66,17 @@ const US_ROUTE = [[[300, 10]], [[324, 30], [354, 42], [388, 42]], [[421, 42], [4
 
 /**
  * Each shape: `sizes` are the numbers of characters that it is drawn for (a shorter number gets the first, a longer
- * one the last), `svg(size)` draws it, and `offset` moves the number from the middle of the image, in ems.
+ * one the last), `svg(size)` draws it, `offset` moves the number from the middle of the image, in ems, and `text`
+ * makes the number smaller than on the other shapes (10, and 9 from 4 characters), in pixels, for 2 characters and
+ * fewer, for 3, and for 4 and more.
  */
 export const SHAPES = {
     rect: {sizes: [2, 3, 4, 5, 6], svg: s => rect({2: 21, 3: 27, 4: 32, 5: 38, 6: 44}[s], 17, 4.25)},
     pill: {sizes: [2, 3, 4, 5, 6], svg: s => rect({2: 20, 3: 27, 4: 32, 5: 38, 6: 44}[s], 18, 9)},
     hex: {sizes: [2, 3, 4, 5, 6], svg: s => hexagon({2: 26, 3: 32, 4: 37, 5: 43, 6: 49}[s], 17)},
+    // (The number is in the middle, where a diamond is widest: it is wider than high, and its number is a pixel smaller
+    // from 3 characters and two from 4, to stay off the points.)
+    diamond: {sizes: [2, 3, 4], text: [0, -1, -1], svg: s => diamond({2: 26, 3: 33, 4: 37}[s], 24)},
     // The red crown and the white line under it; the number sits in the blue field below them.
     us_interstate: {sizes: [2, 3, 4], offset: [0, 0.16], svg: s => outlined({2: 24, 3: 33, 4: 38}[s], 23, 24, ['M', 'C', 'C', 'C', 'C'],
         [[[2.4, 3.3]], [[5.8, 4.4], [9.1, 3.9], [12, 1.9]], [[14.9, 3.9], [18.2, 4.4], [21.6, 3.3]], [[23.5, 9.4], [23.4, 17.4], [12, 21.5]], [[.6, 17.4], [.5, 9.4], [2.4, 3.3]]],

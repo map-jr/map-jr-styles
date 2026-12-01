@@ -19,6 +19,9 @@ const SIGN = {background: '#ffffff', border: '#000000', text: '#000000'};
 const MANUAL = [
     {shape: 'us_interstate', background: BLUE, color: RED, border: '#ffffff', text: '#ffffff', networks: ['US:I']},
     {shape: 'us_highway', ...SIGN, networks: ['US:US']},
+    // The outline of the District as a diamond, with the number inside it. (The artwork of Americana has the outline
+    // inside a square, and the number across its lines.)
+    {shape: 'diamond', ...SIGN, networks: ['US:DC']},
     // White on blue is the sign of the Autobahn; the shade is the blue of Americana.
     {shape: 'hex', background: BLUE, border: '#ffffff', text: '#ffffff', networks: ['BAB']},
     // In Americana: an upright octagon (Italy), a fishhead (New Zealand) and an upright hexagon (Serbia), with these colors.
@@ -50,8 +53,8 @@ for (const [variant, network] of Object.entries(variants)) if (!taken.has(varian
 /**
  * The artwork of a network, by the name of the network: `{images, text, offset, notext}`, the files of
  * shields/artwork/ (see scripts/update-shields.mjs). A variant of a network has the artwork of its network. A network
- * with a shape that is drawn here (the Interstate and the US Highway shield) has none.
+ * with a shape that is drawn here (the Interstate and the US Highway shield, the diamond of DC) has none.
  */
-const drawn = new Set(NETWORKS.filter(n => ['us_interstate', 'us_highway'].includes(n.shape)).flatMap(n => n.networks));
+const drawn = new Set(NETWORKS.filter(n => ['us_interstate', 'us_highway', 'diamond'].includes(n.shape)).flatMap(n => n.networks));
 export const ARTWORK = new Map(artwork.flatMap(({networks, ...a}) => networks.filter(n => !drawn.has(n)).map(n => [n, a])));
 for (const [variant, network] of Object.entries(variants)) if (!ARTWORK.has(variant) && !drawn.has(variant) && ARTWORK.has(network)) ARTWORK.set(variant, ARTWORK.get(network));

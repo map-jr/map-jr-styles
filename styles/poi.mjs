@@ -109,7 +109,7 @@ export const ICONS = {
 
     park: icon('outdoors', 'sprite:park', 'park'),
     garden: icon('outdoors', 'sprite:garden', 'garden'),
-    playground: icon('outdoors', 'person_sitting_on_swing', 'playground'),
+    playground: icon('outdoors', 'slide', 'playground'),
     dog_park: icon('outdoors', 'dog_wearing_collar', 'dog_park'),
     picnic_site: icon('outdoors', 'sprite:picnic_site', 'picnic_site', 'park/bbq'),
     viewpoint: icon('outdoors', 'binoculars', 'attraction/viewpoint'),

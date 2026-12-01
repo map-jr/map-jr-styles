@@ -11,6 +11,15 @@ map increases the second number, and a fix increases the third. See [Release](RE
   speck under the number. Each file of `shields/artwork/` now has a viewBox in its pixels, from 0.
 - The artwork of the Palisades Interstate Parkway (`US:PIPC`) loads: its file was not valid SVG. And 12 files (Maryland,
   South Carolina, the Kentucky parkways, the expressways of China) no longer name a `#state_outline` they do not have.
+- The number on the artwork of a road shield is as large as fits in it, and no larger: it no longer runs past the
+  edges of a narrow file (the arrowheads of Arizona and of the Bureau of Indian Affairs, the outline of Washington,
+  the blossom of Taiwan, a number of 3 and 4 characters on a file of one size). The room of each file is the padding
+  that OSM Americana gives it, and an ellipse inside it where Americana has one (`box` and `fit` in
+  `shields/networks.json`).
+- A route of Washington, DC is a white diamond with a black outline, the outline of the District, with the number
+  inside it (`shield_diamond_2` to `_4`), in place of the artwork of Americana, whose number was across the lines of
+  its map.
+- A playground has the slide of Pinhead (`slide`) in place of the person on a swing.
 - The name of a minor peak and of a pass is 0.6 em below its icon, as that of a major peak, in place of 1 em.
 - The train in the white disc of a metro badge is larger: 10.8 pixels in place of 9.6.
 

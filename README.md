@@ -267,6 +267,7 @@ is not in the middle. Each shape has the slots `{{background}}`, `{{border}}`, `
 | `us_interstate` | US Interstates |
 | `us_highway` | US Highways |
 | `pill` | US state routes, in the colors of the state where its sign has some, and the networks Americana draws as a pill or an ellipse |
+| `diamond` | Washington, DC: the outline of the District, with the number inside it |
 | `hex` | German Autobahn, Italian autostrade, and the networks Americana draws as a horizontal hexagon |
 | `rect` | The other networks, with the colors of their signs or of their artwork; a neutral plate for a network that is not listed |
 
@@ -282,8 +283,10 @@ US state that neither lists has the pill.
 file of `shields/artwork/` is an image of the style by its URL
 (`"artwork_us_ca_2": "https://styles.map-jr.org/1/shields/us_ca_2.svg"`), and the map requests it when a road in view
 has its network. The image is `["coalesce", ["image", <artwork>], ["image", <plate>, {params}]]`: the plate shows
-until the artwork has loaded and when it does not load. The Interstate and the US Highway shield are drawn in
-`shields/shapes.mjs` and have no artwork. The MapLibre styles have the plates and none of the artwork, because a
+until the artwork has loaded and when it does not load. The Interstate and the US Highway shield and the diamond of
+DC are drawn in `shields/shapes.mjs` and have no artwork. The number on artwork is as large as fits in the room that
+Americana gives it in each file (its `padding`, and an ellipse where its `textLayout` has one), which
+`shields/networks.json` has as `box` and `fit`, and at most as large as on a plate. The MapLibre styles have the plates and none of the artwork, because a
 sprite cannot have an image from a URL.
 
 This needs a Map Jr. GL that asks for the first image of a `coalesce` and draws the next one in the meantime
