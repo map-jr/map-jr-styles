@@ -6,7 +6,7 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {validateStyleMin} from '@maplibre/maplibre-gl-style-spec';
 import {maplibre, sheet} from '../lib/maplibre.mjs';
-import {decode, encode} from '../lib/png.mjs';
+import {decode, encode, encodeIndexed} from '../lib/png.mjs';
 
 const dir = new URL('../dist/', import.meta.url).pathname, read = f => JSON.parse(readFileSync(join(dir, f), 'utf8'));
 const names = readdirSync(join(dir, 'maplibre')).filter(f => f.endsWith('.min.json') && !f.startsWith('sprite')).map(f => f.slice(0, -'.min.json'.length));
@@ -106,16 +106,42 @@ test('maplibre turns params into names, reads the filter, and keeps a step on th
     assert.equal(Object.keys(JSON.parse(files['.json'])).length, 5);
 });
 
-test('the sprite is a PNG that decodes to the pixels it was made from', () => {
+test('a PNG with all its colors decodes to the pixels it was made from', () => {
     // (Each filter type: rows of a gradient, of noise, of one color, and of a pattern that repeats every pixel.)
     const width = 9, height = 6, data = Buffer.from(Array.from({length: width * height * 4}, (_, i) => [i, i * 37 + (i >> 3) * 11, 200, (i >> 2) % 2 * 255, i * i][(i / (width * 4) | 0) % 5] & 255));
     const file = encode({width, height, data}), back = decode(file);
     assert.deepEqual([back.width, back.height], [width, height]);
     assert.ok(back.data.equals(data));
     assert.deepEqual([...file.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
-    // The sprite of dist/: its size is the one of its index, at each ratio.
+});
+
+test('a PNG with a palette has the pixels as they are with 256 colors, and near them with more', () => {
+    const type = file => file[25], rgba = (r, g, b, a = 255) => [r, g, b, a];
+    // Few colors: the same pixels. (A transparent pixel has no color.)
+    const few = {width: 4, height: 2, data: Buffer.from([rgba(255, 0, 0), rgba(0, 255, 0, 128), rgba(9, 9, 9, 0), rgba(0, 0, 255), rgba(255, 0, 0), rgba(255, 255, 255), rgba(1, 2, 3), rgba(0, 0, 0, 0)].flat())};
+    const small = encodeIndexed(few), back = decode(small);
+    assert.equal(type(small), 3);
+    assert.deepEqual([...back.data], [...few.data].map((v, i) => few.data[(i >> 2) * 4 + 3] ? v : 0));
+    // Many colors: a gradient of 64 x 64 with 4096 colors, and a square of one color in it that is like no other.
+    const width = 64, height = 64, data = Buffer.alloc(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) data.set(x >= 8 && x < 16 && y >= 8 && y < 16 ? rgba(250, 40, 200) : rgba(x * 3, y * 3, 90, 255 - x), (y * width + x) * 4);
+    const file = encodeIndexed({width, height, data}), out = decode(file).data;
+    assert.equal(type(file), 3);
+    assert.ok(new Set(Array.from({length: width * height}, (_, i) => out.readUInt32BE(i * 4))).size <= 256);
+    // (The color that fills an area is exact, and the others are near: as they draw on white.)
+    assert.deepEqual([...out.subarray((10 * width + 10) * 4, (10 * width + 10) * 4 + 4)], rgba(250, 40, 200));
+    const on = (d, i, j) => d[i + j] * d[i + 3] / 255 + 255 - d[i + 3];
+    let worst = 0, sum = 0;
+    for (let i = 0; i < data.length; i += 4) for (let j = 0; j < 3; j++) { const e = Math.abs(on(data, i, j) - on(out, i, j)); worst = Math.max(worst, e); sum += e; }
+    assert.ok(worst < 24 && sum / (width * height * 3) < 5, `worst ${worst}, mean ${sum / (width * height * 3)}`);
+    // (The same file each time.)
+    assert.ok(encodeIndexed({width, height, data}).equals(file));
+});
+
+test('the sprite is a PNG with a palette, of the size of its index', () => {
     for (const [suffix, index] of [['', sprite], ['@2x', sprite2x]]) {
-        const png = decode(readFileSync(join(dir, `maplibre/sprite${suffix}.png`)));
+        const file = readFileSync(join(dir, `maplibre/sprite${suffix}.png`)), png = decode(file);
+        assert.equal(file[25], 3, 'color type 3: a palette');
         assert.equal(png.width, 256 * (suffix ? 2 : 1));
         assert.ok(Math.max(...Object.values(index).map(e => e.y + e.height)) <= png.height);
     }
