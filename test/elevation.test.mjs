@@ -104,6 +104,10 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
     assert.equal(forNetwork(paint['text-color'], 'US:KS'), '#000000');
     // A network that is not listed with a plate of its own has a white sign after its artwork.
     assert.deepEqual(look('CA:ON:primary'), {art: 'artwork_ca_on_primary.o0_2', prefix: 'shield_rect_', most: 6, background: '#ffffff', border: '#000000', shade: 'rgba(0,0,0,0)'});
+    // (The states of Mexico have their shield with a crossbar. The plain white shapes of the cities and regions of
+    // other countries are left out: such a network has its plate.)
+    assert.deepEqual(look('MX:JAL').art, ['step', ['var', 'n'], 'artwork_escutcheon_crossbar_2', 3, 'artwork_escutcheon_crossbar_3']);
+    for (const network of ['PE:departmental:AM', 'KR:41:Ansan', 'VE:T:AM', 'NL:S:Amsterdam']) assert.equal(look(network).art, undefined, network);
     // (Artwork that Americana draws in other colors is a file of its own. A variant of a network has its artwork.)
     assert.equal(look('US:PA:Turnpike').art[2], 'artwork_us_pa_2-ffffff-006747');
     assert.deepEqual(look('US:CA:Business'), look('US:CA'));

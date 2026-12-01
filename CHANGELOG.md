@@ -23,10 +23,10 @@ map increases the second number, and a fix increases the third. See [Release](RE
   `US:PA:Turnpike`, `US:TX:NTTA`), the departmental roads of France (`FR:77:D-road`), the expressways of China, the
   prefectural roads of Japan. A variant of a network (`US:US:Truck`, `US:I:Express`, `US:CA:Business`) has the shield
   of its network in place of the neutral plate. The county roads of the United States keep the neutral plate.
-- Road shields have the artwork of OSM Americana, for 175 networks that it draws from artwork and their variants:
+- Road shields have the artwork of OSM Americana, for 205 networks that it draws from artwork and their variants:
   the spade of a California route, the keystone of Pennsylvania, the maple leaf of the Trans-Canada Highway, the logo
   of the New Jersey Turnpike. The artwork is not in the style: each file is an image of the style by its URL
-  (`https://styles.map-jr.org/1/shields/<name>.svg`, 194 files), which the map requests when a road in view has its
+  (`https://styles.map-jr.org/1/shields/<name>.svg`, 196 files), which the map requests when a road in view has its
   network. The image is the artwork, with the plate of the network after it in a `coalesce`, until the artwork has
   loaded and when it does not load. This needs a Map Jr. GL with the fix of
   [map-jr/map-jr-gl#2827](https://github.com/map-jr/map-jr-gl/issues/2827): Map Jr. GL to 0.11.0 draws the plates, as

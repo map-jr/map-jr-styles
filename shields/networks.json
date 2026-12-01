@@ -168,6 +168,7 @@
 },
 "artwork": [
   {"images":["cn_expressway_2-ffcd00-006747.o0_2","cn_expressway_3-ffcd00-006747.o0_2","cn_expressway_4-ffcd00-006747.o0_2"],"text":"#ffffff","networks":["CN:AH:expressway","CN:BJ:expressway","CN:CQ:expressway","CN:FJ:expressway","CN:GD:expressway","CN:GS:expressway","CN:GX:expressway","CN:GZ:expressway","CN:HA:expressway","CN:HB:expressway","CN:HE:expressway","CN:HI:expressway","CN:HL:expressway","CN:HN:expressway","CN:JL:expressway","CN:JS:expressway","CN:JX:expressway","CN:LN:expressway","CN:NM:expressway","CN:NX:expressway","CN:QH:expressway","CN:SC:expressway","CN:SD:expressway","CN:SH:expressway","CN:SN:expressway","CN:SX:expressway","CN:TJ:expressway","CN:XJ:expressway","CN:XZ:expressway","CN:YN:expressway","CN:ZJ:expressway"]},
+  {"images":["escutcheon_crossbar_2","escutcheon_crossbar_3"],"text":"#000000","networks":["MX:AGS","MX:BC","MX:BCS","MX:CAMP","MX:CHIH","MX:CHIS","MX:COAH","MX:COL","MX:DGO","MX:GRO","MX:GTO","MX:HGO","MX:JAL","MX:MICH","MX:MOR","MX:NAY","MX:NL","MX:OAX","MX:PUE","MX:QRO","MX:QROO","MX:SIN","MX:SLP","MX:SON","MX:TAB","MX:TAM","MX:TLAX","MX:VER","MX:YUC","MX:ZAC"]},
   {"images":["us_interstate_business_2","us_interstate_business_3"],"text":"#ffffff","networks":["US:I:Business:Loop","US:I:Business:Spur","US:I:Downtown:Loop","US:I:Downtown:Spur"]},
   {"images":["arab_mashreq_2.o0_-1","arab_mashreq_3.o0_-1","arab_mashreq_4.o0_-1"],"text":"#003f87","networks":["Arab Mashreq International Road Network","OM:N-road"]},
   {"images":["badge_2","badge_3"],"text":"#000000","networks":["CA:NS:T","US:US"]},
