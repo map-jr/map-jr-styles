@@ -129,7 +129,7 @@ function terrain(style, {maplibre}) {
     // The names of ranges, deserts and other regions, in a light italic and a soft brown, as an atlas has them (and
     // unlike the names of states), as the lowest labels: they tell what the land is, and give way to the names of places.
     regions(style, {before: 'road_one_way_arrow', font: ['system-ui Italic', 'Segoe UI Italic', 'Roboto Italic', 'sans-serif'],
-        color: scheme('rgba(226, 210, 188, 0.8)', 'rgba(126, 96, 66, 0.8)'), halo: scheme('rgba(34, 48, 58, 0.55)', 'rgba(255, 250, 248, 0.7)')});
+        color: scheme('rgba(232, 218, 198, 0.88)', 'rgba(108, 80, 52, 0.9)'), halo: scheme('rgba(30, 44, 52, 0.62)', 'rgba(255, 251, 248, 0.92)')});
     // Contour lines, below the water and the roads, in the brown of the peaks; their labels below every other label.
     contours(style, {dem: 'terrarium', below: 'waterway_tunnel', labels: 'road_one_way_arrow',
         color: {minor: scheme('rgba(206, 228, 214, 0.16)', 'rgba(140, 104, 66, 0.2)'), major: scheme('rgba(206, 228, 214, 0.3)', 'rgba(140, 104, 66, 0.36)')},

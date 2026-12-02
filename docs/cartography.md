@@ -45,7 +45,7 @@ the change and pass it to `--after`: `node test/compare.mjs --before dist/styles
   a grey-blue and not a white glare, water is blue. Every color has a dark value (`pnpm run audit`).
 - **Every label reads**: a contrast of at least 3:1 with its halo, or with the land when it has none. That holds for
   quiet labels too: the names of regions are kept quiet by a light, small italic, not by a faint color (at 2.4:1 they
-  were too faint to read).
+  were too faint to read), and a soft halo (1.6 px, blurred) sets them apart from the relief and the borders.
 - **The lowest labels yield.** Contour labels and region names are the lowest symbol layers, so that the names of
   places, roads and peaks win where they meet.
 
