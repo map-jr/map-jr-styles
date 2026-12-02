@@ -126,10 +126,10 @@ function terrain(style, {maplibre}) {
     if (maplibre) return;
     // The depth of the sea.
     bathymetry(style, {above: 'water', light: DEPTHS.light, dark: DEPTHS.dark});
-    // The names of ranges, deserts and other regions, in a light italic and a faint brown, as an atlas has them (and
+    // The names of ranges, deserts and other regions, in a light italic and a soft brown, as an atlas has them (and
     // unlike the names of states), as the lowest labels: they tell what the land is, and give way to the names of places.
     regions(style, {before: 'road_one_way_arrow', font: ['system-ui Italic', 'Segoe UI Italic', 'Roboto Italic', 'sans-serif'],
-        color: scheme('rgba(222, 206, 184, 0.6)', 'rgba(138, 108, 78, 0.62)'), halo: scheme('rgba(34, 48, 58, 0.35)', 'rgba(255, 250, 248, 0.5)')});
+        color: scheme('rgba(226, 210, 188, 0.8)', 'rgba(126, 96, 66, 0.8)'), halo: scheme('rgba(34, 48, 58, 0.55)', 'rgba(255, 250, 248, 0.7)')});
     // Contour lines, below the water and the roads, in the brown of the peaks; their labels below every other label.
     contours(style, {dem: 'terrarium', below: 'waterway_tunnel', labels: 'road_one_way_arrow',
         color: {minor: scheme('rgba(206, 228, 214, 0.16)', 'rgba(140, 104, 66, 0.2)'), major: scheme('rgba(206, 228, 214, 0.3)', 'rgba(140, 104, 66, 0.36)')},

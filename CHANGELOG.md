@@ -16,7 +16,7 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
 - The depth of the sea: bands of blue that grow darker from 200 to 10,000 m (`water_depth`), from the bathymetry of
   Natural Earth, until zoom 9.
 - The names of mountain ranges, deserts, plateaus, plains and basins, as an atlas has them (`region_label`): the Andes,
-  the Amazon Basin, the Atacama Desert, the Alps, in small, light, spaced italic capitals in a faint brown, from zoom 2
+  the Amazon Basin, the Atacama Desert, the Alps, in small, light, spaced italic capitals in a soft brown, from zoom 2
   to 9, below every other label.
   They are the regions of Natural Earth, 482 names in 25 languages, which follow the global state `language`.
 - Both come from a PMTiles archive at `https://styles.map-jr.org/data/natural-earth-physical-5.1.2.pmtiles`

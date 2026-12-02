@@ -39,13 +39,13 @@ the change and pass it to `--after`: `node test/compare.mjs --before dist/styles
   a faint neutral grey; the sea darkens with depth. Greens stay vivid (those of OSM Liberty): calmer sage greens were
   tried and turned down, as they made the map dull, and warm beiges for towns and buildings made the ground yellow.
 - **Water is named in italics**, in a deep blue of the water; oceans larger and spaced. Physical regions are in
-  small, light, spaced italic capitals in a faint brown, as an atlas names them. Places are upright. States and
+  small, light, spaced italic capitals in a soft brown, as an atlas names them. Places are upright. States and
   neighbourhoods are spaced capitals, upright, in a muted red.
 - **Dark is the same map under moonlight**, not an inverted one: the green base land of the dark branch stays, snow is
   a grey-blue and not a white glare, water is blue. Every color has a dark value (`pnpm run audit`).
-- **Every label reads**: a contrast of at least 3:1 with its halo, or with the land when it has none. The one
-  exception is the names of regions, which are faint on purpose (about 2.4:1): they tell what the land is and do not
-  compete with the names of places. `pnpm run audit` lists them; that is expected.
+- **Every label reads**: a contrast of at least 3:1 with its halo, or with the land when it has none. That holds for
+  quiet labels too: the names of regions are kept quiet by a light, small italic, not by a faint color (at 2.4:1 they
+  were too faint to read).
 - **The lowest labels yield.** Contour labels and region names are the lowest symbol layers, so that the names of
   places, roads and peaks win where they meet.
 
