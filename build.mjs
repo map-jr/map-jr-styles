@@ -31,9 +31,9 @@ for (const file of readdirSync('styles').filter(f => f.endsWith('.mjs') && !['sh
         // styles are the ones of OpenFreeMap, which MapLibre reads already.)
         if (style.state?.['color-scheme'] === undefined) continue;
         // (Built again without the images that a style loads from URLs, which a sprite cannot have: the artwork of
-        // the road shields. MapLibre GL JS has their plates.)
+        // the road shields. MapLibre GL JS has their plates. And without what it reads only with a plugin.)
         const plain = JSON.parse(readFileSync(source, 'utf8'));
-        build(plain, icons, {artwork: false});
+        build(plain, icons, {artwork: false, maplibre: true});
         const m = maplibre(plain, SPRITE, sprite);
         out[`maplibre/${name}.json`] = JSON.stringify(m, null, 2) + '\n';
         out[`maplibre/${name}.min.json`] = JSON.stringify(m);

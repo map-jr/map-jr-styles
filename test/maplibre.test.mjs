@@ -26,11 +26,13 @@ test('a MapLibre style is valid, and has nothing of map-jr-gl', () => {
         assert.equal(style.sprite, 'https://styles.map-jr.org/1/maplibre/sprite', n);
         assert.match(style.glyphs, /^https:\/\/tiles\.openfreemap\.org\/fonts\//, n);
         assert.doesNotMatch(text, /map-jr:|"params"|system-ui/, n);
-        // (The rest is the style of map-jr-gl: the same layers, sources and state.)
-        const own = read(`styles/${n}.min.json`);
-        assert.deepEqual(style.layers.map(l => l.id), own.layers.map(l => l.id), n);
-        assert.deepEqual(style.state, own.state, n);
-        assert.deepEqual(style.sources, own.sources, n);
+        // (The rest is the style of map-jr-gl: the same layers, sources and state, but for what MapLibre GL JS reads
+        // only with a plugin: the contour lines, and the depth of the sea, which is a PMTiles archive.)
+        const own = read(`styles/${n}.min.json`), plugin = k => own.sources[k].type === 'contour' || /^pmtiles:/.test(own.sources[k].url ?? '');
+        assert.deepEqual(style.layers.map(l => l.id), own.layers.filter(l => !plugin(l.source ?? 'openmaptiles')).map(l => l.id), n);
+        const {contours, ...state} = own.state;
+        assert.deepEqual(style.state, state, n);
+        assert.deepEqual(style.sources, Object.fromEntries(Object.entries(own.sources).filter(([k]) => !plugin(k))), n);
     }
 });
 

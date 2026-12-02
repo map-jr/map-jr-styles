@@ -4,6 +4,52 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.5.0 (unreleased)
+
+Elevation and Elevation · zero, after an audit at about 60 places of each kind and zoom
+([docs/cartography.md](docs/cartography.md)):
+
+- Contour lines, from zoom 11: every 200 ft, then 100, 50 and 20 ft closer in, with a label on every fifth line, in
+  the unit of `elevation-unit` (every 50, 25, 20 and 10 m). Map Jr. GL makes them in the browser from the elevation
+  tiles (`contour_ft`, `contour_m` and their labels). The new global state `contours` (true by default) switches them
+  off, and `relief` switches them off with the hillshade. Not in Elevation · zero, nor in the MapLibre styles.
+- The depth of the sea: bands of blue that grow darker from 200 to 10,000 m (`water_depth`), from the bathymetry of
+  Natural Earth, until zoom 9.
+- The names of mountain ranges, deserts, plateaus, plains and basins, as an atlas has them (`region_label`): the Andes,
+  the Amazon Basin, the Atacama Desert, the Alps, in spaced italic capitals in the brown of the land, from zoom 2 to 9.
+  They are the regions of Natural Earth, 482 names in 25 languages, which follow the global state `language`.
+- Both come from a PMTiles archive at `https://styles.map-jr.org/data/natural-earth-physical-5.1.2.pmtiles`
+  (`data/`, built by `pnpm run update-physical`). Not in the MapLibre styles.
+- Roads have an order that reads without their shields: motorways are amber with a darker casing, trunk roads a paler
+  amber, primary roads white with a casing from zoom 10, and secondary roads turn white from zoom 12. Below zoom 10 a
+  road is one line darker than the land. The dark scheme has amber motorways too.
+- Built-up land has a faint tint from zoom 8 (`landuse_urban`): homes, shops and offices, industry. A city reads as a
+  city before its streets.
+- Glaciers are blue-white on the light map, where they were the color of the land, and the grey-blue of snow under the
+  moon in the dark, where they were a glare of white. Bare rock and scree (`landcover_rock`) and wetland
+  (`landcover_wetland`) have colors of their own.
+- Calmer greens on the light map: wood is a sage green, darker than grass and parks, in place of the lime of OSM
+  Liberty. A park has no outline below zoom 8.
+- Buildings are footprints that are seen against the land to zoom 16 (`building` to the last zoom), then 3D from 15.5
+  to 16.5, with shading on their walls: the walls of tall buildings no longer cover the streets of a map that is not
+  tilted.
+- Rivers are drawn from zoom 8, and wider. The names of water are in italics, in a deep blue, and the names of the
+  oceans are larger and spaced.
+- The names of stations and airports in the light scheme are a darker blue (`#2b72d4`): their contrast with their halo
+  was 2.9:1.
+- A country of a lower rank is named in the type of the others, not in the italics of water.
+- 3D terrain has a sky and fog in both schemes.
+
+For work on the styles:
+
+- `demo/index.html` (`pnpm run demo`): two styles side by side or under a swipe, with each global state, 3D terrain,
+  the globe, the places of the catalog, and what is under a click. A pushed branch can be shown at
+  `https://raw.githack.com/map-jr/map-jr-styles/<branch>/demo/index.html`.
+- `test/catalog.json`: about 60 places with zooms and tags for their kind, and `pnpm run compare`, which draws a style
+  before and after a change at them, as a report with a slider and the pixels that changed.
+- `pnpm run audit`: the contrast of the labels, the colors that are the same in both schemes, and the layers of each
+  zoom.
+
 ## 1.4.0 (2026-12-01)
 
 - The artwork of 39 road shields is drawn at its size: the national highways of India, the Trans-Canada Highway, the

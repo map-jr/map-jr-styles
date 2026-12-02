@@ -34,10 +34,10 @@ test('a light color goes to the source, and its dark pair moves with it', () => 
 });
 
 test('a dark color goes to the palette of the module', () => {
-    const r = apply(s => { layer(s, 'park').paint['fill-outline-color'][2] = '#123456'; });
+    const r = apply(s => { layer(s, 'landuse_cemetery').paint['fill-color'][2] = '#123456'; });
     assert.equal(r.run.status, 0, r.out);
     assert.deepEqual(r.dist, r.saved);
-    assert.match(r.module, /'#203b35\|rgba\(95, 208, 100, 1\)':'#123456'/);
+    assert.match(r.module, /'#203b35\|rgba\(206, 235, 173, 1\)':'#123456'/);
 });
 
 test('a filter goes to the source', () => {
@@ -47,13 +47,14 @@ test('a filter goes to the source', () => {
 });
 
 test('a new layer goes to the source, after the layer before it', () => {
-    const r = apply(s => s.layers.splice(s.layers.findIndex(l => l.id === 'water') + 1, 0, {id: 'water_edge', type: 'line', source: 'openmaptiles', 'source-layer': 'water', paint: {'line-color': '#4a80b0', 'line-width': 0.5}}));
+    // (After a layer of the source that no module puts a layer after: the module puts the depth of the sea after the water.)
+    const r = apply(s => s.layers.splice(s.layers.findIndex(l => l.id === 'landcover_sand') + 1, 0, {id: 'water_edge', type: 'line', source: 'openmaptiles', 'source-layer': 'water', paint: {'line-color': '#4a80b0', 'line-width': 0.5}}));
     assert.equal(r.run.status, 0, r.out);
     // (The build gives the new layer its changes for the server render.)
     layer(r.saved, 'water_edge').metadata = {'map-jr:ssr': {hidden: true}};
     assert.deepEqual(r.dist, r.saved);
     const ids = r.source.layers.map(l => l.id);
-    assert.equal(ids[ids.indexOf('water') + 1], 'water_edge');
+    assert.equal(ids[ids.indexOf('landcover_sand') + 1], 'water_edge');
 });
 
 test('a value that the module makes is listed, and nothing is written for it', () => {

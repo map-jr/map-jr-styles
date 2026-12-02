@@ -1,0 +1,146 @@
+# The cartography of Elevation
+
+The audit of the style Elevation (and Elevation · zero, which shares its build), the rules of its design, what is
+left to do, and what Map Jr. GL and new data could add. It is written for the next person, or session, that works on
+the look of the map: read it before a change, and add to it after one.
+
+The aim is a map that holds its own beside Apple Maps and Google Maps at every zoom and in every kind of place, with
+the data that it has: the OpenMapTiles schema of OpenFreeMap, the elevation tiles of Mapterhorn, Natural Earth, and
+what Map Jr. GL can draw.
+
+## How to work on the look
+
+1. **See it.** `pnpm run demo` (see the README) shows the built style beside the release, side by side or under a
+   swipe, in both schemes, with each global state, 3D terrain and the globe. A click shows the layers under it.
+2. **Change it** in Maputnik and `pnpm run apply-edit`, or in `styles/src/elevation.json` and the dark `PAIRS` of
+   `styles/elevation.mjs`. A light color belongs in the source, its dark color in `PAIRS`; a layer that needs a source
+   of its own is made in `lib/terrain.mjs`. A quick way to try a palette is to edit `dist/styles/elevation.json` in a
+   script, save it, and give it to `apply-edit`, which writes it to the sources and checks that the build gives it.
+3. **Judge it at every kind of place.** `pnpm run compare` draws the last commit and the change at the places of
+   `test/catalog.json`, in light and dark, and its report puts the views that changed most first. Look at the ones you
+   did not mean to change, too. A tag draws a kind of place: `pnpm run compare glacier desert ocean`.
+4. **Check what the eye misses.** `pnpm run audit` lists labels with a contrast below 3:1 and colors that are the same
+   in both schemes. Run it on each style; it found the transit labels below.
+5. **Write it down**: the changelog, and this file.
+
+To try an idea that is not a palette (another hillshade method, a new layer), write a copy of the built style with
+the change and pass it to `--after`: `node test/compare.mjs --before dist/styles/elevation.json --after variant.json alps`.
+
+## Rules
+
+- **The relief first.** It is a terrain map: the hillshade, the contour lines, glaciers, rock and the depth of the sea
+  carry it. Everything else is quieter than the ground in the mountains, and roads do not hide it.
+- **One hierarchy for roads, readable without shields.** Motorways amber, trunk roads pale amber, primary roads white
+  with a casing, the rest white. Below zoom 10 a road is a single line darker than the land. In dark, motorways keep
+  their amber, and the rest are greys that grow lighter with the class.
+- **Colors of the ground as it is.** Wood is darker than grass and parks; glaciers are blue-white; rock is a warm grey;
+  wetland a teal green; built-up land a faint warm tint; the sea darkens with depth. Greens are sage, not lime.
+- **Water is named in italics**, in a deep blue of the water; oceans larger and spaced. Physical regions are in spaced
+  italic capitals in the brown of the land, as an atlas names them. Places are upright. States and neighbourhoods are
+  spaced capitals, upright, in a muted red.
+- **Dark is the same map under moonlight**, not an inverted one: the green base land of the dark branch stays, snow is
+  a grey-blue and not a white glare, water is blue. Every color has a dark value (`pnpm run audit`).
+- **Every label reads**: a contrast of at least 3:1 with its halo, or with the land when it has none.
+- **The lowest labels yield.** Contour labels and region names are the lowest symbol layers, so that the names of
+  places, roads and peaks win where they meet.
+
+## The audit
+
+The baseline is release 1.4.0, drawn at the places of `test/catalog.json`. Each finding has what was done in 1.5.0,
+or that it is open.
+
+### World and continents (zoom 1 to 5)
+
+| Finding | Status |
+|---|---|
+| The sea was one flat blue, where Apple and Google show its depth. | Done: `water_depth`, the bathymetry of Natural Earth. |
+| No names of mountain ranges, deserts or basins: at zoom 3 the Andes, the Sahara and the Amazon had no name. | Done: `region_label`, the regions of Natural Earth. |
+| Countries of rank 3 and lower were in italics, the type of water. | Done: upright, as the others. |
+| Regions of each country (the voivodeships of Poland, the regions of France) fill Europe at zoom 4, as densely as the states of the US. | Open: the `state` layer could take only a rank of 1 or 2 below zoom 5. |
+| The shaded relief of Natural Earth and the hillshade of the elevation tiles are drawn together to zoom 6, and the hillshade is grainy at zoom 3 to 5. | Open: a lower `hillshade-exaggeration` below zoom 6, or the hillshade from zoom 5. |
+| The tiles of the shaded relief of OpenFreeMap have a column of transparent pixels at 180° at zooms 0, 1, 3 and 5. | Open: `ne2sr.pmtiles` of [map-jr/natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles) has none (below). |
+| The ocean names of OpenMapTiles are few and placed late. | Open: the marine areas of Natural Earth (below). |
+
+### Mountains, glaciers, deserts (zoom 6 to 14)
+
+| Finding | Status |
+|---|---|
+| No contour lines: the slope of a mountain was only its shading. | Done: `contour_ft` and `contour_m` from zoom 11, in the unit of `elevation-unit`, with labels from zoom 12. |
+| Glaciers were the color of the land on the light map (Vatnajökull, Mont Blanc) and a white glare in the dark. | Done: blue-white, and grey-blue in dark. |
+| Bare rock and scree above the tree line had no color; nor had wetland. | Done: `landcover_rock`, `landcover_wetland`. |
+| Lime greens of OSM Liberty. | Done: sage greens, wood darker than grass. |
+| 3D terrain had no sky. | Done: a sky and fog in both schemes. |
+| A desert is the color of the land (the Sahara at zoom 5.5 is white): OpenMapTiles has sand only where OSM maps it. | Open: a hypsometric or land-cover tint at low zooms (below). |
+| `hillshade-method` `multidirectional` was tried (four lights at 30°): softer, but the Alps lose their depth. | Kept `standard`. |
+| Contour lines in flat cities by the sea (London, Venice) are faint lines that follow the coast. | Partly: the 0 line has no label. Open: a contour option of Map Jr. GL (below). |
+| Low "peaks" in flat land get the orange of the highest peaks: the rank of OpenMapTiles is by tile, so "Sandy Mound (3 ft)" in the Everglades is a rank 1 peak. | Open: the style of rank 1 only for a peak above some height, or of a prominence (not in the tiles). |
+| A pass in a city ("Col de la Chapelle", Paris) has the sign of a mountain pass. | Open: passes below some height from zoom 13. |
+
+### Cities and roads (zoom 9 to 17)
+
+| Finding | Status |
+|---|---|
+| Roads had no hierarchy: motorways, trunk and primary roads were greys of one tone; Houston's freeways read as streets. | Done: amber motorways, pale amber trunk roads, white primary roads with a casing. |
+| A city did not read as a city before its streets (Paris at zoom 10 was the color of the land). | Done: `landuse_urban`. |
+| The walls of tall buildings covered the streets of a map that was not tilted (Manhattan, Shibuya at zoom 15 to 17). | Done: footprints to zoom 16, then 3D, with shading on the walls. |
+| Buildings were the color of the land on the light map. | Done: a warmer, darker footprint. |
+| The names of stations and airports had a contrast of 2.9:1 with their halo. | Done: `#2b72d4`. |
+| Rivers were drawn from zoom 11. | Done: from zoom 8, wider. |
+| Minor roads in dark are a little darker than the buildings at zoom 17. | Open. |
+| 3D buildings show only when the map is tilted in Apple Maps. | Open: needs `["pitch"]` in paint expressions (below). |
+
+### Elevation · radar
+
+`pnpm run audit elevation-radar` finds `label_road` with the same halo in both schemes. Open.
+
+## What Map Jr. GL could add
+
+Each would let a style do what it cannot now. Proposals to file at
+[map-jr/map-jr-gl](https://github.com/map-jr/map-jr-gl/issues), with this file as the reason.
+
+1. **`["pitch"]` in paint and layout expressions.** Apple shows 3D buildings and hides the walls of tall buildings
+   when the map is not tilted; a style could fade `fill-extrusion-opacity` with the pitch, and keep footprints flat
+   looking down. It would also let contour labels and region names give way on a tilted map.
+2. **One contour source for both units.** `multiplier` and `thresholds` as expressions of the global state, or a
+   source that gives `ele` in feet and in metres, so that a style does not need two sources and two sets of layers.
+3. **Contour lines that leave out flat ground**: an option such as `minRelief` (no lines in a tile, or a cell, whose
+   heights vary by less than that), or a property of each line with the relief around it, so that a style can fade
+   them in flat cities by the sea, where they follow the coast and the rivers.
+4. **Hillshade at low zooms without grain**: a `hillshade-blur`, or a resampling of the elevation tiles one zoom lower
+   below a zoom, as the source option `overzoom` of a contour source does.
+5. **Hillshade and color relief in the server renderer.** The placeholder of an elevation style has no relief now (the
+   layers are `hidden`); a coarse hillshade from a low zoom would make the first view look like the map.
+6. **A swipe and a side-by-side control** in `@map-jr/map-jr-gl/controls`: two maps that follow each other, as
+   `demo/index.html` does with `onViewChange` and `patch`. Useful to any style author and any app that compares.
+7. **A record of the labels that were not placed**, by layer, in the `stats` event or a query, so that a script can
+   count what each zoom drops and a review can see where a layer crowds out another (collision boxes are a decision
+   not to draw, which this would not need).
+8. **Text along a curve of a region** (`symbol-placement` along the axis of a polygon), so that the name of a range
+   follows its spine, as an atlas sets it. A point now has to stand for the Rocky Mountains.
+
+## New data
+
+What the tiles of OpenFreeMap cannot give, from sources that are free and can be put in the bucket of
+`styles.map-jr.org` (the folder `/data/`, which `scripts/publish.mjs` uploads from `data/`), or that are fast and free
+to load from where they are.
+
+| Data | What it gives | How | Status |
+|---|---|---|---|
+| Natural Earth bathymetry, 1:10m | The depth of the sea in bands | `scripts/physical-pmtiles.mjs`, 5 MB with the regions | Done |
+| Natural Earth regions, 1:10m | Names of ranges, deserts, plateaus, basins in 25 languages | The same archive | Done |
+| `ne2sr.pmtiles` of [map-jr/natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles) (release v1.0.0, 19 MB) | The shaded relief without the seam at 180°, at 512 pixels | Upload it to `/data/` and set the URL of `natural_earth_shaded_relief` to `pmtiles://`. As 19 MB is large for git, `publish.mjs` could download the files of a list of releases (with their SHA-256) in place of `data/`. That repository is also the better home for the build of the physical archive, which is Natural Earth too. | Proposed |
+| Natural Earth marine areas, 1:10m | The names of seas, gulfs, bays and straits at low zooms, where OpenMapTiles has few | A layer of the physical archive, with the label points made as for the regions; the style shows them where `water_name` has none (by class, or below zoom 6) | Proposed |
+| Natural Earth glaciated areas and ice shelves, 1:10m | Glaciers at zoom 0 to 6, where the land cover of OpenMapTiles has few | A layer of the physical archive | Proposed |
+| GEBCO grid (public domain, with credit) as Terrarium tiles | A seafloor with relief, smooth depth with `color-relief` and hillshade under the sea, as Apple Maps has | A raster-dem archive of zoom 0 to 7 (some hundreds of MB), built in natural-earth-tiles, read with `pmtiles://` | Proposed |
+| A hypsometric tint from the elevation tiles (`color-relief`) | Deserts and high plateaus with a color at low zooms; the full color terrain of the README | No new data: a `color-relief` layer at zoom 0 to 8 with low opacity. It needs a careful palette, since height is not dryness (the Sahara is low) | To try |
+
+## Notes for the next session
+
+- `test/catalog.json` is the list of places to judge the style by. Add a place when a finding comes from one that is
+  not there, with a note of what to look at.
+- The views of `test/views.json` are for `pnpm run preview`, which draws both schemes side by side; `compare` and the
+  catalog are newer and faster (they wait for the map to be idle).
+- The software WebGL of the container draws 3D terrain slowly: a view at a pitch can need `TIMEOUT=90000`.
+- tippecanoe 2.49 leaves out most points of a layer whose features have a `minzoom` of tippecanoe, and its label
+  points of polygons are made after simplification: `scripts/physical-pmtiles.mjs` makes its own points and gives
+  each feature every zoom.

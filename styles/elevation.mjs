@@ -3,6 +3,7 @@
 // Natural Earth at low zooms, which is an image source.
 import {useIcons, useShields, retune, scheme, peaks, relief, layer, names, ssr} from '../lib/style.mjs';
 import {usePoi, usePeakIcons} from '../lib/poi.mjs';
+import {contours, bathymetry, regions} from '../lib/terrain.mjs';
 import {ICON_DARK, PLATE, SHIELDS} from './shared.mjs';
 import {ICONS, CATEGORIES, SHAPES, NAMED, HIDDEN, PEAKS} from './poi.mjs';
 
@@ -13,25 +14,15 @@ export const PAIRS = {
     
     '#18252d|rgba(255, 250, 248, 1)':'#3b5247',
     '#0b2638|rgba(153, 213, 255, 1)':'#3d74a3',
-    '#80b7d1|#5d60be':'#c2c9ff',
-    '#203b35|rgba(148, 228, 93, 1)':'#4fb35a','#203b35|rgba(143, 221, 90, 1)':'#5cbd66',
-    '#203b35|rgba(212, 240, 183, 1)':'#4fa468','#203b35|rgba(95, 208, 100, 1)':'#6cc884',
     '#203b35|rgba(206, 235, 173, 1)':'#4f9068',
     '#413e32|rgba(239, 230, 179, 0.4)':'rgba(226, 208, 132, 0.16)',
     '#46323e|rgba(246, 197, 227, 0.2)':'rgba(234, 150, 200, 0.13)',
     '#494338|rgba(247, 239, 195, 0.3)':'rgba(232, 214, 150, 0.18)',
     '#536570|rgba(229, 228, 224, 1)':'#3e4d57','#536570|#f0ede9':'#5a6a74',
-    '#3c4a54|rgba(242, 239, 232, 1)':'#465661','#3c4a54|rgba(228, 221, 206, 1)':'#4d5d68',
-    '#3c4a54|hsl(35, 6%, 79%)':'#586873','#3c4a54|hsla(35, 6%, 79%, 0.32)':'rgba(88, 104, 115, 0.32)',
-    '#c6a377|rgba(175, 175, 182, 1)':'#c2cacf','#c6a377|rgba(209, 209, 210, 1)':'#c2cacf',
-    '#c6a377|rgba(190, 190, 192, 1)':'#a9b4bb','#c6a377|rgba(197, 197, 201, 1)':'#aeb9bf',
-    '#c6a377|rgba(198, 198, 200, 1)':'#a3afb6','#c6a377|rgba(201, 201, 201, 1)':'#98a5ad',
-    '#657783|rgba(215, 215, 218, 1)':'#84949d','#657783|rgba(211, 211, 212, 1)':'#84949d','#657783|#fff4c6':'#7a8a94',
     '#657783|rgba(153, 153, 153, 1)':'#909ea7','#657783|rgba(209, 209, 210, 1)':'#84949d','#657783|#fea':'#909ea7',
     '#657783|#fff':'#66767f','#657783|hsl(0, 0%, 100%)':'#72818b',
     '#617c87|#fff':'#5c6b75','#617c87|#cfcdca':'#27343c',
     '#657783|#bbb':'#7c8b95',
-    '#c0cdd0|#4898ff':'#8fc0ff',
     '#c0cdd0|rgba(161, 114, 114, 1)':'#e0b9b9',
     '#e4e9e9|rgba(144, 96, 96, 1)':'#dbb0b0','#e4e9e9|rgba(165, 121, 121, 1)':'#e0b9b9',
     '#e4e9e9|#633':'#e6c8c8',
@@ -39,14 +30,29 @@ export const PAIRS = {
     '#dfbe92|#666':'#c3ccd0','#dfbe92|rgba(165, 71, 8, 1)':'#f6b071',
     '#c0cdd0|#333':'#e1e8ea','#c0cdd0|#444':'#e1e8ea',
     '#070f19|hsl(39, 21%, 33%)':'#15231d',
+    '#203b35|rgb(206, 234, 186)':'#4fa468',
+    '#203b35|rgb(124, 192, 110)':'#4fb35a',
+    '#3c4a54|rgb(236, 230, 221)':'#465661',
+    '#3c4a54|rgba(205, 196, 183, 0.4)':'rgba(88, 104, 115, 0.32)',
+    '#3c4a54|rgb(214, 205, 192)':'#586873',
+    '#3c4a54|rgb(232, 225, 214)':'#4d5d68',
+    '#80b7d1|#2f6ea6':'#b9dcf5',
+    '#17232c|rgba(222, 241, 255, 0.7)':'rgba(29, 58, 86, 0.6)',
+    '#203b35|rgb(150, 206, 108)':'#5cbd66',
+    'rgb(178, 198, 204)|rgb(234, 244, 251)':'rgb(150, 170, 173)',
+    'rgb(132, 146, 140)|rgb(222, 217, 208)':'rgb(112, 114, 102)',
+    '#c0cdd0|#2b72d4':'#8fc0ff',
 };
 // Dark values that have no pair above.
 const OLD = {'#152029': '#27343c', '#17232c': '#22303a', '#82929c': '#9eabb3', '#e4e9e9': '#eef2f2'};
 
 const FURNITURE = ['bollard', 'gate', 'lift_gate', 'cycle_barrier', 'stile', 'sally_port', 'toll_booth', 'border_control', 'bicycle_parking', 'motorcycle_parking'];
 
-/** `artwork: false` leaves out the artwork of the road shields, which a style loads from URLs: for MapLibre GL JS. */
-function build(style, icons, {artwork = true} = {}) {
+/**
+ * `artwork: false` leaves out the artwork of the road shields, which a style loads from URLs, and `maplibre: true`
+ * what MapLibre GL JS cannot read without a plugin (the contour lines, and Natural Earth in a PMTiles archive).
+ */
+function build(style, icons, {artwork = true, maplibre = false} = {}) {
     // The POI class of a station is `railway`: the source style asks for `rail`, which the tiles never have.
     const transit = layer(style, 'poi_transit');
     transit.filter = ['all', ['in', 'class', 'bus', 'railway', 'airport']];
@@ -104,16 +110,42 @@ function build(style, icons, {artwork = true} = {}) {
     layer(style, 'aeroway_fill').paint['fill-color'][3] = 'rgba(222, 220, 213, 1)';
     for (const id of ['aeroway_runway', 'aeroway_taxiway']) layer(style, id).paint['line-color'][3] = '#d3d0c9';
 
+    terrain(style, {maplibre});
     useShields(style, 'road_shield', PLATE, {artwork: artwork ? SHIELDS : undefined});
     relief(style);
     ssr(style);
     delete style.name;
 }
 
+/**
+ * The relief that the source style cannot have, as it needs sources of its own: the depth of the sea, the names of
+ * mountain ranges and deserts, and contour lines. Not for MapLibre GL JS, which reads PMTiles and makes contour lines
+ * only with plugins.
+ */
+function terrain(style, {maplibre}) {
+    if (maplibre) return;
+    // The depth of the sea.
+    bathymetry(style, {above: 'water', light: DEPTHS.light, dark: DEPTHS.dark});
+    // The names of ranges, deserts and other regions, in the brown of the peaks and in italics, as an atlas has them
+    // (and unlike the names of states), as the lowest labels.
+    regions(style, {before: 'road_one_way_arrow', font: ['system-ui Semibold Italic', 'Segoe UI Semibold Italic', 'Roboto Medium Italic', 'sans-serif'],
+        color: scheme('rgba(222, 204, 178, 0.85)', 'rgba(132, 98, 64, 0.82)'), halo: scheme('rgba(34, 48, 58, 0.6)', 'rgba(255, 250, 248, 0.75)')});
+    // Contour lines, below the water and the roads, in the brown of the peaks; their labels below every other label.
+    contours(style, {dem: 'terrarium', below: 'waterway_tunnel', labels: 'road_one_way_arrow',
+        color: {minor: scheme('rgba(206, 228, 214, 0.16)', 'rgba(140, 104, 66, 0.2)'), major: scheme('rgba(206, 228, 214, 0.3)', 'rgba(140, 104, 66, 0.36)')},
+        label: scheme('rgba(214, 232, 220, 0.75)', 'rgba(128, 92, 58, 0.85)'), halo: scheme('rgba(59, 82, 71, 0.7)', 'rgba(255, 250, 248, 0.7)')});
+}
+/** The color of the sea by its depth in metres, on the water of the source (the shelf, to 200 m). */
+const DEPTHS = {
+    light: [[200, '#92d0f9'], [1000, '#8ac9f6'], [2000, '#84c3f3'], [4000, '#7bbbef'], [6000, '#72b2ea'], [10000, '#66a6e2']],
+    dark: [[200, '#396f9c'], [1000, '#356893'], [2000, '#31618b'], [4000, '#2d5a83'], [6000, '#29527a'], [10000, '#23486d']],
+};
+
 /** "Elevation · zero": the elevation tiles are removed, with their layers, `terrain` and the peaks. */
 function zero(style, icons, options) {
     build(style, icons, options);
-    const dem = Object.keys(style.sources).filter(k => style.sources[k].type === 'raster-dem');
+    // (And the contour sources, which read the elevation tiles.)
+    const dem = Object.keys(style.sources).filter(k => style.sources[k].type === 'raster-dem' || style.sources[k].type === 'contour');
     const gone = JSON.stringify(style.layers.filter(l => l.id.startsWith('poi_peak_')));
     style.layers = style.layers.filter(l => !dem.includes(l.source) && !l.id.startsWith('poi_peak_'));
     for (const k of dem) delete style.sources[k];
@@ -121,6 +153,7 @@ function zero(style, icons, options) {
     // (`elevation-unit` was for the labels of peaks only, and `relief` switches what this style does not have.)
     delete style.state['elevation-unit'];
     delete style.state.relief;
+    delete style.state.contours;
     // (Nor the images that only the peaks named.)
     const kept = JSON.stringify(style.layers), images = style.metadata['map-jr:images'];
     for (const k of Object.keys(images)) if (gone.includes(JSON.stringify(k)) && !kept.includes(JSON.stringify(k))) delete images[k];
