@@ -41,8 +41,8 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
 - The colors of the POI badges, after an audit of how far apart they are: shops are a teal, as far from the blue of
   transport as from the green of parks, in place of a mustard yellow that was near the orange of food; education is a
   sienna, worship a grey violet and services a slate, which were three greys of brown and blue that looked alike. Food
-  and parks keep their bright orange and green. A badge has a ring of a darker shade of its own color, which keeps it
-  apart from the light and the dark land, in place of a grey rim. The laptop of electronics is drawn at 85%, as it
+  and parks keep their bright orange and green. A badge has a ring of a darker shade of its own color (82% of it), which
+  keeps it apart from the light and the dark land, in place of a grey rim, and a brighter sheen at its top. The laptop of electronics is drawn at 85%, as it
   filled its badge more than the other glyphs.
 - Buildings are a lighter grey in dark, with a lighter edge, so that they stand out from the green land, and the
   tint of built-up land is fainter in dark, so that the ground under a town stays green.
