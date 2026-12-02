@@ -31,7 +31,8 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
   moon in the dark, where they were a glare of white. Bare rock and scree (`landcover_rock`) and wetland
   (`landcover_wetland`) have colors of their own.
 - A park has no outline below zoom 8, where the outlines of national forests made a mesh.
-- Buildings are grey footprints that are seen against the land to zoom 16 (`building` to the last zoom), then 3D from 15.5
+- Buildings fade in from zoom 13 to 14, where they appeared at once. They are grey footprints that are seen against
+  the land to zoom 16 (`building` to the last zoom), then 3D from 15.5
   to 16.5, with shading on their walls: the walls of tall buildings no longer cover the streets of a map that is not
   tilted.
 - Rail under the ground is a faint dashed line from zoom 13, with no ties, and only its main lines: the yards, sidings,
@@ -69,7 +70,7 @@ For work on the styles:
 
 - `demo/index.html` (`pnpm run demo`): two styles side by side or under a swipe, with each global state, 3D terrain,
   the globe, the places of the catalog, and what is under a click. A tap on the tag of a map lists its errors by
-  message, for a phone, which has no console. A pushed branch can be shown at
+  message, for a phone, which has no console, and the zoom of the view is shown on the map. A pushed branch can be shown at
   `https://raw.githack.com/map-jr/map-jr-styles/<branch>/demo/index.html`.
 - `test/catalog.json`: about 60 places with zooms and tags for their kind, and `pnpm run compare`, which draws a style
   before and after a change at them, as a report with a slider and the pixels that changed.

@@ -7049,6 +7049,19 @@
             "#6e7e88",
             "rgb(212, 209, 206)"
           ]
+        ],
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          1
         ]
       },
       "metadata": {

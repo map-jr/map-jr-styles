@@ -29,6 +29,7 @@ main{position:relative;min-height:0}.map{position:absolute;inset:0}.split .map.a
 .swipe .handle{display:block}.handle:before{content:"";position:absolute;left:11px;top:0;bottom:0;border-left:2px solid var(--accent)}
 .handle:after{content:"⇆";position:absolute;top:50%;left:0;width:24px;height:24px;margin-top:-12px;border-radius:12px;background:var(--accent);color:#fff;text-align:center;line-height:24px;font-size:13px}
 .tag{position:absolute;top:8px;z-index:4;padding:2px 8px;border-radius:10px;background:var(--panel);font-size:12px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+#zoom{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:4;padding:2px 10px;border-radius:10px;background:var(--panel);font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none}
 .tag.a{left:8px}.tag.b{right:8px}.only-a .map.b,.only-a .tag.b,.only-b .map.a,.only-b .tag.a{display:none}
 #inspect{position:absolute;left:8px;bottom:28px;z-index:6;max-width:min(420px,90%);max-height:45%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;display:none}
 #inspect table{border-collapse:collapse}#inspect td{padding:1px 6px 1px 0;vertical-align:top}#inspect code{font-size:11px}#note{font-size:12px;opacity:.75;max-width:40em}
@@ -49,7 +50,7 @@ main{position:relative;min-height:0}.map{position:absolute;inset:0}.split .map.a
   <span id="note"></span>
 </header>
 <main id="main"><div class="map a" id="map-a"></div><div class="map b" id="map-b"></div><div class="handle" id="handle"></div>
-<span class="tag a" id="tag-a"></span><span class="tag b" id="tag-b"></span><div id="inspect"></div></main>
+<span id="zoom"></span><span class="tag a" id="tag-a"></span><span class="tag b" id="tag-b"></span><div id="inspect"></div></main>
 <script type="module">
 {
 const q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
@@ -79,11 +80,13 @@ const maps = {};
 const describe = k => ({
   style: url(set[k]), colorScheme: set.scheme, globalState: globalState(), terrain: terrain(), transformRequest,
   projection: {type: set.globe ? 'globe' : 'mercator'}, initialView: view, controls: k === 'b' || set.mode === 'a' ? [navigation({visualizePitch: true}), scale()] : [],
-  onViewChange: v => { view = v; const other = maps[k === 'a' ? 'b' : 'a']; other?.patch({view: v}); hash(); },
+  onViewChange: v => { view = v; showZoom(); const other = maps[k === 'a' ? 'b' : 'a']; other?.patch({view: v}); hash(); },
   onClick: e => inspect(k, e), onError: e => { errors[k]++; const m = String(e?.message ?? e).replace(/\d+\/\d+\/\d+/g, 'z/x/y'); messages[k].set(m, (messages[k].get(m) ?? 0) + 1); console.warn(k, e); tag(); },
 });
 for (const k of ['a', 'b']) maps[k] = createMap($('map-' + k), describe(k));
 
+// (The zoom of the view, in the middle at the bottom of the map.)
+const showZoom = () => { $('zoom').textContent = `z ${view.zoom.toFixed(1)}${view.pitch >= 1 ? ` · pitch ${Math.round(view.pitch)}°` : ''}`; };
 const tag = () => { for (const k of ['a', 'b']) $('tag-' + k).textContent = `${k.toUpperCase()}: ${set[k]}${errors[k] ? ` · ${errors[k]} errors (tap)` : ''}`; };
 const hash = () => { const [lng, lat] = view.center; history.replaceState(null, '', `${location.pathname}?${params()}#${view.zoom.toFixed(2)}/${lat.toFixed(5)}/${lng.toFixed(5)}/${Math.round(view.bearing ?? 0)}/${Math.round(view.pitch ?? 0)}`); };
 const params = () => { const p = new URLSearchParams({a: set.a, b: set.b, mode: set.mode, scheme: set.scheme}); if (Object.keys(set.state).length) p.set('state', JSON.stringify(set.state)); if (+set.terrain) p.set('terrain', set.terrain); if (set.globe) p.set('globe', '1'); if (gl !== '0.12.0') p.set('gl', gl); if (set.data !== 'local') p.set('data', set.data); return p; };
@@ -136,6 +139,7 @@ async function inspect(k, e) {
   box.style.display = 'block'; $('close').onclick = () => { box.style.display = 'none'; };
 }
 apply();
+showZoom();
 window.maps = maps;
 }
 </script></body></html>
