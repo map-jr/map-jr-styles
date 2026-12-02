@@ -6,6 +6,8 @@
 //   - the colors that are the same in light and dark, which are often a dark branch that was forgotten (the glaciers
 //     of the light map were white in the dark one)
 //   - a zoom ladder: for each zoom, the layers that draw, by source layer, so that a gap or a pile-up shows
+//   - the colors of the categories of POI badges (styles/poi.mjs): the contrast of the white glyph on each, and the
+//     nearest other category (a distance in OKLab, where below about 0.08 two categories look alike)
 // Data-driven values are read for a feature with no properties: the default arm of each `match`.
 import {readFileSync} from 'node:fs';
 import {Color, latest} from '@maplibre/maplibre-gl-style-spec';
@@ -104,4 +106,19 @@ console.log(out.unchanged.length ? out.unchanged.map(u => `- \`${u}\``).join('\n
 for (const scheme of SCHEMES) {
     console.log(`\n## Layers that draw, by zoom (${scheme})\n`);
     for (const [z, list] of Object.entries(out.ladder[scheme])) console.log(`- z${z}: ${list}`);
+}
+
+// The colors of the POI badges: a white glyph on each, the same in both schemes.
+const {CATEGORIES} = await import('../styles/poi.mjs');
+const channels = h => h.match(/[0-9a-f]{2}/gi).map(x => parseInt(x, 16) / 255), lin = c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+const oklab = h => { const [r, g, b] = channels(h).map(lin), l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b),
+    m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s]; };
+const apart = (a, b) => Math.hypot(...oklab(a).map((v, i) => v - oklab(b)[i]));
+if (!args.includes('--json')) {
+    console.log('\n## The colors of the POI badges\n\nA white glyph needs about 3:1; two categories nearer than about 0.08 look alike.\n');
+    for (const [name, c] of Object.entries(CATEGORIES)) {
+        const [near, d] = Object.entries(CATEGORIES).filter(([n]) => n !== name).map(([n, x]) => [n, apart(c, x)]).sort((p, q) => p[1] - q[1])[0];
+        console.log(`- ${name} ${c}: white ${ratio([1, 1, 1], channels(c)).toFixed(2)}:1, nearest ${near} at ${d.toFixed(3)}`);
+    }
 }

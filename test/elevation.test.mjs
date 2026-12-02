@@ -243,7 +243,7 @@ test('a POI icon is a badge in the color of its category, with nothing to fill i
     assert.match(images['poi-rail'], /<rect /);
     assert.doesNotMatch(images['poi-restaurant'], /<rect /);
     // The metro has a white disc cut in its square, and the glyph in the color of the plate.
-    assert.match(images['poi-metro'], /<rect [^>]*fill='#2f80ed'.*<circle [^>]*fill='#fff'.*<g fill='#2f80ed'/);
+    assert.match(images['poi-metro'], /<rect [^>]*fill='#2f7de8'.*<circle [^>]*fill='#fff'.*<g fill='#2f7de8'/);
     // (The paths of a glyph have one decimal.)
     for (const k of badges) assert.doesNotMatch(images[k].match(/ d='[^']*'/g).join(''), /\.\d\d/, k);
     // (Each image that a layer names is in the style, and no badge that none names.)

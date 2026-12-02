@@ -7,10 +7,15 @@
 // Each icon lists its `tags`: a class ("bank") takes every POI of the class that no other icon takes by its subclass;
 // a class and a subclass ("shop/convenience") takes those POIs alone. A class that no icon lists draws no icon.
 
-/** The color of each category, the same in the light and in the dark scheme. */
+/**
+ * The color of each category, the same in the light and in the dark scheme. Each carries a white glyph at 3.2:1 or
+ * more, and each is apart from the others in hue or in lightness: shops are a teal, as a yellow dark enough for a white
+ * glyph is a muddy mustard beside the orange of food; education is a sienna, worship a grey violet and services a
+ * slate, which were three greys of brown and blue that looked alike.
+ */
 export const CATEGORIES = {
-    food: '#ee7d22', shop: '#e0a011', leisure: '#dc5195', lodging: '#8a68d6', outdoors: '#3fa552', health: '#e5493f',
-    education: '#a8794c', worship: '#93847a', services: '#70839a', transport: '#2f80ed',
+    food: '#e36d08', shop: '#0b8fa6', leisure: '#d6448c', lodging: '#8659d4', outdoors: '#2e9b4e', health: '#d93345',
+    education: '#a35a26', worship: '#857089', services: '#536a80', transport: '#2f7de8',
 };
 
 /**

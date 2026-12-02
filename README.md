@@ -407,7 +407,7 @@ state. `pnpm run shoot` draws only the style, as a contact sheet. They need what
 
 `pnpm run audit` (or `node scripts/audit.mjs elevation-radar`) lists the labels whose text has a contrast below 3:1
 with its halo or the land, the colors that are the same in light and dark (often a dark branch that was forgotten),
-and the layers that draw at each zoom. [docs/cartography.md](docs/cartography.md) has the audit of Elevation, the
+the layers that draw at each zoom, and the colors of the POI badges with the contrast of their glyph. [docs/cartography.md](docs/cartography.md) has the audit of Elevation, the
 rules of its design, and what is left to do.
 
 ## Sources and licences

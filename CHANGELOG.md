@@ -37,6 +37,11 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
 - Rail under the ground is a faint dashed line from zoom 13, with no ties, and only its main lines: the yards, sidings,
   spurs and crossovers of a station below ground are left out, which made Penn Station and Tokyo Station a knot of
   tracks. Above the ground, a yard, siding or spur is thinner and lighter than a main line, and has no ties.
+- The colors of the POI badges, after an audit of their contrast and of how far apart they are: shops are a teal, in
+  place of a mustard yellow that was near the orange of food and carried its white glyph at 2.3:1; food is a deeper
+  orange; education a sienna, worship a grey violet and services a slate, which were three greys of brown and blue that
+  looked alike. Each white glyph has 3.2:1 or more. A badge has a thin light ring outside its dark rim, which keeps it
+  apart from the land of the dark scheme.
 - Buildings are a lighter grey in dark, with a lighter edge, so that they stand out from the green land, and the
   tint of built-up land is fainter in dark, so that the ground under a town stays green.
 - Buildings vary a little from zoom 15: each has a slightly different tone, by its id, drawn 15% (7% in dark) toward
