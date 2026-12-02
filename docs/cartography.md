@@ -92,6 +92,10 @@ or that it is open.
 | The names of stations and airports had a contrast of 2.9:1 with their halo. | Done: `#2b72d4`. |
 | Rivers were drawn from zoom 11. | Done: from zoom 8, wider. |
 | Minor roads in dark are a little darker than the buildings at zoom 17. | Open. |
+| Every track under Penn Station and Tokyo Station was drawn as at the ground: four levels of tracks, yards and crossovers. | Done: only main lines below ground, faint and dashed; yards and sidings thinner at the ground. |
+| Buildings were one flat tone, a slab over a whole block. | Done: a slight tone by id, and 15% of the OSM color, from zoom 15. |
+| Pedestrian squares, platforms and bridge decks had one grey hatching, the same in dark, and corridors under the ground had it too. | Done: flat fills with an edge, by kind. |
+| Ferry names floated over the harbor of New York, with no route drawn. | Done: dashed routes from zoom 10, names from zoom 15. |
 | 3D buildings show only when the map is tilted in Apple Maps. Here they start at zoom 16 whatever the pitch, so a map tilted at zoom 15 has flat buildings (as Google, from zoom 17). | Open: needs `["pitch"]` in paint expressions (below). |
 
 ### Elevation · radar
@@ -99,6 +103,10 @@ or that it is open.
 `pnpm run audit elevation-radar` finds `label_road` with the same halo in both schemes. Open.
 
 ## What Map Jr. GL could add
+
+0. **A bug: `to-color` of a value that is not a color fails the tile** (`E2106 Cannot read properties of null`), where
+   MapLibre GL JS uses the default value for that feature. Some buildings of OpenMapTiles have such a `colour`; the
+   style gives `to-color` a fallback, which avoids it.
 
 Each would let a style do what it cannot now. Proposals to file at
 [map-jr/map-jr-gl](https://github.com/map-jr/map-jr-gl/issues), with this file as the reason.

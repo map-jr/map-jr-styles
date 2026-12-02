@@ -34,6 +34,17 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
 - Buildings are grey footprints that are seen against the land to zoom 16 (`building` to the last zoom), then 3D from 15.5
   to 16.5, with shading on their walls: the walls of tall buildings no longer cover the streets of a map that is not
   tilted.
+- Rail under the ground is a faint dashed line from zoom 13, with no ties, and only its main lines: the yards, sidings,
+  spurs and crossovers of a station below ground are left out, which made Penn Station and Tokyo Station a knot of
+  tracks. Above the ground, a yard, siding or spur is thinner and lighter than a main line, and has no ties.
+- Buildings vary a little from zoom 15: each has a slightly different tone, by its id, drawn 15% (7% in dark) toward
+  the color that OSM gives it where it has one, such as the brick of Tokyo Station or the glass of a tower.
+- Pedestrian streets and squares, platforms and bridge decks (`road_area_pattern`) are flat fills with a fine edge, in
+  a paving a little greyer than the land, a concrete grey and a light deck, where they were all one grey hatching,
+  the same in both schemes, which also drew corridors under the ground. The image `pedestrian-hatch` is removed.
+- Ferry routes are drawn, as a dashed blue line on the water from zoom 10 (`ferry`), and their names only from zoom 15
+  (`ferry_label`), in the italics of water. The names floated over the harbor of New York with no line under them, as
+  the road labels took them.
 - Rivers are drawn from zoom 8, and wider. The names of water are in italics, in a deep blue, and the names of the
   oceans are larger and spaced.
 - The names of stations and airports in the light scheme are a darker blue (`#2b72d4`): their contrast with their halo
