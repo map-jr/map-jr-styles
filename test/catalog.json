@@ -54,7 +54,7 @@
     {"id": "city-of-london", "center": [-0.0886, 51.5136], "zooms": [17], "tags": ["city", "dense", "poi"], "note": "Street level: buildings, POI badges, pedestrian areas."},
     {"id": "paris", "center": [2.3364, 48.8606], "zooms": [10, 15], "tags": ["city", "river", "historic", "poi"], "note": "The ring road, then the Louvre and the Seine."},
     {"id": "manhattan", "center": [-73.9857, 40.7484], "zooms": [13, 15.5], "tags": ["city", "dense", "3d", "us"], "note": "The grid, Central Park, tall buildings."},
-    {"id": "manhattan-3d", "center": [-74.009, 40.708], "zooms": [15.5], "pitch": 55, "bearing": 30, "tags": ["city", "3d"], "note": "Tall buildings at a pitch: extrusions, their colors and shading."},
+    {"id": "manhattan-3d", "center": [-74.009, 40.708], "zooms": [16.5], "pitch": 55, "bearing": 30, "tags": ["city", "3d"], "note": "Tall buildings at a pitch: extrusions, their colors and shading."},
     {"id": "shibuya", "center": [139.7005, 35.6595], "zooms": [17], "tags": ["city", "dense", "cjk", "poi", "transit"], "note": "Japanese names, many POIs, a busy station."},
     {"id": "tokyo", "center": [139.7, 35.68], "zooms": [9.5], "tags": ["city", "cjk", "coast"], "note": "A large city by a bay: wards, expressways."},
     {"id": "seoul", "center": [126.98, 37.56], "zooms": [12], "tags": ["city", "cjk", "mountains"], "note": "A city between hills: peaks among streets."},

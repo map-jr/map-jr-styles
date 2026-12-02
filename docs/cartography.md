@@ -87,7 +87,7 @@ or that it is open.
 | The names of stations and airports had a contrast of 2.9:1 with their halo. | Done: `#2b72d4`. |
 | Rivers were drawn from zoom 11. | Done: from zoom 8, wider. |
 | Minor roads in dark are a little darker than the buildings at zoom 17. | Open. |
-| 3D buildings show only when the map is tilted in Apple Maps. | Open: needs `["pitch"]` in paint expressions (below). |
+| 3D buildings show only when the map is tilted in Apple Maps. Here they start at zoom 16 whatever the pitch, so a map tilted at zoom 15 has flat buildings (as Google, from zoom 17). | Open: needs `["pitch"]` in paint expressions (below). |
 
 ### Elevation · radar
 
