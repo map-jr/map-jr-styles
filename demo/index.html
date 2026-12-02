@@ -28,7 +28,7 @@ main{position:relative;min-height:0}.map{position:absolute;inset:0}.split .map.a
 .swipe .map.b{clip-path:inset(0 0 0 var(--x,50%))}.handle{display:none;position:absolute;top:0;bottom:0;left:var(--x,50%);width:24px;margin-left:-12px;cursor:ew-resize;z-index:5}
 .swipe .handle{display:block}.handle:before{content:"";position:absolute;left:11px;top:0;bottom:0;border-left:2px solid var(--accent)}
 .handle:after{content:"⇆";position:absolute;top:50%;left:0;width:24px;height:24px;margin-top:-12px;border-radius:12px;background:var(--accent);color:#fff;text-align:center;line-height:24px;font-size:13px}
-.tag{position:absolute;top:8px;z-index:4;padding:2px 8px;border-radius:10px;background:var(--panel);font-size:12px;pointer-events:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{position:absolute;top:8px;z-index:4;padding:2px 8px;border-radius:10px;background:var(--panel);font-size:12px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .tag.a{left:8px}.tag.b{right:8px}.only-a .map.b,.only-a .tag.b,.only-b .map.a,.only-b .tag.a{display:none}
 #inspect{position:absolute;left:8px;bottom:28px;z-index:6;max-width:min(420px,90%);max-height:45%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;display:none}
 #inspect table{border-collapse:collapse}#inspect td{padding:1px 6px 1px 0;vertical-align:top}#inspect code{font-size:11px}#note{font-size:12px;opacity:.75;max-width:40em}
@@ -70,7 +70,8 @@ const fromHash = () => { const [z, lat, lng, bearing = 0, pitch = 0] = location.
 let view = fromHash() ?? {center: [6.87, 45.92], zoom: 11, bearing: 0, pitch: 0};
 const globalState = () => ({...set.state, 'elevation-unit': set.state['elevation-unit'] ?? 'ft'});
 const terrain = () => +set.terrain ? {source: 'terrarium', exaggeration: +set.terrain} : null;
-const errors = {a: 0, b: 0};
+// (The errors of each map, by message, which a tap on its tag lists: a phone has no console to read.)
+const errors = {a: 0, b: 0}, messages = {a: new Map(), b: new Map()};
 
 // Two maps that follow each other: a view that one reports is given to the other, which does not move for a view
 // that it reported itself.
@@ -79,16 +80,16 @@ const describe = k => ({
   style: url(set[k]), colorScheme: set.scheme, globalState: globalState(), terrain: terrain(), transformRequest,
   projection: {type: set.globe ? 'globe' : 'mercator'}, initialView: view, controls: k === 'b' || set.mode === 'a' ? [navigation({visualizePitch: true}), scale()] : [],
   onViewChange: v => { view = v; const other = maps[k === 'a' ? 'b' : 'a']; other?.patch({view: v}); hash(); },
-  onClick: e => inspect(k, e), onError: e => { errors[k]++; console.warn(k, e); tag(); },
+  onClick: e => inspect(k, e), onError: e => { errors[k]++; const m = String(e?.message ?? e).replace(/\d+\/\d+\/\d+/g, 'z/x/y'); messages[k].set(m, (messages[k].get(m) ?? 0) + 1); console.warn(k, e); tag(); },
 });
 for (const k of ['a', 'b']) maps[k] = createMap($('map-' + k), describe(k));
 
-const tag = () => { for (const k of ['a', 'b']) $('tag-' + k).textContent = `${k.toUpperCase()}: ${set[k]}${errors[k] ? ` · ${errors[k]} errors (console)` : ''}`; };
+const tag = () => { for (const k of ['a', 'b']) $('tag-' + k).textContent = `${k.toUpperCase()}: ${set[k]}${errors[k] ? ` · ${errors[k]} errors (tap)` : ''}`; };
 const hash = () => { const [lng, lat] = view.center; history.replaceState(null, '', `${location.pathname}?${params()}#${view.zoom.toFixed(2)}/${lat.toFixed(5)}/${lng.toFixed(5)}/${Math.round(view.bearing ?? 0)}/${Math.round(view.pitch ?? 0)}`); };
 const params = () => { const p = new URLSearchParams({a: set.a, b: set.b, mode: set.mode, scheme: set.scheme}); if (Object.keys(set.state).length) p.set('state', JSON.stringify(set.state)); if (+set.terrain) p.set('terrain', set.terrain); if (set.globe) p.set('globe', '1'); if (gl !== '0.12.0') p.set('gl', gl); if (set.data !== 'local') p.set('data', set.data); return p; };
 const apply = (restyle = false) => {
   $('main').className = set.mode === 'a' ? 'only-a' : set.mode === 'b' ? 'only-b' : set.mode;
-  for (const k of ['a', 'b']) { if (restyle) errors[k] = 0; const d = describe(k); delete d.initialView; maps[k].patch({...d, view}); }
+  for (const k of ['a', 'b']) { if (restyle) { errors[k] = 0; messages[k].clear(); } const d = describe(k); delete d.initialView; maps[k].patch({...d, view}); }
   for (const [id, v] of [['mode', set.mode], ['scheme', set.scheme], ['unit', globalState()['elevation-unit']]]) for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.v === v);
   $('relief').checked = set.state.relief !== false; $('contours').checked = set.state.contours !== false; $('language').value = set.state.language ?? '';
   $('terrain').value = set.terrain; $('globe').checked = set.globe; $('a').value = set.a; $('b').value = set.b; document.documentElement.style.colorScheme = set.scheme;
@@ -117,6 +118,13 @@ $('place').innerHTML += places.map((p, i) => `<option value="${i}">${p.id} z${p.
 const go = i => { const p = places[i]; if (!p) return; $('place').value = i; $('note').textContent = p.note; maps.a.moveTo({center: p.center, zoom: p.zoom, pitch: p.pitch ?? 0, bearing: p.bearing ?? 0, duration: 0}); };
 $('place').onchange = e => go(+e.target.value);
 addEventListener('keydown', e => { if (e.target.closest('input,select')) return; const i = +($('place').value || -1); if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(Math.max(0, i - 1)); });
+
+for (const k of ['a', 'b']) $('tag-' + k).onclick = () => {
+  if (!errors[k]) return;
+  const box = $('inspect'), list = [...messages[k]].sort((x, y) => y[1] - x[1]);
+  box.innerHTML = `<b>${k.toUpperCase()}: ${errors[k]} errors</b> <button id="close">×</button><table>${list.map(([m, n]) => `<tr><td>${n}×</td><td><code>${esc(m)}</code></td></tr>`).join('')}</table>`;
+  box.style.display = 'block'; $('close').onclick = () => { box.style.display = 'none'; };
+};
 
 // What is under a click: the elevation of the ground, and the features that the style draws there, by layer.
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);

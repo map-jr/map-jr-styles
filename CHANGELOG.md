@@ -55,6 +55,9 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
 - Ferry routes are drawn, as a dashed blue line on the water from zoom 10 (`ferry`), and their names only from zoom 15
   (`ferry_label`), in the italics of water. The names floated over the harbor of New York with no line under them, as
   the road labels took them.
+- Fountains are not named as water (`water_name_point_non_ocean`): OpenMapTiles has the basin of a fountain as a lake,
+  and the old town of Geneva had a dozen names of fountains in the blue italics of water from zoom 15. A name with the
+  word for fountain in one of 13 languages is left out.
 - Rivers are drawn from zoom 8, and wider. The names of water are in italics, in a deep blue, and the names of the
   oceans are larger and spaced.
 - The names of stations and airports in the light scheme are a darker blue (`#2b72d4`): their contrast with their halo
@@ -65,7 +68,8 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
 For work on the styles:
 
 - `demo/index.html` (`pnpm run demo`): two styles side by side or under a swipe, with each global state, 3D terrain,
-  the globe, the places of the catalog, and what is under a click. A pushed branch can be shown at
+  the globe, the places of the catalog, and what is under a click. A tap on the tag of a map lists its errors by
+  message, for a phone, which has no console. A pushed branch can be shown at
   `https://raw.githack.com/map-jr/map-jr-styles/<branch>/demo/index.html`.
 - `test/catalog.json`: about 60 places with zooms and tags for their kind, and `pnpm run compare`, which draws a style
   before and after a change at them, as a report with a slider and the pixels that changed.

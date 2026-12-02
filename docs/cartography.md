@@ -93,6 +93,7 @@ or that it is open.
 | Rivers were drawn from zoom 11. | Done: from zoom 8, wider. |
 | Minor roads in dark are a little darker than the buildings at zoom 17. | Open. |
 | POI badges: shops were a mustard yellow next to the orange of food, with a white glyph at 2.3:1, and education, worship and services were three alike greys; on the dark land a badge had no edge. | Done: a new palette (`pnpm run audit` lists it) and a ring of a darker shade of each color. A light ring was tried and turned down. |
+| Fountains were named as lakes, in the italics of water: a dozen in the old town of Geneva from zoom 15. | Done: a name with the word for fountain (13 languages) is left out. OpenMapTiles has no other way to tell a fountain from a pond. |
 | Every track under Penn Station and Tokyo Station was drawn as at the ground: four levels of tracks, yards and crossovers. | Done: only main lines below ground, faint and dashed; yards and sidings thinner at the ground. |
 | Buildings were one flat tone, a slab over a whole block. | Done: seven steps of a neutral grey by id that grow from zoom 15.5 to 17.5, and up to 25% of the OSM color (30% in 3D). A mix of warm and cool tones was tried and looked like beige and stone. |
 | Pedestrian squares, platforms and bridge decks had one grey hatching, the same in dark, and corridors under the ground had it too. | Done: flat fills with an edge, by kind. |
