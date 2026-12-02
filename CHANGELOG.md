@@ -37,15 +37,16 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
 - Rail under the ground is a faint dashed line from zoom 13, with no ties, and only its main lines: the yards, sidings,
   spurs and crossovers of a station below ground are left out, which made Penn Station and Tokyo Station a knot of
   tracks. Above the ground, a yard, siding or spur is thinner and lighter than a main line, and has no ties.
-- The colors of the POI badges, after an audit of their contrast and of how far apart they are: shops are a teal, in
-  place of a mustard yellow that was near the orange of food and carried its white glyph at 2.3:1; food is a deeper
-  orange; education a sienna, worship a grey violet and services a slate, which were three greys of brown and blue that
-  looked alike. Each white glyph has 3.2:1 or more. A badge has a thin light ring outside its dark rim, which keeps it
-  apart from the land of the dark scheme.
+- The colors of the POI badges, after an audit of how far apart they are: shops are a teal, as far from the blue of
+  transport as from the green of parks, in place of a mustard yellow that was near the orange of food; education is a
+  sienna, worship a grey violet and services a slate, which were three greys of brown and blue that looked alike. Food
+  and parks keep their bright orange and green. A badge has a ring of a darker shade of its own color, which keeps it
+  apart from the light and the dark land, in place of a grey rim. The laptop of electronics is drawn at 85%, as it
+  filled its badge more than the other glyphs.
 - Buildings are a lighter grey in dark, with a lighter edge, so that they stand out from the green land, and the
   tint of built-up land is fainter in dark, so that the ground under a town stays green.
-- Buildings vary in color from zoom 15, more as the map comes closer: each has one of seven quiet tones by its id (warm
-  stone, cool grey, sand, blue grey and others), halfway to the plain tone at zoom 15.5 and whole from zoom 17.5, and
+- Buildings vary in color from zoom 15, more as the map comes closer: each has one of seven steps of a neutral grey by its id,
+  lighter or darker, halfway to the plain tone at zoom 15.5 and whole from zoom 17.5, and
   is drawn toward the color that OSM gives it where it has one, such as the brick of Tokyo Station or the glass of a
   tower: 12% at zoom 15.5 and 25% from 17.5 (30% in 3D, as a façade shows it; about half as much in dark).
 - Pedestrian streets and squares, platforms and bridge decks (`road_area_pattern`) are flat fills with a fine edge, in
