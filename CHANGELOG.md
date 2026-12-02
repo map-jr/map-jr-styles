@@ -37,6 +37,8 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
 - Rail under the ground is a faint dashed line from zoom 13, with no ties, and only its main lines: the yards, sidings,
   spurs and crossovers of a station below ground are left out, which made Penn Station and Tokyo Station a knot of
   tracks. Above the ground, a yard, siding or spur is thinner and lighter than a main line, and has no ties.
+- Buildings are a lighter grey in dark, with a lighter edge, so that they stand out from the green land, and the
+  tint of built-up land is fainter in dark, so that the ground under a town stays green.
 - Buildings vary a little from zoom 15: each has a slightly different tone, by its id, drawn 15% (7% in dark) toward
   the color that OSM gives it where it has one, such as the brick of Tokyo Station or the glass of a tower.
 - Pedestrian streets and squares, platforms and bridge decks (`road_area_pattern`) are flat fills with a fine edge, in
