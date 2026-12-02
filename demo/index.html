@@ -88,7 +88,11 @@ for (const k of ['a', 'b']) maps[k] = createMap($('map-' + k), describe(k));
 // (The zoom of the view, in the middle at the bottom of the map.)
 const showZoom = () => { $('zoom').textContent = `z ${view.zoom.toFixed(1)}${view.pitch >= 1 ? ` · pitch ${Math.round(view.pitch)}°` : ''}`; };
 const tag = () => { for (const k of ['a', 'b']) $('tag-' + k).textContent = `${k.toUpperCase()}: ${set[k]}${errors[k] ? ` · ${errors[k]} errors (tap)` : ''}`; };
-const hash = () => { const [lng, lat] = view.center; history.replaceState(null, '', `${location.pathname}?${params()}#${view.zoom.toFixed(2)}/${lat.toFixed(5)}/${lng.toFixed(5)}/${Math.round(view.bearing ?? 0)}/${Math.round(view.pitch ?? 0)}`); };
+// (The URL follows the view at most twice a second: Safari refuses more than 100 changes of it in 10 seconds, and the
+// map reported each refusal as an error of the style.)
+let hashTimer = 0;
+const writeHash = () => { const [lng, lat] = view.center; history.replaceState(null, '', `${location.pathname}?${params()}#${view.zoom.toFixed(2)}/${lat.toFixed(5)}/${lng.toFixed(5)}/${Math.round(view.bearing ?? 0)}/${Math.round(view.pitch ?? 0)}`); };
+const hash = () => { clearTimeout(hashTimer); hashTimer = setTimeout(writeHash, 500); };
 const params = () => { const p = new URLSearchParams({a: set.a, b: set.b, mode: set.mode, scheme: set.scheme}); if (Object.keys(set.state).length) p.set('state', JSON.stringify(set.state)); if (+set.terrain) p.set('terrain', set.terrain); if (set.globe) p.set('globe', '1'); if (gl !== '0.12.0') p.set('gl', gl); if (set.data !== 'local') p.set('data', set.data); return p; };
 const apply = (restyle = false) => {
   $('main').className = set.mode === 'a' ? 'only-a' : set.mode === 'b' ? 'only-b' : set.mode;
