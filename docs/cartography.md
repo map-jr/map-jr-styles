@@ -30,17 +30,23 @@ the change and pass it to `--after`: `node test/compare.mjs --before dist/styles
 
 - **The relief first.** It is a terrain map: the hillshade, the contour lines, glaciers, rock and the depth of the sea
   carry it. Everything else is quieter than the ground in the mountains, and roads do not hide it.
-- **One hierarchy for roads, readable without shields.** Motorways amber, trunk roads pale amber, primary roads white
-  with a casing, the rest white. Below zoom 10 a road is a single line darker than the land. In dark, motorways keep
-  their amber, and the rest are greys that grow lighter with the class.
-- **Colors of the ground as it is.** Wood is darker than grass and parks; glaciers are blue-white; rock is a warm grey;
-  wetland a teal green; built-up land a faint warm tint; the sea darkens with depth. Greens are sage, not lime.
-- **Water is named in italics**, in a deep blue of the water; oceans larger and spaced. Physical regions are in spaced
-  italic capitals in the brown of the land, as an atlas names them. Places are upright. States and neighbourhoods are
+- **One hierarchy for roads, readable without shields, by tone and width.** A motorway is the darkest grey (a slate)
+  and the widest road; trunk and primary roads a mid grey; secondary roads lighter; streets white with a casing. Each
+  major road has a halo of the land, not a grey edge, so it stays one clean line at middle zooms. In dark the order is
+  the same with the lightest grey for motorways. No color for roads: an amber for motorways was tried and turned down,
+  as it took the eye from the relief.
+- **Colors of the ground as it is.** Glaciers are blue-white; rock a light grey; wetland a teal green; built-up land
+  a faint neutral grey; the sea darkens with depth. Greens stay vivid (those of OSM Liberty): calmer sage greens were
+  tried and turned down, as they made the map dull, and warm beiges for towns and buildings made the ground yellow.
+- **Water is named in italics**, in a deep blue of the water; oceans larger and spaced. Physical regions are in
+  small, light, spaced italic capitals in a faint brown, as an atlas names them. Places are upright. States and
+  neighbourhoods are
   spaced capitals, upright, in a muted red.
 - **Dark is the same map under moonlight**, not an inverted one: the green base land of the dark branch stays, snow is
   a grey-blue and not a white glare, water is blue. Every color has a dark value (`pnpm run audit`).
-- **Every label reads**: a contrast of at least 3:1 with its halo, or with the land when it has none.
+- **Every label reads**: a contrast of at least 3:1 with its halo, or with the land when it has none. The one
+  exception is the names of regions, which are faint on purpose (about 2.4:1): they tell what the land is and do not
+  compete with the names of places. `pnpm run audit` lists them; that is expected.
 - **The lowest labels yield.** Contour labels and region names are the lowest symbol layers, so that the names of
   places, roads and peaks win where they meet.
 
@@ -68,7 +74,7 @@ or that it is open.
 | No contour lines: the slope of a mountain was only its shading. | Done: `contour_ft` and `contour_m` from zoom 11, in the unit of `elevation-unit`, with labels from zoom 12. |
 | Glaciers were the color of the land on the light map (Vatnajökull, Mont Blanc) and a white glare in the dark. | Done: blue-white, and grey-blue in dark. |
 | Bare rock and scree above the tree line had no color; nor had wetland. | Done: `landcover_rock`, `landcover_wetland`. |
-| Lime greens of OSM Liberty. | Done: sage greens, wood darker than grass. |
+| Lime greens of OSM Liberty. | Kept: sage greens were tried and were dull. |
 | 3D terrain had no sky. | Done: a sky and fog in both schemes. |
 | A desert is the color of the land (the Sahara at zoom 5.5 is white): OpenMapTiles has sand only where OSM maps it. | Open: a hypsometric or land-cover tint at low zooms (below). |
 | `hillshade-method` `multidirectional` was tried (four lights at 30°): softer, but the Alps lose their depth. | Kept `standard`. |
@@ -80,10 +86,10 @@ or that it is open.
 
 | Finding | Status |
 |---|---|
-| Roads had no hierarchy: motorways, trunk and primary roads were greys of one tone; Houston's freeways read as streets. | Done: amber motorways, pale amber trunk roads, white primary roads with a casing. |
+| Roads had no hierarchy: motorways, trunk and primary roads were greys of one tone; Houston's freeways read as streets. | Done: darker, wider slate motorways, mid grey primary roads that are wider at middle zooms, lighter secondary roads, each with a halo. (Amber motorways and white primary roads with a beige casing were tried first and turned down.) |
 | A city did not read as a city before its streets (Paris at zoom 10 was the color of the land). | Done: `landuse_urban`. |
 | The walls of tall buildings covered the streets of a map that was not tilted (Manhattan, Shibuya at zoom 15 to 17). | Done: footprints to zoom 16, then 3D, with shading on the walls. |
-| Buildings were the color of the land on the light map. | Done: a warmer, darker footprint. |
+| Buildings were the color of the land on the light map. | Done: a light grey footprint with an outline. |
 | The names of stations and airports had a contrast of 2.9:1 with their halo. | Done: `#2b72d4`. |
 | Rivers were drawn from zoom 11. | Done: from zoom 8, wider. |
 | Minor roads in dark are a little darker than the buildings at zoom 17. | Open. |

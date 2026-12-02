@@ -30,18 +30,18 @@ export const PAIRS = {
     '#dfbe92|#666':'#c3ccd0','#dfbe92|rgba(165, 71, 8, 1)':'#f6b071',
     '#c0cdd0|#333':'#e1e8ea','#c0cdd0|#444':'#e1e8ea',
     '#070f19|hsl(39, 21%, 33%)':'#15231d',
-    '#203b35|rgb(206, 234, 186)':'#4fa468',
-    '#203b35|rgb(124, 192, 110)':'#4fb35a',
-    '#3c4a54|rgb(236, 230, 221)':'#465661',
-    '#3c4a54|rgba(205, 196, 183, 0.4)':'rgba(88, 104, 115, 0.32)',
-    '#3c4a54|rgb(214, 205, 192)':'#586873',
-    '#3c4a54|rgb(232, 225, 214)':'#4d5d68',
     '#80b7d1|#2f6ea6':'#b9dcf5',
     '#17232c|rgba(222, 241, 255, 0.7)':'rgba(29, 58, 86, 0.6)',
-    '#203b35|rgb(150, 206, 108)':'#5cbd66',
     'rgb(178, 198, 204)|rgb(234, 244, 251)':'rgb(150, 170, 173)',
-    'rgb(132, 146, 140)|rgb(222, 217, 208)':'rgb(112, 114, 102)',
     '#c0cdd0|#2b72d4':'#8fc0ff',
+    '#203b35|rgba(212, 240, 183, 1)':'#4fa468',
+    '#203b35|rgba(148, 228, 93, 1)':'#4fb35a',
+    '#203b35|rgba(143, 221, 90, 1)':'#5cbd66',
+    'rgb(132, 146, 140)|rgb(214, 214, 214)':'rgb(112, 114, 102)',
+    '#3c4a54|rgb(235, 233, 231)':'#465661',
+    '#3c4a54|rgba(200, 197, 194, 0.4)':'rgba(88, 104, 115, 0.32)',
+    '#3c4a54|rgb(212, 209, 206)':'#586873',
+    '#3c4a54|rgb(230, 227, 223)':'#4d5d68',
 };
 // Dark values that have no pair above.
 const OLD = {'#152029': '#27343c', '#17232c': '#22303a', '#82929c': '#9eabb3', '#e4e9e9': '#eef2f2'};
@@ -126,10 +126,10 @@ function terrain(style, {maplibre}) {
     if (maplibre) return;
     // The depth of the sea.
     bathymetry(style, {above: 'water', light: DEPTHS.light, dark: DEPTHS.dark});
-    // The names of ranges, deserts and other regions, in the brown of the peaks and in italics, as an atlas has them
-    // (and unlike the names of states), as the lowest labels.
-    regions(style, {before: 'road_one_way_arrow', font: ['system-ui Semibold Italic', 'Segoe UI Semibold Italic', 'Roboto Medium Italic', 'sans-serif'],
-        color: scheme('rgba(222, 204, 178, 0.85)', 'rgba(132, 98, 64, 0.82)'), halo: scheme('rgba(34, 48, 58, 0.6)', 'rgba(255, 250, 248, 0.75)')});
+    // The names of ranges, deserts and other regions, in a light italic and a faint brown, as an atlas has them (and
+    // unlike the names of states), as the lowest labels: they tell what the land is, and give way to the names of places.
+    regions(style, {before: 'road_one_way_arrow', font: ['system-ui Italic', 'Segoe UI Italic', 'Roboto Italic', 'sans-serif'],
+        color: scheme('rgba(222, 206, 184, 0.6)', 'rgba(138, 108, 78, 0.62)'), halo: scheme('rgba(34, 48, 58, 0.35)', 'rgba(255, 250, 248, 0.5)')});
     // Contour lines, below the water and the roads, in the brown of the peaks; their labels below every other label.
     contours(style, {dem: 'terrarium', below: 'waterway_tunnel', labels: 'road_one_way_arrow',
         color: {minor: scheme('rgba(206, 228, 214, 0.16)', 'rgba(140, 104, 66, 0.2)'), major: scheme('rgba(206, 228, 214, 0.3)', 'rgba(140, 104, 66, 0.36)')},

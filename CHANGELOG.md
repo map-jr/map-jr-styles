@@ -16,21 +16,22 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
 - The depth of the sea: bands of blue that grow darker from 200 to 10,000 m (`water_depth`), from the bathymetry of
   Natural Earth, until zoom 9.
 - The names of mountain ranges, deserts, plateaus, plains and basins, as an atlas has them (`region_label`): the Andes,
-  the Amazon Basin, the Atacama Desert, the Alps, in spaced italic capitals in the brown of the land, from zoom 2 to 9.
+  the Amazon Basin, the Atacama Desert, the Alps, in small, light, spaced italic capitals in a faint brown, from zoom 2
+  to 9, below every other label.
   They are the regions of Natural Earth, 482 names in 25 languages, which follow the global state `language`.
 - Both come from a PMTiles archive at `https://styles.map-jr.org/data/natural-earth-physical-5.1.2.pmtiles`
   (`data/`, built by `pnpm run update-physical`). Not in the MapLibre styles.
-- Roads have an order that reads without their shields: motorways are amber with a darker casing, trunk roads a paler
-  amber, primary roads white with a casing from zoom 10, and secondary roads turn white from zoom 12. Below zoom 10 a
-  road is one line darker than the land. The dark scheme has amber motorways too.
-- Built-up land has a faint tint from zoom 8 (`landuse_urban`): homes, shops and offices, industry. A city reads as a
-  city before its streets.
+- Roads have an order that reads without their shields, by tone and width and not by color: a motorway is a darker
+  slate grey than the other roads (the lightest grey in dark) and wider at each zoom, trunk and primary roads are a mid
+  grey and wider at middle zooms than before, and secondary roads are lighter. Each has a halo of the land around it, as
+  the major roads had, in place of a grey edge.
+- Built-up land has a faint grey tint from zoom 8 (`landuse_urban`): homes, shops and offices, industry. A city reads
+  as a city before its streets.
 - Glaciers are blue-white on the light map, where they were the color of the land, and the grey-blue of snow under the
   moon in the dark, where they were a glare of white. Bare rock and scree (`landcover_rock`) and wetland
   (`landcover_wetland`) have colors of their own.
-- Calmer greens on the light map: wood is a sage green, darker than grass and parks, in place of the lime of OSM
-  Liberty. A park has no outline below zoom 8.
-- Buildings are footprints that are seen against the land to zoom 16 (`building` to the last zoom), then 3D from 15.5
+- A park has no outline below zoom 8, where the outlines of national forests made a mesh.
+- Buildings are grey footprints that are seen against the land to zoom 16 (`building` to the last zoom), then 3D from 15.5
   to 16.5, with shading on their walls: the walls of tall buildings no longer cover the streets of a map that is not
   tilted.
 - Rivers are drawn from zoom 8, and wider. The names of water are in italics, in a deep blue, and the names of the

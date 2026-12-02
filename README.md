@@ -321,7 +321,7 @@ The depth of the sea (`water_depth`) and the names of mountain ranges, deserts, 
 (`region_label`) come from Natural Earth, in `data/natural-earth-physical-5.1.2.pmtiles`, which a release (and each
 push to `main`) uploads to `https://styles.map-jr.org/data/`. The depth is bands of 200 to 10,000 m that fade out from
 zoom 6 to 9, where the coast of OpenMapTiles is finer than the bands. A region is named from a zoom before the one of
-Natural Earth (`min_label`) to zoom 9, in spaced italic capitals, as an atlas names them. Elevation · zero has both.
+Natural Earth (`min_label`) to zoom 9, in small, light, spaced italic capitals, as an atlas names them. Elevation · zero has both.
 `pnpm run update-physical` builds the file again (it needs tippecanoe).
 
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
