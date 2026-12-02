@@ -58,7 +58,9 @@ test('an image has one name for each set of colors, and a dark one for the dark 
 test('a shield is one image for each shape, number of characters and set of colors, chosen by a step on the length', () => {
     const style = read('maplibre/elevation.min.json'), image = style.layers.find(l => l.id === 'road_shield').layout['icon-image'];
     // A match on the network, which names a network once, with a step on the length of the number for each look.
-    assert.deepEqual(image.slice(0, 2), ['match', ['coalesce', ['get', 'route_1_network'], '']]);
+    // (On the network, or on `<network>|<ref>` where a route number has a look of its own.)
+    const route = ['coalesce', ['get', 'route_1_network'], ''], numbered = ['concat', route, '|', ['coalesce', ['get', 'route_1_ref'], ['get', 'ref'], '']];
+    assert.deepEqual([image[0], image[1][0], image[1][1], image[1][3], image[1][4]], ['match', 'match', numbered, numbered, route]);
     assert.equal(JSON.stringify(image).split('"US:NJ:NJTP"').length, 2);
     const arm = network => { const at = image.findIndex((x, i) => i > 1 && i % 2 === 0 && i < image.length - 1 && [x].flat().includes(network)); return at < 0 ? image.at(-1) : image[at + 1]; };
     const of = (network, length) => { const step = arm(network); let v = step[2]; for (let i = 3; i < step.length; i += 2) if (length >= step[i]) v = step[i + 1]; return v; };

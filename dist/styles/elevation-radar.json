@@ -2193,7 +2193,7 @@
         "symbol-placement": "point",
         "text-offset": [
           0,
-          1
+          0.6
         ],
         "visibility": [
           "case",
@@ -2394,7 +2394,7 @@
         "symbol-placement": "point",
         "text-offset": [
           0,
-          1
+          0.6
         ],
         "visibility": [
           "case",
@@ -2595,7 +2595,7 @@
         "symbol-placement": "point",
         "text-offset": [
           0,
-          1
+          0.6
         ],
         "visibility": [
           "case",

@@ -21,10 +21,9 @@ const MANUAL = [
     {shape: 'us_highway', ...SIGN, networks: ['US:US']},
     // White on blue is the sign of the Autobahn; the shade is the blue of Americana.
     {shape: 'hex', background: BLUE, border: '#ffffff', text: '#ffffff', networks: ['BAB']},
-    // In Americana: an upright octagon (Italy), a fishhead (New Zealand) and an upright hexagon (Serbia), with these colors.
-    {shape: 'hex', background: GREEN, border: '#ffffff', text: '#ffffff', networks: ['IT:A-road']},
-    {shape: 'rect', background: RED, border: '#ffffff', text: '#ffffff', networks: ['NZ:SH']},
-    {shape: 'rect', background: GREEN, border: '#ffffff', text: '#ffffff', networks: ['RO:A', 'RS:motorway']},
+    // (Italy, New Zealand and Serbia have the octagon, the fishhead and the upright hexagon of Americana, from
+    // shields/networks.json.)
+    {shape: 'rect', background: GREEN, border: '#ffffff', text: '#ffffff', networks: ['RO:A']},
     // The Trans-Canada shield is a white maple leaf with a green outline and a green number.
     {shape: 'rect', background: '#ffffff', border: GREEN, text: GREEN, networks: ['CA:transcanada']},
     // The real shield is green with a red band at the top, which the plate does not have.

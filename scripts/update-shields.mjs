@@ -23,6 +23,7 @@
 import {readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync} from 'node:fs';
 import {optimize} from 'svgo';
 import {decode as png} from '../lib/png.mjs';
+import {pixels} from '../lib/artwork.mjs';
 
 const HOST = 'https://americanamap.org/', ICONS = 'https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/', [dir, icons] = process.argv.slice(2);
 const get = async (file, as) => dir ? (as === 'json' ? JSON.parse(readFileSync(`${dir}/${file}`, 'utf8')) : readFileSync(`${dir}/${file}`)) : as === 'json' ? (await fetch(HOST + file)).json() : Buffer.from(await (await fetch(HOST + file)).arrayBuffer());
@@ -55,13 +56,17 @@ function artwork(name) {
     return inside.size && inside.get(most(inside)) / pixels >= DOMINANT ? {background: most(inside), border: most(edge) ?? most(inside)} : undefined;
 }
 
-// The shapes Americana draws, as the shapes of this repository. A shape with no shape of its own here gets the plate.
-const SHAPE = {roundedRectangle: 'rect', pill: 'pill', ellipse: 'pill', hexagonHorizontal: 'hex'};
+// The shapes Americana draws, as the shapes of this repository (shields/shapes.mjs). A shape with no shape of its own
+// here gets the plate, and so does a pentagon with its point up and a trapezoid with its short side up, which are
+// drawn here the other way up (one network each: South Africa, the secondary highways of Ontario).
+const SAME = ['escutcheon', 'fishhead', 'diamond'];
+const SHAPE = ({drawFunc: f, params: p = {}}) => ({roundedRectangle: 'rect', pill: 'pill', ellipse: 'pill', hexagonHorizontal: 'hex', hexagonVertical: 'hex_upright', octagonVertical: 'octagon'})[f]
+    ?? (SAME.includes(f) || f === 'pentagon' && p.pointUp === false || f === 'trapezoid' && !p.shortSideUp ? f : 'rect');
 /** The look of a network: {shape, background, border, text}, or nothing for one that is left out. */
 function look(network, def) {
     if (def.shapeBlank) {
         const p = def.shapeBlank.params ?? {};
-        return {shape: SHAPE[def.shapeBlank.drawFunc] ?? 'rect', background: hex(p.fillColor), border: hex(p.strokeColor), text: hex(def.textColor ?? 'black')};
+        return {shape: SHAPE(def.shapeBlank), background: hex(p.fillColor), border: hex(p.strokeColor), text: hex(def.textColor ?? 'black')};
     }
     if (!def.spriteBlank) return;
     const art = artwork([def.spriteBlank].flat()[0]);
@@ -81,11 +86,23 @@ function look(network, def) {
     return {shape: /^US:[A-Z]{2}$/.test(network) ? 'pill' : 'rect', background, border, text};
 }
 
+/**
+ * The networks, and a network of its own for each route number that Americana draws in another way
+ * (`overrideByRef`): `<network>|<ref>`, with the definition of the network and what the number changes in it, as
+ * the QEW of CA:ON:primary is blue and yellow, and each lake of GLCT has its own logo. The style chooses such an entry
+ * for a road of the network with the number. (Left out: a route drawn by a function of Americana's own, the belts of
+ * Pittsburgh and the routes of Branson.) And `<network>|`, with no number, for the logo that Americana draws for a
+ * route of the network that has none (`noref`: the Natchez Trace Parkway, the Florida Turnpike): artwork only.
+ */
+const CUSTOM = ['paBelt', 'branson'];
+const entries = Object.entries(defs.networks).filter(([network]) => network !== 'default').flatMap(([network, {overrideByRef, ...def}]) => [[network, def, network],
+    ...Object.entries(overrideByRef ?? {}).map(([ref, o]) => [`${network}|${ref}`, {...def, ...o}, network]).filter(([, d]) => !CUSTOM.includes(d.shapeBlank?.drawFunc)),
+    ...def.noref?.spriteBlank ? [[`${network}|`, {...def, ...def.noref, notext: true, padding: undefined}, network]] : []]);
 const looks = new Map(), variants = {};
 let skipped = 0;
-for (const [network, def] of Object.entries(defs.networks)) {
-    if (network === 'default') continue;
-    const v = look(network, def), local = network.split(':').length > 2;
+for (const [network, def, of] of entries) {
+    if (network.endsWith('|')) continue;
+    const v = look(of, def), local = of.split(':').length > 2;
     if (!v || !/^#[0-9a-f]{6}$/i.test(v.background + '')) { skipped++; continue; }
     if (local && (def.shapeBlank?.drawFunc === 'pentagon' || v.background === '#ffffff' && v.border === '#000000')) { skipped++; continue; }
     const key = JSON.stringify(v);
@@ -102,13 +119,20 @@ const sorted = Object.fromEntries(Object.entries(variants).sort(([a], [b]) => a 
 // - Americana sets the number in a box of the artwork, which is not always in its middle. A style sets the number in
 //   the middle of an image, so such a file has empty space on one side, which puts the box in the middle: its name
 //   has the pixels (`.o0_2`: the box is 2 pixels below the middle of the artwork). Less than a pixel is left as it is.
-const folder = new URL('../shields/artwork/', import.meta.url), files = new Map(), art = new Map();
+// - Americana draws the number of a few networks across the lines of their artwork, with a halo (`textHaloColor`):
+//   the map of DC and the outline of Oklahoma. A style has no halo for a number on artwork, so such a file has a
+//   cutout in the color of the halo where the number goes: a rounded rectangle of the box of the number.
+const folder = new URL('../shields/artwork/', import.meta.url), files = new Map(), art = new Map(), drawing = new Map();
 const read = async name => icons ? readFileSync(`${icons}/${name}.svg`, 'utf8') : (await fetch(`${ICONS}${name}.svg`)).text();
+const n2 = v => String(Math.round(v * 100) / 100);
 const channels = c => rgb(hex(c)).map(v => v / 255), short = v => String(Math.round(v * 1000) / 1000);
-async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
+async function file(name, lighten, darken, [dx, dy] = [0, 0], padding, halo) {
     const id = name.replace(/^shield_?/, '') + (lighten || darken ? `-${hex(lighten ?? 'black').slice(1)}-${hex(darken ?? 'white').slice(1)}` : '') + (dx || dy ? `.o${dx}_${dy}` : '');
     if (files.has(id)) return id;
-    let svg = optimize(await read(name), {multipass: true, floatPrecision: 2, plugins: ['preset-default']}).data;
+    // (A file of elements with the prefix `svg:`, as shield_us_pipc, is the same without it: else svgo keeps its
+    // Inkscape data, and the root is no `<svg ...>`.)
+    let svg = (await read(name)).replace(/<(\/?)svg:/g, '<$1').replace(/<svg\b(?![^>]*\sxmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    svg = optimize(svg, {multipass: true, floatPrecision: 2, plugins: ['preset-default', 'removeScripts']}).data;
     const root = /<svg[^>]*>/.exec(svg)[0], size = ['width', 'height'].map(k => +new RegExp(` ${k}="([\\d.]+)"`).exec(root)?.[1]);
     if (!size.every(v => v > 0)) throw new Error(`${name}: the artwork has no width and height.`);
     const box = (/viewBox="([^"]*)"/.exec(root)?.[1] ?? `0 0 ${size.join(' ')}`).split(/[\s,]+/).map(Number);
@@ -120,7 +144,15 @@ async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
         if (/id="r"|<filter/.test(svg)) throw new Error(`${name}: the artwork has a filter already.`);
         svg = svg.replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, `$1<filter id="r" filterUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" color-interpolation-filters="sRGB"><feColorMatrix values="${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0"/></filter><g filter="url(#r)">$2</g></svg>`);
     }
+    // (After the filter, whose region is in the units of the drawing.)
+    svg = pixels(svg);
+    if (halo) {
+        // (The box is in the middle of the file, which has grown for that: see above.)
+        const W = size[0] + 2 * Math.abs(dx), H = size[1] + 2 * Math.abs(dy), w = size[0] - (padding.left ?? 0) - (padding.right ?? 0), h = size[1] - (padding.top ?? 0) - (padding.bottom ?? 0);
+        svg = svg.replace(/<\/svg>$/, `<rect x="${n2((W - w) / 2)}" y="${n2((H - h) / 2)}" width="${n2(w)}" height="${n2(h)}" rx="1.5" fill="${hex(halo)}"/></svg>`);
+    }
     files.set(id, svg + '\n');
+    drawing.set(id, size);
     return id;
 }
 // Left out: artwork that is a plain white shape with an outline, where the same shape is for each city or region of
@@ -128,13 +160,17 @@ async function file(name, lighten, darken, [dx, dy] = [0, 0]) {
 // networks, which a style would name for a shape that is little more than a plate. (The shield with a crossbar of
 // the states of Mexico and of the departments of Peru is kept: it is one shape for 54 networks.)
 const PLAIN = [[/^KR:/, /^shield_kr_municipal/], [/^VE:/, /^shield_ve_t/], [/^NL:/, /^shield_nl_city/]];
-for (const [network, def] of Object.entries(defs.networks)) {
+for (const [network, def] of entries) {
     if (!def.spriteBlank || PLAIN.some(([of, sprite]) => of.test(network) && sprite.test([def.spriteBlank].flat()[0]))) continue;
     // (The box of the number is the image less its padding. A logo has no number.)
     const p = def.padding ?? {}, offset = def.notext ? [0, 0] : [((p.left ?? 0) - (p.right ?? 0)) / 2, ((p.top ?? 0) - (p.bottom ?? 0)) / 2].map(v => Math.abs(v) >= 1 ? Math.round(v) : 0);
     const images = [];
-    for (const name of [def.spriteBlank].flat()) images.push(await file(name, def.colorLighten, def.colorDarken, offset));
-    const key = JSON.stringify({images, ...(def.notext ? {notext: true} : {text: hex(def.textColor ?? 'black')})});
+    for (const name of [def.spriteBlank].flat()) images.push(await file(name, def.colorLighten, def.colorDarken, offset, p, !def.notext && def.textHaloColor));
+    // (`box`: the room of the number in each file, the artwork less its padding, in pixels, and `fit` its shape when it
+    // is no rectangle, as Americana's textLayout: "ellipse", "southHalfEllipse" or "triangleDown". The style sets the
+    // number as large as fits in it.)
+    const box = images.map(id => [drawing.get(id)[0] - (p.left ?? 0) - (p.right ?? 0), drawing.get(id)[1] - (p.top ?? 0) - (p.bottom ?? 0)].map(v => Math.round(v * 10) / 10));
+    const key = JSON.stringify({images, ...(def.notext ? {notext: true} : {text: hex(def.textColor ?? 'black'), box, ...(def.textLayout && {fit: def.textLayout.constraintFunc})})});
     art.set(key, [...(art.get(key) ?? []), network]);
 }
 const pictures = [...art].map(([key, networks]) => ({...JSON.parse(key), networks: networks.sort()})).sort((a, b) => b.networks.length - a.networks.length || (a.images[0] < b.images[0] ? -1 : 1));

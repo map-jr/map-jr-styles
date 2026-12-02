@@ -3,7 +3,8 @@
 // road shields and the POI icons of Elevation.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
+import {SHAPES} from '../shields/shapes.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL(`../dist/styles/${name}.min.json`, import.meta.url), 'utf8'));
 const elevation = read('elevation'), zero = read('elevation-zero'), radar = read('elevation-radar');
@@ -44,13 +45,16 @@ test('the relief and the peaks of Elevation and of Elevation · radar follow the
 const DARK = ['==', ['global-state', 'color-scheme'], 'dark'];
 const forNetwork = (v, network) => { if (!Array.isArray(v) || v[0] !== 'match') return v; const at = v.findIndex((x, i) => i > 1 && i % 2 === 0 && i < v.length - 1 && [x].flat().includes(network)); return at < 0 ? v.at(-1) : v[at + 1]; };
 
+// The input of each `match` of the shield layer: the network, or `<network>|<ref>` where the number has a look of its own.
+const ROUTE = ['coalesce', ['get', 'route_1_network'], ''], NUMBERED = ['concat', ROUTE, '|', ['coalesce', ['get', 'route_1_ref'], ['get', 'ref'], '']];
+const isKey = v => v[0] === 'match' && JSON.stringify(v[1]) === JSON.stringify(NUMBERED) && v[2].includes('CA:ON:primary|QEW') && JSON.stringify(v.slice(3)) === JSON.stringify([NUMBERED, ROUTE]);
 // The length of the number of a shield, which the image has as the variable `n`.
 const LENGTH = ['length', ['coalesce', ['get', 'route_1_ref'], ['get', 'ref'], '']];
 /** The image of the shield layer for a network: `{art, plate, prefix, most, ...params}`. */
 function shield(style, network) {
     const image = style.layers.find(l => l.id === 'road_shield').layout['icon-image'];
     assert.deepEqual(image.slice(0, 3), ['let', 'n', LENGTH]);
-    assert.deepEqual(image[3].slice(0, 2), ['match', ['coalesce', ['get', 'route_1_network'], '']]);
+    assert.ok(image[3][0] === 'match' && isKey(image[3][1]));
     const arm = forNetwork(image[3], network), [art, plate] = arm[0] === 'coalesce' ? arm.slice(1) : arm[1]?.[0] === 'concat' ? [undefined, arm] : [arm];
     const [, [, prefix, size], {params} = {}] = plate ?? [0, []];
     return {art: art?.[1], prefix, most: size?.[1][2], ...params};
@@ -61,11 +65,17 @@ test('a road shield is an image of its shape for the number of characters, and d
     assert.equal(layout['icon-text-fit'], undefined);
     // (Each shape is in the style for each size that a number can ask for.)
     const prefixes = [...new Set(JSON.stringify(layout['icon-image']).match(/shield_[a-z_]+_(?=")/g))];
-    assert.deepEqual([...prefixes].sort(), ['shield_hex_', 'shield_pill_', 'shield_rect_', 'shield_us_highway_', 'shield_us_interstate_']);
-    for (const p of prefixes) for (let n = 2; n <= (p.includes('_us_') ? 4 : 6); n++) assert.match(images[p + n], /^<svg [^>]*viewBox='0 0 [\d.]+ [\d.]+'/, p + n);
-    assert.deepEqual(Object.keys(images).filter(k => k.startsWith('shield_')).length, 3 * 5 + 2 * 3);
+    // (And the shapes of Americana's shield generator, for the networks that it draws so.)
+    assert.deepEqual([...prefixes].sort(), ['diamond', 'escutcheon', 'fishhead', 'hex', 'hex_upright', 'octagon', 'pentagon', 'pill', 'rect', 'trapezoid', 'us_highway', 'us_interstate'].map(s => `shield_${s}_`));
+    for (const p of prefixes) for (const n of SHAPES[p.slice('shield_'.length, -1)].sizes) assert.match(images[p + n], /^<svg [^>]*viewBox='0 0 [\d.]+ [\d.]+'/, p + n);
+    assert.deepEqual(Object.keys(images).filter(k => k.startsWith('shield_')).length, Object.values(SHAPES).reduce((a, s) => a + s.sizes.length, 0));
+    for (const [network, shape] of [['IT:A-road', 'octagon'], ['NZ:SH', 'fishhead'], ['AU:NSW:S', 'fishhead'], ['RS:motorway', 'hex_upright'], ['US:VA', 'escutcheon'], ['AR:national', 'pentagon'], ['CA:ON:Peel', 'trapezoid']])
+        assert.equal(look(network).prefix, `shield_${shape}_`, network);
     assert.deepEqual([look('US:I').prefix, look('US:I').most], ['shield_us_interstate_', 4]);
     assert.deepEqual([look('no such network').prefix, look('no such network').most], ['shield_rect_', 6]);
+    // (Michigan and North Carolina are a diamond, as Americana draws them, with a number a pixel smaller from 3 characters.)
+    for (const network of ['US:MI', 'US:NC']) assert.deepEqual([look(network).prefix, look(network).background, look(network).border], ['shield_diamond_', '#ffffff', '#000000'], network);
+    assert.deepEqual(forNetwork(layout['text-size'], 'US:MI'), ['step', LENGTH, 10, 3, 9, 4, 8]);
     // (An expression names a network once.)
     for (const v of [layout['icon-image'], paint['text-color']]) assert.equal(JSON.stringify(v).split('"US:CA"').length, 2);
     // A sign has its colors in both color schemes: a US Highway shield is white in the dark scheme too.
@@ -102,6 +112,20 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
     assert.deepEqual([look('US:KS').art[2], look('US:KS').background], ['artwork_us_ks_2', '#ffcd00']);
     assert.equal(forNetwork(paint['text-color'], 'US:CA'), '#ffffff');
     assert.equal(forNetwork(paint['text-color'], 'US:KS'), '#000000');
+    // A route number that Americana draws in another way has a look of its own, as `<network>|<ref>`: the QEW is
+    // blue on yellow, Michigan 185 a brown diamond, and each lake of the Great Lakes Circle Tour has its logo.
+    assert.equal(look('CA:ON:primary|QEW').art, 'artwork_ca_on_primary-003f87-ffcd00.o0_2');
+    assert.equal(forNetwork(paint['text-color'], 'CA:ON:primary|QEW'), '#003f87');
+    assert.deepEqual([look('US:MI|185').prefix, look('US:MI|185').background], ['shield_diamond_', '#693f23']);
+    assert.equal(look('GLCT|LMCT').art, 'artwork_glct_lmct-006747-ffffff');
+    // A route with no number has the logo of its network where Americana has one (`<network>|`), and the layer lets
+    // such a road through: the Natchez Trace and the Blue Ridge Parkway.
+    assert.equal(look('US:NPS:Natchez_Trace|').art, 'artwork_us_nps_ntp');
+    assert.equal(forNetwork(layout['text-field'], 'US:NPS:Natchez_Trace|'), '');
+    const {filter} = elevation.layers.find(l => l.id === 'road_shield'), logos = filter.find(f => f[0] === 'any');
+    assert.deepEqual(logos.slice(0, 2), ['any', ['<=', 'ref_length', 6]]);
+    assert.deepEqual(logos[2].slice(0, 2), ['all', ['!has', 'ref']]);
+    for (const network of ['US:NPS:Natchez_Trace', 'US:NPS:Blue_Ridge', 'US:FL:Turnpike']) assert.ok(logos[2][2].includes(network), network);
     // A network that is not listed with a plate of its own has a white sign after its artwork.
     assert.deepEqual(look('CA:ON:primary'), {art: 'artwork_ca_on_primary.o0_2', prefix: 'shield_rect_', most: 6, background: '#ffffff', border: '#000000', shade: 'rgba(0,0,0,0)'});
     // (The states of Mexico and the departments of Peru have their shield with a crossbar. The plain white shapes
@@ -115,10 +139,26 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
     // where the box is not in the middle of the artwork (the spade of California is 20 high, with its box 1 below).
     assert.deepEqual(forNetwork(layout['text-offset'], 'US:CA'), ['literal', [0, 0]]);
     assert.match(readFileSync(new URL('../shields/artwork/us_ca_2.o0_1.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 0 20 22" width="20" height="22"/);
-    assert.match(readFileSync(new URL('../shields/artwork/us_id_2.o2_-4.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 -8 24 28" width="24" height="28"/);
-    // The number is smaller from 3 characters where one file is for each number.
-    assert.deepEqual(forNetwork(layout['text-size'], 'US:WA'), ['step', LENGTH, 10, 3, 8, 4, 7]);
-    assert.deepEqual(forNetwork(layout['text-size'], 'US:CA'), ['case', ['>=', LENGTH, 4], 9, 10]);
+    assert.match(readFileSync(new URL('../shields/artwork/us_id_2.o2_-4.svg', import.meta.url), 'utf8'), /^<svg viewBox="0 0 24 28" width="24" height="28"[^>]*><g transform="matrix\(1 0 0 1 0 8\)">/);
+    // Where Americana sets the number across the lines of the artwork with a halo, the file has a white cutout behind
+    // the number: the box of the number, in the middle of the file (the map of DC, the outline of Oklahoma).
+    for (const [file, cutout] of [['us_dc.o0_3', '<rect x="2" y="10" width="16" height="8" rx="1.5" fill="#ffffff"/></svg>'], ['us_ok_3.o0_2', ' fill="#ffffff"/></svg>']])
+        assert.ok(readFileSync(new URL(`../shields/artwork/${file}.svg`, import.meta.url), 'utf8').trimEnd().endsWith(cutout), file);
+    // Each file is in the units of its pixels (a drawing in millimetres was a speck in map-jr-gl: the national
+    // highways of India, the Trans-Canada), names no shape that it does not have, and is an <svg> of the SVG namespace.
+    for (const file of readdirSync(new URL('../shields/artwork/', import.meta.url))) {
+        const svg = readFileSync(new URL(`../shields/artwork/${file}`, import.meta.url), 'utf8');
+        const [, w, h, W, H] = /^<svg viewBox="0 0 ([\d.]+) ([\d.]+)" width="([\d.]+)" height="([\d.]+)" xmlns="http:\/\/www.w3.org\/2000\/svg"/.exec(svg) ?? [];
+        assert.ok(w === W && h === H, file);
+        for (const [, id] of svg.matchAll(/href="#([^"]+)"/g)) assert.ok(svg.includes(` id="${id}"`), `${file}: #${id}`);
+    }
+    // The number on artwork is as large as fits in its room in the file for that many characters (`box`, from the
+    // padding of Americana): smaller from 3 characters where one file is for each number, and on a narrow file.
+    // (And in the ellipse that Americana gives the outline of Washington, inside its box.)
+    assert.deepEqual(forNetwork(layout['text-size'], 'US:WA'), ['step', LENGTH, 9, 3, 7, 4, 6]);
+    assert.deepEqual(forNetwork(layout['text-size'], 'US:CA'), ['step', LENGTH, 9, 3, 8.5, 4, 6.5, 5, 6]);
+    assert.deepEqual(forNetwork(layout['text-size'], 'IN:NH'), ['step', LENGTH, 9, 5, 7.5, 6, 6]);
+    assert.deepEqual(forNetwork(layout['text-size'], 'no such network'), ['case', ['>=', LENGTH, 4], 9, 10]);
     // A logo has no number and no plate.
     assert.deepEqual(look('US:NJ:NJTP'), {art: 'artwork_us_nj_njtp_noref', prefix: undefined, most: undefined});
     assert.equal(forNetwork(layout['text-field'], 'US:NJ:NJTP'), '');
@@ -225,6 +265,8 @@ test('the peaks of each rank are drawn, and a volcano and a pass have icons of t
             assert.match(JSON.stringify(layer(id).filter.at(-1)), /^\["!=",(\["get",)?"class"\]?,"saddle"\]$/, id);
             // (Elevation · radar draws the peaks as Elevation does, from the same zooms.)
             assert.equal(layer(id).minzoom, elevation.layers.find(l => l.id === id).minzoom, id);
+            // (Each name is 0.6 em below its icon, the minor peaks as the major ones.)
+            assert.deepEqual(layer(id).layout['text-offset'], [0, 0.6], id);
             for (const c of ['volcano', 'peak']) assert.ok(style.metadata['map-jr:images'][of(c)], `${id} ${c}`);
         }
         // A pass has the sign of a pass and the plain look of a minor peak, below the peaks.

@@ -5,6 +5,8 @@ templates, in place of a sprite sheet, and versions of the elevation styles for
 [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/). Each elevation style has a light and a dark branch, chosen by
 the global state property `color-scheme`.
 
+![Elevation around Chamonix, in the light and in the dark scheme](https://raw.githubusercontent.com/map-jr/map-jr-styles/main/docs/elevation.webp)
+
 ## The styles
 
 Pass a link as the `style` of the map. Each one is the latest release of version 1.
@@ -265,7 +267,9 @@ is not in the middle. Each shape has the slots `{{background}}`, `{{border}}`, `
 | `us_interstate` | US Interstates |
 | `us_highway` | US Highways |
 | `pill` | US state routes, in the colors of the state where its sign has some, and the networks Americana draws as a pill or an ellipse |
-| `hex` | German Autobahn, Italian autostrade, and the networks Americana draws as a horizontal hexagon |
+| `diamond` | Michigan and North Carolina, the networks Americana draws as a diamond |
+| `hex` | German Autobahn, and the networks Americana draws as a horizontal hexagon |
+| `hex_upright`, `octagon`, `pentagon`, `trapezoid`, `escutcheon`, `fishhead` | The networks Americana draws so: the motorways of Greece, Croatia, Serbia, Turkey and Malaysia; Italy and Albania; Argentina, Uruguay and the Philippines; the regional roads of Ontario; Virginia, Puerto Rico, Nova Scotia and Hong Kong; the state routes of Australia and the state highways of New Zealand |
 | `rect` | The other networks, with the colors of their signs or of their artwork; a neutral plate for a network that is not listed |
 
 A sign keeps its colors in both color schemes. Only the neutral plate follows the scheme (`PLATE` in
@@ -281,7 +285,15 @@ file of `shields/artwork/` is an image of the style by its URL
 (`"artwork_us_ca_2": "https://styles.map-jr.org/1/shields/us_ca_2.svg"`), and the map requests it when a road in view
 has its network. The image is `["coalesce", ["image", <artwork>], ["image", <plate>, {params}]]`: the plate shows
 until the artwork has loaded and when it does not load. The Interstate and the US Highway shield are drawn in
-`shields/shapes.mjs` and have no artwork. The MapLibre styles have the plates and none of the artwork, because a
+`shields/shapes.mjs` and have no artwork. The number on artwork is as large as fits in the room that
+Americana gives it in each file (its `padding`, and an ellipse where its `textLayout` has one), which
+`shields/networks.json` has as `box` and `fit`, and at most as large as on a plate. A route number that Americana
+draws in another way than its network (`overrideByRef`: the QEW of `CA:ON:primary`) is a network of its own in
+`shields/networks.json`, `<network>|<ref>`, and the shield layer matches on that name where a road has such a
+number. A network with a logo for a route with no number (`noref`: the Natchez Trace Parkway) has `<network>|`, and
+the layer lets a road with no number through for those networks. Where Americana sets the number
+across the lines of the artwork with a halo (DC and Oklahoma), the file has a cutout in the color of the halo behind
+the number. The MapLibre styles have the plates and none of the artwork, because a
 sprite cannot have an image from a URL.
 
 This needs a Map Jr. GL that asks for the first image of a `coalesce` and draws the next one in the meantime

@@ -4,6 +4,45 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.4.0 (2026-12-01)
+
+- The artwork of 39 road shields is drawn at its size: the national highways of India, the Trans-Canada Highway, the
+  expressways of Korea, the Arab Mashreq routes and others had a viewBox in millimetres, which Map Jr. GL drew as a
+  speck under the number. Each file of `shields/artwork/` now has a viewBox in its pixels, from 0.
+- The artwork of the Palisades Interstate Parkway (`US:PIPC`) loads: its file was not valid SVG. And 12 files (Maryland,
+  South Carolina, the Kentucky parkways, the expressways of China) no longer name a `#state_outline` they do not have.
+- The number on the artwork of a road shield is as large as fits in it, and no larger: it no longer runs past the
+  edges of a narrow file (the arrowheads of Arizona and of the Bureau of Indian Affairs, the outline of Washington,
+  the blossom of Taiwan, a number of 3 and 4 characters on a file of one size). The room of each file is the padding
+  that OSM Americana gives it, and an ellipse inside it where Americana has one (`box` and `fit` in
+  `shields/networks.json`).
+- The number of a route of Washington, DC and of Oklahoma is readable: their artwork, which keeps the map of the
+  District and the outline of the state, has a white cutout behind the number, where OSM Americana draws it across
+  the lines with a white halo.
+- A route of Michigan and of North Carolina is a white diamond with a black outline (`shield_diamond_2` to `_4`), as
+  OSM Americana draws them, in place of the pill.
+- An Interstate shield of 3 characters is narrower: 29 pixels in place of 33, as OSM Americana draws it (1.25 times
+  as wide as the shield of 2), with the number at 9.5 pixels. One of 4 characters is 34 pixels in place of 38.
+- Road shields have six more shapes of OSM Americana, for the 51 networks that it draws so: an upright hexagon (the
+  motorways of Greece, Croatia, Serbia, Turkey, Cyprus and Malaysia), an upright octagon (Italy, Albania), a plate
+  with a point down (Argentina, Uruguay, the Philippines), a trapezoid (the regional roads of Ontario, Nebraska),
+  an escutcheon (Virginia, Puerto Rico, Nova Scotia, Hong Kong) and a fishhead (the state routes of Australia, the
+  state highways of New Zealand), in place of the rounded rectangle.
+- A route number that OSM Americana draws in another way than the rest of its network has that look
+  (`overrideByRef`): the QEW of Ontario is blue on yellow, each lake of the Great Lakes Circle Tour has its logo,
+  Michigan 185 is a brown diamond, Arkansas 980 and Georgia 515 and 520 have the colors of their signs, and five
+  routes of the Yukon theirs. `shields/networks.json` has each as a network of its own, `<network>|<ref>`, and each
+  `match` of the shield layer is on that name where a road has such a number. (Not the belts of Pittsburgh and the
+  routes of Branson, which Americana draws with functions of its own.)
+- A route with no number has the logo that OSM Americana draws for it (`noref`), where it is the first route of the
+  road: the Natchez Trace and the Blue Ridge Parkway, the Florida, Kansas and Indiana turnpikes, the Great River Road
+  and 10 more. The shield layer lets a road with no number through for those networks alone. (The New York Thruway
+  and the Massachusetts Turnpike are the second route of their roads, after an Interstate, and the layer draws the
+  first.) Not in the MapLibre styles, which have no artwork.
+- A playground has the slide of Pinhead (`slide`) in place of the person on a swing.
+- The name of a minor peak and of a pass is 0.6 em below its icon, as that of a major peak, in place of 1 em.
+- The train in the white disc of a metro badge is larger: 10.8 pixels in place of 9.6.
+
 ## 1.3.0 (2026-12-01)
 
 - Road shields are drawn again. A shield no longer stretches around its number: each shape is drawn for each number
