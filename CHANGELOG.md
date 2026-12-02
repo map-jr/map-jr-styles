@@ -44,8 +44,10 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
   apart from the land of the dark scheme.
 - Buildings are a lighter grey in dark, with a lighter edge, so that they stand out from the green land, and the
   tint of built-up land is fainter in dark, so that the ground under a town stays green.
-- Buildings vary a little from zoom 15: each has a slightly different tone, by its id, drawn 15% (7% in dark) toward
-  the color that OSM gives it where it has one, such as the brick of Tokyo Station or the glass of a tower.
+- Buildings vary in color from zoom 15, more as the map comes closer: each has one of seven quiet tones by its id (warm
+  stone, cool grey, sand, blue grey and others), halfway to the plain tone at zoom 15.5 and whole from zoom 17.5, and
+  is drawn toward the color that OSM gives it where it has one, such as the brick of Tokyo Station or the glass of a
+  tower: 12% at zoom 15.5 and 25% from 17.5 (30% in 3D, as a façade shows it; about half as much in dark).
 - Pedestrian streets and squares, platforms and bridge decks (`road_area_pattern`) are flat fills with a fine edge, in
   a paving a little greyer than the land, a concrete grey and a light deck, where they were all one grey hatching,
   the same in both schemes, which also drew corridors under the ground. The image `pedestrian-hatch` is removed.

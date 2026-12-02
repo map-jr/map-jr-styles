@@ -94,7 +94,7 @@ or that it is open.
 | Minor roads in dark are a little darker than the buildings at zoom 17. | Open. |
 | POI badges: shops were a mustard yellow next to the orange of food, with a white glyph at 2.3:1, and education, worship and services were three alike greys; on the dark land a badge had no edge. | Done: a new palette (`pnpm run audit` lists it) and a light ring around each badge. |
 | Every track under Penn Station and Tokyo Station was drawn as at the ground: four levels of tracks, yards and crossovers. | Done: only main lines below ground, faint and dashed; yards and sidings thinner at the ground. |
-| Buildings were one flat tone, a slab over a whole block. | Done: a slight tone by id, and 15% of the OSM color, from zoom 15. |
+| Buildings were one flat tone, a slab over a whole block. | Done: seven tones by id that grow from zoom 15.5 to 17.5, and up to 25% of the OSM color (30% in 3D). |
 | Pedestrian squares, platforms and bridge decks had one grey hatching, the same in dark, and corridors under the ground had it too. | Done: flat fills with an edge, by kind. |
 | Ferry names floated over the harbor of New York, with no route drawn. | Done: dashed routes from zoom 10, names from zoom 15. |
 | 3D buildings show only when the map is tilted in Apple Maps. Here they start at zoom 16 whatever the pitch, so a map tilted at zoom 15 has flat buildings (as Google, from zoom 17). | Open: needs `["pitch"]` in paint expressions (below). |
