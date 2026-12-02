@@ -104,9 +104,10 @@ or that it is open.
 
 ## What Map Jr. GL could add
 
-0. **A bug: `to-color` of a value that is not a color fails the tile** (`E2106 Cannot read properties of null`), where
-   MapLibre GL JS uses the default value for that feature. Some buildings of OpenMapTiles have such a `colour`; the
-   style gives `to-color` a fallback, which avoids it.
+0. **A bug: a `to-color` that fails inside a color `interpolate` drops the whole tile**
+   ([map-jr/map-jr-gl#2918](https://github.com/map-jr/map-jr-gl/issues/2918)), where MapLibre GL JS draws that
+   feature in the default color. Some buildings of OpenMapTiles have a `colour` that is not a color; the style gives
+   each `to-color` a fallback, which avoids it. The fallback can stay after the fix.
 
 Each would let a style do what it cannot now. Proposals to file at
 [map-jr/map-jr-gl](https://github.com/map-jr/map-jr-gl/issues), with this file as the reason.
