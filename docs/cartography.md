@@ -40,8 +40,7 @@ the change and pass it to `--after`: `node test/compare.mjs --before dist/styles
   tried and turned down, as they made the map dull, and warm beiges for towns and buildings made the ground yellow.
 - **Water is named in italics**, in a deep blue of the water; oceans larger and spaced. Physical regions are in
   small, light, spaced italic capitals in a faint brown, as an atlas names them. Places are upright. States and
-  neighbourhoods are
-  spaced capitals, upright, in a muted red.
+  neighbourhoods are spaced capitals, upright, in a muted red.
 - **Dark is the same map under moonlight**, not an inverted one: the green base land of the dark branch stays, snow is
   a grey-blue and not a white glare, water is blue. Every color has a dark value (`pnpm run audit`).
 - **Every label reads**: a contrast of at least 3:1 with its halo, or with the land when it has none. The one
