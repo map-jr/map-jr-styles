@@ -10,7 +10,7 @@
     "natural_earth": {
       "type": "vector",
       "tiles": [
-        "https://styles.map-jr.org/data/ne-basemap-1.2.0/{z}/{x}/{y}.pbf"
+        "https://styles.map-jr.org/data/ne-basemap-1.3.0/{z}/{x}/{y}.pbf"
       ],
       "maxzoom": 7,
       "sparse": true
@@ -22,6 +22,15 @@
       ],
       "tileSize": 256,
       "maxzoom": 6
+    },
+    "us_detail": {
+      "type": "vector",
+      "tiles": [
+        "https://styles.map-jr.org/data/us-detail-1.3.0/{z}/{x}/{y}.pbf"
+      ],
+      "minzoom": 7,
+      "maxzoom": 10,
+      "sparse": true
     }
   },
   "state": {
@@ -163,6 +172,78 @@
       "source-layer": "landcover",
       "minzoom": 4,
       "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "urban"
+        ],
+        [
+          "any",
+          [
+            "<",
+            [
+              "zoom"
+            ],
+            7
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "country"
+            ],
+            "USA"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-antialias": false,
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#262b31",
+          "rgb(240, 240, 241)"
+        ],
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0,
+          6,
+          0.6
+        ]
+      },
+      "metadata": {
+        "map-jr:ssr": {
+          "simplify": 8,
+          "minSize": 48,
+          "minzoom": 4.17
+        }
+      }
+    },
+    {
+      "id": "landcover_urban_us",
+      "type": "fill",
+      "source": "us_detail",
+      "source-layer": "landcover",
+      "minzoom": 7,
+      "filter": [
         "==",
         [
           "get",
@@ -202,8 +283,7 @@
       "metadata": {
         "map-jr:ssr": {
           "simplify": 8,
-          "minSize": 48,
-          "minzoom": 4.17
+          "minSize": 48
         }
       }
     },
@@ -542,6 +622,198 @@
       "filter": [
         "all",
         [
+          "all",
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "secondary",
+              "minor"
+            ],
+            true,
+            false
+          ],
+          [
+            "<=",
+            [
+              "get",
+              "min_zoom"
+            ],
+            [
+              "zoom"
+            ]
+          ]
+        ],
+        [
+          "any",
+          [
+            "<",
+            [
+              "zoom"
+            ],
+            7
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "country"
+            ],
+            "USA"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#373d44",
+          "hsl(0, 0%, 92%)"
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          6,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.3,
+          8,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "secondary",
+            0.8,
+            0.6
+          ],
+          12,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "secondary",
+            1.8,
+            1.3
+          ]
+        ]
+      },
+      "metadata": {
+        "map-jr:ssr": {
+          "simplify": 8,
+          "minSize": 1,
+          "filter": [
+            "any",
+            [
+              "match",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "motorway",
+                "trunk",
+                "primary"
+              ],
+              true,
+              false
+            ],
+            [
+              "all",
+              [
+                ">=",
+                [
+                  "zoom"
+                ],
+                14
+              ],
+              [
+                "match",
+                [
+                  "get",
+                  "class"
+                ],
+                [
+                  "secondary",
+                  "tertiary"
+                ],
+                true,
+                false
+              ]
+            ],
+            [
+              "all",
+              [
+                ">=",
+                [
+                  "zoom"
+                ],
+                15
+              ],
+              [
+                "match",
+                [
+                  "get",
+                  "class"
+                ],
+                [
+                  "minor",
+                  "service",
+                  "minor_road",
+                  "street"
+                ],
+                true,
+                false
+              ]
+            ]
+          ],
+          "minzoom": 14
+        }
+      }
+    },
+    {
+      "id": "road_minor_us",
+      "type": "line",
+      "source": "us_detail",
+      "source-layer": "transportation",
+      "minzoom": 7,
+      "filter": [
+        "all",
+        [
           "match",
           [
             "get",
@@ -713,6 +985,163 @@
       "filter": [
         "all",
         [
+          "all",
+          [
+            "==",
+            [
+              "get",
+              "class"
+            ],
+            "primary"
+          ],
+          [
+            "<=",
+            [
+              "get",
+              "min_zoom"
+            ],
+            [
+              "zoom"
+            ]
+          ]
+        ],
+        [
+          "any",
+          [
+            "<",
+            [
+              "zoom"
+            ],
+            7
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "country"
+            ],
+            "USA"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#454c54",
+          "#e6e6e6"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          0.8,
+          10,
+          1.8,
+          13,
+          3.6
+        ]
+      },
+      "metadata": {
+        "map-jr:ssr": {
+          "simplify": 8,
+          "minSize": 1,
+          "filter": [
+            "any",
+            [
+              "match",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "motorway",
+                "trunk",
+                "primary"
+              ],
+              true,
+              false
+            ],
+            [
+              "all",
+              [
+                ">=",
+                [
+                  "zoom"
+                ],
+                14
+              ],
+              [
+                "match",
+                [
+                  "get",
+                  "class"
+                ],
+                [
+                  "secondary",
+                  "tertiary"
+                ],
+                true,
+                false
+              ]
+            ],
+            [
+              "all",
+              [
+                ">=",
+                [
+                  "zoom"
+                ],
+                15
+              ],
+              [
+                "match",
+                [
+                  "get",
+                  "class"
+                ],
+                [
+                  "minor",
+                  "service",
+                  "minor_road",
+                  "street"
+                ],
+                true,
+                false
+              ]
+            ]
+          ],
+          "minzoom": 5.3
+        }
+      }
+    },
+    {
+      "id": "road_primary_us",
+      "type": "line",
+      "source": "us_detail",
+      "source-layer": "transportation",
+      "minzoom": 7,
+      "filter": [
+        "all",
+        [
           "==",
           [
             "get",
@@ -835,8 +1264,7 @@
                 false
               ]
             ]
-          ],
-          "minzoom": 5.3
+          ]
         }
       }
     },
@@ -846,6 +1274,165 @@
       "source": "natural_earth",
       "source-layer": "transportation",
       "minzoom": 5,
+      "filter": [
+        "all",
+        [
+          "all",
+          [
+            "==",
+            [
+              "get",
+              "class"
+            ],
+            "motorway"
+          ],
+          [
+            "<=",
+            [
+              "get",
+              "min_zoom"
+            ],
+            [
+              "zoom"
+            ]
+          ]
+        ],
+        [
+          "any",
+          [
+            "<",
+            [
+              "zoom"
+            ],
+            7
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "country"
+            ],
+            "USA"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#50575f",
+          "hsl(0, 0%, 88%)"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          6,
+          0.8,
+          8,
+          1.4,
+          10,
+          2.2,
+          12,
+          3.2
+        ]
+      },
+      "metadata": {
+        "map-jr:ssr": {
+          "simplify": 8,
+          "minSize": 1,
+          "filter": [
+            "any",
+            [
+              "match",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "motorway",
+                "trunk",
+                "primary"
+              ],
+              true,
+              false
+            ],
+            [
+              "all",
+              [
+                ">=",
+                [
+                  "zoom"
+                ],
+                14
+              ],
+              [
+                "match",
+                [
+                  "get",
+                  "class"
+                ],
+                [
+                  "secondary",
+                  "tertiary"
+                ],
+                true,
+                false
+              ]
+            ],
+            [
+              "all",
+              [
+                ">=",
+                [
+                  "zoom"
+                ],
+                15
+              ],
+              [
+                "match",
+                [
+                  "get",
+                  "class"
+                ],
+                [
+                  "minor",
+                  "service",
+                  "minor_road",
+                  "street"
+                ],
+                true,
+                false
+              ]
+            ]
+          ],
+          "minzoom": 5.13
+        }
+      }
+    },
+    {
+      "id": "road_motorway_us",
+      "type": "line",
+      "source": "us_detail",
+      "source-layer": "transportation",
+      "minzoom": 7,
       "filter": [
         "all",
         [
@@ -973,8 +1560,7 @@
                 false
               ]
             ]
-          ],
-          "minzoom": 5.13
+          ]
         }
       }
     },
@@ -982,6 +1568,95 @@
       "id": "boundary_county",
       "type": "line",
       "source": "natural_earth",
+      "source-layer": "boundary",
+      "minzoom": 7,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "admin_level"
+          ],
+          6
+        ],
+        [
+          "any",
+          [
+            "<",
+            [
+              "zoom"
+            ],
+            7
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "country"
+            ],
+            "USA"
+          ]
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "rgba(107, 116, 125, 0.7)",
+          "rgba(184, 192, 201, 0.5)"
+        ],
+        "line-dasharray": [
+          2,
+          1
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0,
+          8,
+          0.6
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.5,
+          12,
+          1
+        ]
+      },
+      "metadata": {
+        "map-jr:ssr": {
+          "simplify": 8,
+          "minSize": 32,
+          "minzoom": 7.09
+        }
+      }
+    },
+    {
+      "id": "boundary_county_us",
+      "type": "line",
+      "source": "us_detail",
       "source-layer": "boundary",
       "minzoom": 7,
       "filter": [
@@ -1052,6 +1727,85 @@
       "source": "natural_earth",
       "source-layer": "boundary",
       "minzoom": 3,
+      "filter": [
+        "all",
+        [
+          "all",
+          [
+            "==",
+            [
+              "get",
+              "admin_level"
+            ],
+            4
+          ],
+          [
+            "<=",
+            [
+              "get",
+              "min_zoom"
+            ],
+            [
+              "+",
+              [
+                "zoom"
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "any",
+          [
+            "<",
+            [
+              "zoom"
+            ],
+            7
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "country"
+            ],
+            "USA"
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "rgba(107, 116, 125, 0.7)",
+          "rgba(184, 192, 201, 0.5)"
+        ],
+        "line-dasharray": [
+          2,
+          1
+        ],
+        "line-width": 1.25
+      },
+      "metadata": {
+        "map-jr:ssr": {
+          "simplify": 8,
+          "minSize": 32
+        }
+      }
+    },
+    {
+      "id": "boundary_state_us",
+      "type": "line",
+      "source": "us_detail",
+      "source-layer": "boundary",
+      "minzoom": 7,
       "filter": [
         "all",
         [

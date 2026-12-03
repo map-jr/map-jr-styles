@@ -10,6 +10,15 @@ map increases the second number, and a fix increases the third. See [Release](RE
   borders: a faint line from zoom 7 to 8, and small names from zoom 8 or 9 (see docs/cartography.md). They need the
   counties of `ne-basemap.pmtiles` of the next release of map-jr/natural-earth-tiles; with the tiles of 1.2.0 there is
   nothing to draw.
+- Elevation Atlas and Elevation Radar Atlas draw the United States in detail from zoom 7: the borders of states and
+  counties and the urban areas of the Census Bureau at 1:500,000, and the primary and secondary roads of TIGER/Line,
+  with the shields of their routes (state routes too), from `us-detail.pmtiles` of map-jr/natural-earth-tiles, as tiles
+  of `https://styles.map-jr.org/data/us-detail-1.3.0/{z}/{x}/{y}.pbf`. They are in the public domain, so a map still
+  needs no credit. Around Philadelphia a border has a point every 350 m, where Natural Earth has one every 3.7 km, and a
+  road one every 33 to 55 m, where it has one every 3.5 km. Each layer of the base map that draws these features has a
+  copy on the new source (`useDetail` in styles/elevation-atlas.mjs), and leaves out the features of the United States
+  from zoom 7. The base map is that of v1.3.0 (`ne-basemap-1.3.0`), which has the `country` that this needs. Not
+  released until v1.3.0 of natural-earth-tiles is: DATA in scripts/data.mjs needs the SHA-256 of its two archives.
 
 ## 1.6.0 (2026-12-03)
 

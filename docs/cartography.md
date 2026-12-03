@@ -112,6 +112,12 @@ The same rules on Natural Earth alone (see the README). What differs, and why:
   before), a country and a sea from the zoom before their `min_label`.
 - Roads have the hierarchy of Elevation from zoom 5: a motorway is an expressway of Natural Earth, a major highway a
   primary road, and the rest are light lines. Shields from zoom 7.
+- From zoom 7 the United States is drawn from the data of the Census Bureau (`us-detail.pmtiles`): the borders of
+  states and counties and the urban areas at 1:500,000, and the roads of TIGER, in the same layers and look as those of
+  Natural Earth, which stop at zoom 7 there. TIGER has many more US and state routes than Natural Earth has highways,
+  so they come in a zoom apart: Interstates and US routes at 7, state routes at 8, the others at 9; at the seam the map
+  gains about as many roads as a zoom of Natural Earth does. The coast and the rivers stay those of Natural Earth (open:
+  at zoom 10 and above the Delaware at Philadelphia is still the coarse sea of Natural Earth, which a road can cross).
 - The counties of the United States (the admin-2 of Natural Earth) are a detail for a map zoomed in, not a level of the
   map: their borders are the dashed line of the states, thinner (0.4 to 1 px) and at half its opacity, fading in from
   zoom 7 to 8, under the borders of states. Their names are in the muted red of the states, in regular spaced capitals
