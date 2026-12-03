@@ -23,8 +23,10 @@ map increases the second number, and a fix increases the third. See [Release](RE
   the protocol of PMTiles, and the edge caches each tile. The sources are `sparse: true`: where a folder has no tile
   (404), Map Jr. GL and MapLibre GL JS from 6.18 draw the nearest ancestor, and an older MapLibre GL JS an empty
   tile. The names of regions of Elevation and Elevation Zero now come
-  from `https://styles.map-jr.org/data/ne-regions-1.1.0/{z}/{x}/{y}.pbf`, and their source has no `attribution` (it was
-  empty, to replace the credit in the metadata of the archive).
+  from `https://styles.map-jr.org/data/ne-regions-1.2.0/{z}/{x}/{y}.pbf`, the regions of the release v1.2.0 of
+  map-jr/natural-earth-tiles, whose archive names no credit, and their source has no `attribution` (it was empty, to
+  replace the credit in the metadata of the archive of v1.1.0). The base maps of the atlas styles come from the same
+  release.
 - The MapLibre versions of Elevation and Elevation Zero have the names of regions (`region_label`), which they left
   out when they were a PMTiles archive. They still leave out the contour lines.
 - The names of the styles have no "·" in the README: Elevation Zero, Elevation Radar, Elevation Atlas.

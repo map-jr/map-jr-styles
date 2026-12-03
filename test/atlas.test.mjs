@@ -28,7 +28,7 @@ test('the atlas styles read only Natural Earth, and name no credit', () => {
 test('the tiles that the atlas styles read are of archives in DATA, which a release unpacks and uploads', () => {
     const folders = style => Object.values(style.sources).map(s => /\/data\/([^/]+)\//.exec(s.tiles?.[0] ?? '')?.[1]).filter(Boolean).sort();
     // (Radar has no names of regions.)
-    assert.deepEqual(folders(atlas), ['ne-basemap-1.2.0', 'ne-regions-1.1.0']);
+    assert.deepEqual(folders(atlas), ['ne-basemap-1.2.0', 'ne-regions-1.2.0']);
     assert.deepEqual(folders(radar), ['ne-basemap-1.2.0']);
     for (const folder of folders(atlas)) assert.equal(DATA[`${folder}.pmtiles`]?.tiles, true, folder);
 });

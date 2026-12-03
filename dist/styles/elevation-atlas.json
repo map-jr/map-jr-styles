@@ -302,7 +302,7 @@
     "natural_earth_regions": {
       "type": "vector",
       "tiles": [
-        "https://styles.map-jr.org/data/ne-regions-1.1.0/{z}/{x}/{y}.pbf"
+        "https://styles.map-jr.org/data/ne-regions-1.2.0/{z}/{x}/{y}.pbf"
       ],
       "maxzoom": 5,
       "sparse": true

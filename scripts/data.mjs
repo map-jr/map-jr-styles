@@ -23,18 +23,20 @@ import {PMTiles} from 'pmtiles';
  * The files, by their name in data/: where each comes from and its SHA-256. A GitHub release asset is the same file
  * for as long as the release exists, and its SHA-256 is in the SHA256SUMS of the release.
  */
+// (/data/ keeps the files that it had: ne-regions-1.1.0.pmtiles, which the styles of 1.5.0 read, stays there.)
 export const DATA = {
-    'ne-regions-1.1.0.pmtiles': {
-        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.1.0/ne-regions.pmtiles',
-        // (From the SHA256SUMS of v1.1.0 of map-jr/natural-earth-tiles.)
-        sha256: '42adbce54e9b1726a3a2ac1c336139cd903d5a40df6a77c66429c5868b5028dc',
+    // The names of regions (REGIONS in lib/terrain.mjs).
+    'ne-regions-1.2.0.pmtiles': {
+        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.2.0/ne-regions.pmtiles',
+        // (From the SHA256SUMS of v1.2.0 of map-jr/natural-earth-tiles.)
+        sha256: '75567749e1a176485ee5927a4c76bfb72069a1673881f4891965442ee56fddcd',
         tiles: true,
     },
-    // The base map of Elevation Atlas (BASEMAP in styles/elevation-atlas.mjs). The release that first has it is not
-    // made yet: its SHA-256 goes here from the SHA256SUMS of that release, and until then this file stops a release.
+    // The base map of Elevation Atlas and Elevation Radar Atlas (BASEMAP in styles/elevation-atlas.mjs).
     'ne-basemap-1.2.0.pmtiles': {
         url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.2.0/ne-basemap.pmtiles',
-        sha256: '',
+        // (From the SHA256SUMS of v1.2.0 of map-jr/natural-earth-tiles.)
+        sha256: 'cb7fb9bbb6614943b92d2d6035edab8c6c4efa27a634d20931f4a8e5a832dc1d',
         tiles: true,
     },
 };
