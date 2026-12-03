@@ -3,7 +3,7 @@
 // Natural Earth at low zooms, which is an image source.
 import {useIcons, useShields, retune, scheme, peaks, relief, layer, names, ssr} from '../lib/style.mjs';
 import {usePoi, usePeakIcons} from '../lib/poi.mjs';
-import {contours, bathymetry, regions} from '../lib/terrain.mjs';
+import {contours, regions} from '../lib/terrain.mjs';
 import {ICON_DARK, PLATE, SHIELDS} from './shared.mjs';
 import {ICONS, CATEGORIES, SHAPES, NAMED, HIDDEN, PEAKS} from './poi.mjs';
 
@@ -32,14 +32,11 @@ export const PAIRS = {
     '#070f19|hsl(39, 21%, 33%)':'#15231d',
     '#80b7d1|#2f6ea6':'#b9dcf5',
     '#17232c|rgba(222, 241, 255, 0.7)':'rgba(29, 58, 86, 0.6)',
-    'rgb(178, 198, 204)|rgb(234, 244, 251)':'rgb(150, 170, 173)',
     '#c0cdd0|#2b72d4':'#8fc0ff',
     '#203b35|rgba(212, 240, 183, 1)':'#4fa468',
     '#203b35|rgba(148, 228, 93, 1)':'#4fb35a',
     '#203b35|rgba(143, 221, 90, 1)':'#5cbd66',
     'rgb(132, 146, 140)|rgb(214, 214, 214)':'rgb(112, 114, 102)',
-    '#3c4a54|rgba(200, 197, 194, 0.4)':'rgba(110, 126, 136, 0.4)',
-    '#3c4a54|rgb(212, 209, 206)':'#6e7e88',
 };
 // Dark values that have no pair above.
 const OLD = {'#152029': '#27343c', '#17232c': '#22303a', '#82929c': '#9eabb3', '#e4e9e9': '#eef2f2'};
@@ -76,6 +73,15 @@ function build(style, icons, {artwork = true, maplibre = false} = {}) {
     usePoi(style, icons, {icons: ICONS, categories: CATEGORIES, shapes: SHAPES, named: NAMED});
     useIcons(style, icons, ICON_DARK, PLATE.dark);
     names(style);
+
+    // Aerodromes that are not airports (no IATA code, or a private or other field): a name from zoom 11, smaller and
+    // in a grey blue, below the airports, which win a place over it, and with a smaller badge.
+    const airport = layer(style, 'aerodrome_label'), field = structuredClone(airport);
+    Object.assign(field, {id: 'aerodrome_label_minor', minzoom: 11, filter: ['any', ['match', ['get', 'class'], ['other', 'private'], true, false], ['!', ['has', 'iata']]]});
+    Object.assign(field.layout, {'text-field': structuredClone(layer(style, 'place_village').layout['text-field']), 'text-size': 11, 'icon-size': 0.75, 'text-offset': [0, 0.85],
+        'text-font': ['system-ui Regular', 'Segoe UI Regular', 'Roboto Regular', 'sans-serif']});
+    Object.assign(field.paint, {'text-color': scheme('#a9c3dd', '#5b7896'), 'text-halo-width': 1.2});
+    style.layers.splice(style.layers.indexOf(airport), 0, field);
 
     // Stations from zoom 12; bus and tram stops only when close in.
     const local = structuredClone(transit);
@@ -116,14 +122,12 @@ function build(style, icons, {artwork = true, maplibre = false} = {}) {
 }
 
 /**
- * The relief that the source style cannot have, as it needs sources of its own: the depth of the sea, the names of
- * mountain ranges and deserts, and contour lines. Not for MapLibre GL JS, which reads PMTiles and makes contour lines
+ * The relief that the source style cannot have, as it needs sources of its own: the names of mountain ranges and
+ * deserts, and contour lines. (The depth of the sea was tried and left out.) Not for MapLibre GL JS, which reads PMTiles and makes contour lines
  * only with plugins.
  */
 function terrain(style, {maplibre}) {
     if (maplibre) return;
-    // The depth of the sea.
-    bathymetry(style, {above: 'water', light: DEPTHS.light, dark: DEPTHS.dark});
     // The names of ranges, deserts and other regions, in a light italic and a soft brown, as an atlas has them (and
     // unlike the names of states), as the lowest labels: they tell what the land is, and give way to the names of places.
     regions(style, {before: 'road_one_way_arrow', font: ['system-ui Italic', 'Segoe UI Italic', 'Roboto Italic', 'sans-serif'],
@@ -133,11 +137,6 @@ function terrain(style, {maplibre}) {
         color: {minor: scheme('rgba(206, 228, 214, 0.16)', 'rgba(140, 104, 66, 0.2)'), major: scheme('rgba(206, 228, 214, 0.3)', 'rgba(140, 104, 66, 0.36)')},
         label: scheme('rgba(214, 232, 220, 0.75)', 'rgba(128, 92, 58, 0.85)'), halo: scheme('rgba(59, 82, 71, 0.7)', 'rgba(255, 250, 248, 0.7)')});
 }
-/** The color of the sea by its depth in metres, on the water of the source (the shelf, to 200 m). */
-const DEPTHS = {
-    light: [[200, '#92d0f9'], [1000, '#8ac9f6'], [2000, '#84c3f3'], [4000, '#7bbbef'], [6000, '#72b2ea'], [10000, '#66a6e2']],
-    dark: [[200, '#396f9c'], [1000, '#356893'], [2000, '#31618b'], [4000, '#2d5a83'], [6000, '#29527a'], [10000, '#23486d']],
-};
 
 /** "Elevation · zero": the elevation tiles are removed, with their layers, `terrain` and the peaks. */
 function zero(style, icons, options) {

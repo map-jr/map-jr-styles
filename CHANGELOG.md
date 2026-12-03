@@ -13,22 +13,20 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
   the unit of `elevation-unit` (every 50, 25, 20 and 10 m). Map Jr. GL makes them in the browser from the elevation
   tiles (`contour_ft`, `contour_m` and their labels). The new global state `contours` (true by default) switches them
   off, and `relief` switches them off with the hillshade. Not in Elevation · zero, nor in the MapLibre styles.
-- The depth of the sea: bands of blue that grow darker from 200 to 10,000 m (`water_depth`), from the bathymetry of
-  Natural Earth, until zoom 9.
 - The names of mountain ranges, deserts, plateaus, plains and basins, as an atlas has them (`region_label`): the Andes,
   the Amazon Basin, the Atacama Desert, the Alps, in small, light, spaced italic capitals in a soft brown with a soft halo, from zoom 2
   to 9, below every other label.
   They are the regions of Natural Earth, 482 names in 25 languages, which follow the global state `language`.
-- Both come from a PMTiles archive at `https://styles.map-jr.org/data/natural-earth-physical-5.1.2.pmtiles`
+- They come from a PMTiles archive at `https://styles.map-jr.org/data/natural-earth-physical-5.1.2.pmtiles`
   (`data/`, built by `pnpm run update-physical`). Not in the MapLibre styles.
-- Roads have an order that reads without their shields, by tone and width and not by color: a motorway is a darker
-  slate grey than the other roads (the lightest grey in dark) and wider at each zoom, trunk and primary roads are a mid
-  grey and wider at middle zooms than before, and secondary roads are lighter. Each has a halo of the land around it, as
+- Roads have an order that reads without their shields, by tone and width and not by color: a motorway is the darkest
+  slate grey (the lightest grey in dark) and the widest, trunk and primary roads are a darker grey than before and wider
+  at every zoom from 7, and secondary roads are lighter. Each has a halo of the land around it, as
   the major roads had, in place of a grey edge.
-- Built-up land has a faint grey tint from zoom 8 (`landuse_urban`): homes, shops and offices, industry. A city reads
+- Built-up land has a warm grey tint from zoom 8 (`landuse_urban`): homes, shops and offices, industry. A city reads
   as a city before its streets.
-- Glaciers are blue-white on the light map, where they were the color of the land, and the grey-blue of snow under the
-  moon in the dark, where they were a glare of white. Bare rock and scree (`landcover_rock`) and wetland
+- Glaciers are a snow white on the light map, opaque, where they were a faint grey over the land, and a neutral pale
+  grey in the dark, where they were a glare of white. (A blue-white was tried and did not read as snow.) Bare rock and scree (`landcover_rock`) and wetland
   (`landcover_wetland`) have colors of their own.
 - A park has no outline below zoom 8, where the outlines of national forests made a mesh.
 - Buildings fade in from zoom 13 to 14, where they appeared at once. They are grey footprints that are seen against
@@ -44,21 +42,21 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
   and parks keep their bright orange and green. A badge has a ring of a darker shade of its own color (82% of it), which
   keeps it apart from the light and the dark land, in place of a grey rim, and a brighter sheen at its top. The laptop of electronics is drawn at 85%, as it
   filled its badge more than the other glyphs.
-- Buildings are a lighter grey in dark, with a lighter edge, so that they stand out from the green land, and the
-  tint of built-up land is fainter in dark, so that the ground under a town stays green.
-- Buildings vary in color from zoom 15, more as the map comes closer: each has one of seven steps of a neutral grey by its id,
-  lighter or darker, halfway to the plain tone at zoom 15.5 and whole from zoom 17.5, and
-  is drawn toward the color that OSM gives it where it has one, such as the brick of Tokyo Station or the glass of a
-  tower: 12% at zoom 15.5 and 25% from 17.5 (30% in 3D, as a façade shows it; about half as much in dark).
+- Buildings vary in color from zoom 13: each has one of seven steps of the warm tone of 1.4 (of a slate in dark) by its
+  id, halfway at zoom 13 and whole from 15, and is drawn toward the color that OSM gives it where it has one, such as
+  the brick of Tokyo Station: 12% at zoom 15 and 25% from 17.5 (30% in 3D, as a façade shows it; about half as much in
+  dark). Buildings in dark are darker than the roads of their streets.
 - Pedestrian streets and squares, platforms and bridge decks (`road_area_pattern`) are flat fills with a fine edge, in
   a paving a little greyer than the land, a concrete grey and a light deck, where they were all one grey hatching,
   the same in both schemes, which also drew corridors under the ground. The image `pedestrian-hatch` is removed.
-- Ferry routes are drawn, as a dashed blue line on the water from zoom 10 (`ferry`), and their names only from zoom 15
+- Ferry routes are drawn, as a dashed blue line on the water from zoom 10 (`ferry`), and their names from zoom 12
   (`ferry_label`), in the italics of water. The names floated over the harbor of New York with no line under them, as
   the road labels took them.
 - Fountains are not named as water (`water_name_point_non_ocean`): OpenMapTiles has the basin of a fountain as a lake,
   and the old town of Geneva had a dozen names of fountains in the blue italics of water from zoom 15. A name with the
   word for fountain in one of 13 languages is left out.
+- Aerodromes that are not airports (a private or other field, or one with no IATA code) are named from zoom 11
+  (`aerodrome_label_minor`), smaller, in a grey blue and with a smaller badge, below the airports.
 - Rivers are drawn from zoom 8, and wider. The names of water are in italics, in a deep blue, and the names of the
   oceans are larger and spaced.
 - The names of stations and airports in the light scheme are a darker blue (`#2b72d4`): their contrast with their halo

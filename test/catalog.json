@@ -69,6 +69,9 @@
     {"id": "sunnyside-yard", "center": [-73.928, 40.7485], "zooms": [15], "tags": ["rail", "yard", "us"], "note": "A rail yard: sidings and spurs beside the main lines."},
     {"id": "times-square", "center": [-73.9855, 40.758], "zooms": [17.5], "tags": ["city", "pedestrian", "dense", "us"], "note": "Pedestrian plazas in the street grid."},
     {"id": "nyc-harbor", "center": [-74.03, 40.665], "zooms": [11.5, 13.5], "tags": ["water", "ferry", "city", "us"], "note": "Ferry routes across the harbor, and their names."},
+    {"id": "redhill", "center": [-0.16, 51.2], "zooms": [12], "tags": ["airport", "aerodrome"], "note": "Gatwick, an airport, beside Redhill Aerodrome, a small field."},
+    {"id": "bay-airfields", "center": [-122.15, 37.55], "zooms": [10.5], "tags": ["airport", "aerodrome", "city"], "note": "Airports of the Bay Area beside general aviation fields."},
+    {"id": "london-streets", "center": [-0.12, 51.507], "zooms": [14, 15], "tags": ["city", "labels"], "note": "Street names and buildings as they appear."},
     {"id": "jfk", "center": [-73.785, 40.645], "zooms": [13.5], "tags": ["airport", "city"], "note": "Runways, taxiways, terminals."},
     {"id": "telluride", "center": [-107.81, 37.938], "zooms": [14], "tags": ["town", "mountains", "contours", "us"], "note": "A small town in a box canyon: contours and streets."}
   ]

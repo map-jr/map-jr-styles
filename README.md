@@ -13,8 +13,8 @@ Pass a link as the `style` of the map. Each one is the latest release of version
 
 | Style | Map Jr. GL | MapLibre GL JS 5.16+ | What it is |
 |---|---|---|---|
-| Elevation | [elevation.json](https://styles.map-jr.org/1/elevation.json) | [maplibre/elevation.json](https://styles.map-jr.org/1/maplibre/elevation.json) | A full-color terrain map, with contour lines, the depth of the sea and the names of mountain ranges and deserts. Dark is the same map under bright moonlight. The global state `relief` switches off the hillshade, the contour lines and the labels of peaks. |
-| Elevation · zero | [elevation-zero.json](https://styles.map-jr.org/1/elevation-zero.json) | [maplibre/elevation-zero.json](https://styles.map-jr.org/1/maplibre/elevation-zero.json) | Elevation without the elevation tiles: no hillshade, no contour lines, no 3D terrain, no labels of peaks. It keeps the shaded relief of Natural Earth at low zooms, the depth of the sea and the names of regions. |
+| Elevation | [elevation.json](https://styles.map-jr.org/1/elevation.json) | [maplibre/elevation.json](https://styles.map-jr.org/1/maplibre/elevation.json) | A full-color terrain map, with contour lines and the names of mountain ranges and deserts. Dark is the same map under bright moonlight. The global state `relief` switches off the hillshade, the contour lines and the labels of peaks. |
+| Elevation · zero | [elevation-zero.json](https://styles.map-jr.org/1/elevation-zero.json) | [maplibre/elevation-zero.json](https://styles.map-jr.org/1/maplibre/elevation-zero.json) | Elevation without the elevation tiles: no hillshade, no contour lines, no 3D terrain, no labels of peaks. It keeps the shaded relief of Natural Earth at low zooms and the names of regions. |
 | Elevation · radar | [elevation-radar.json](https://styles.map-jr.org/1/elevation-radar.json) | [maplibre/elevation-radar.json](https://styles.map-jr.org/1/maplibre/elevation-radar.json) | A neutral base for an overlay (a choropleth, snowfall), with relief and peaks for context, which the global state `relief` switches off too. |
 | OpenFreeMap Bright | [openfreemap-bright.json](https://styles.map-jr.org/1/openfreemap-bright.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/bright) | The styles of OpenFreeMap as they are, with the images of the sprite inside the style. For MapLibre, use the styles of OpenFreeMap itself. |
 | OpenFreeMap Dark | [openfreemap-dark.json](https://styles.map-jr.org/1/openfreemap-dark.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/dark) | 〃 |
@@ -87,9 +87,8 @@ Each differs from the Map Jr. GL style in three things:
   (`https://tiles.openfreemap.org/fonts/`), so the labels look less like the platform than in Map Jr. GL.
 - **No `map-jr:` metadata.** MapLibre has no server render and no SVG images, so `map-jr:ssr` and `map-jr:images` are
   removed.
-- **No contour lines, no depth of the sea, no names of regions.** MapLibre GL JS makes contour lines and reads PMTiles
-  only with plugins, so Elevation and Elevation · zero leave out the layers `contour_*`, `water_depth` and
-  `region_label`, their sources, and the global state `contours`.
+- **No contour lines and no names of regions.** MapLibre GL JS makes contour lines and reads PMTiles
+  only with plugins, so Elevation and Elevation · zero leave out the layers `contour_*` and `region_label`, their sources, and the global state `contours`.
 
 MapLibre GL JS reads the global state `relief` of Elevation and of Elevation · radar from 5.16.0. With `relief` false
 Elevation · radar loads no elevation tiles, and its attribution leaves out Mapterhorn. The OpenFreeMap styles have no
@@ -317,11 +316,12 @@ metres, made in the browser from the elevation tiles; `elevation-unit` shows the
 nothing. Their intervals by zoom are `CONTOURS` (200 ft at zoom 11, 100 ft at 13, 50 ft at 14, 20 ft at 16, and about
 the same in metres), and the major lines (every fifth) have labels, below every other label.
 
-The depth of the sea (`water_depth`) and the names of mountain ranges, deserts, plateaus, plains and basins
-(`region_label`) come from Natural Earth, in `data/natural-earth-physical-5.1.2.pmtiles`, which a release (and each
-push to `main`) uploads to `https://styles.map-jr.org/data/`. The depth is bands of 200 to 10,000 m that fade out from
-zoom 6 to 9, where the coast of OpenMapTiles is finer than the bands. A region is named from a zoom before the one of
-Natural Earth (`min_label`) to zoom 9, in small, light, spaced italic capitals, as an atlas names them. Elevation · zero has both.
+The names of mountain ranges, deserts, plateaus, plains and basins (`region_label`) come from Natural Earth, in
+`data/natural-earth-physical-5.1.2.pmtiles`, which a release (and each push to `main`) uploads to
+`https://styles.map-jr.org/data/`. A region is named from a zoom before the one of Natural Earth (`min_label`) to zoom
+9, in small, light, spaced italic capitals, as an atlas names them. Elevation · zero has them too. The archive also has
+the depth of the sea in bands of 200 to 10,000 m (the layer `bathymetry`), which `bathymetry` of `lib/terrain.mjs`
+draws, but no style uses it now.
 `pnpm run update-physical` builds the file again (it needs tippecanoe).
 
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:

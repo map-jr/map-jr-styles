@@ -58,7 +58,7 @@ or that it is open.
 
 | Finding | Status |
 |---|---|
-| The sea was one flat blue, where Apple and Google show its depth. | Done: `water_depth`, the bathymetry of Natural Earth. |
+| The sea was one flat blue, where Apple and Google show its depth. | Tried: the bathymetry of Natural Earth (`water_depth`), turned down. The archive keeps the layer. |
 | No names of mountain ranges, deserts or basins: at zoom 3 the Andes, the Sahara and the Amazon had no name. | Done: `region_label`, the regions of Natural Earth. |
 | Countries of rank 3 and lower were in italics, the type of water. | Done: upright, as the others. |
 | Regions of each country (the voivodeships of Poland, the regions of France) fill Europe at zoom 4, as densely as the states of the US. | Open: the `state` layer could take only a rank of 1 or 2 below zoom 5. |
@@ -142,7 +142,7 @@ to load from where they are.
 
 | Data | What it gives | How | Status |
 |---|---|---|---|
-| Natural Earth bathymetry, 1:10m | The depth of the sea in bands | `scripts/physical-pmtiles.mjs`, 5 MB with the regions | Done |
+| Natural Earth bathymetry, 1:10m | The depth of the sea in bands | `scripts/physical-pmtiles.mjs`, 5 MB with the regions | Tried and turned down; the archive keeps it |
 | Natural Earth regions, 1:10m | Names of ranges, deserts, plateaus, basins in 25 languages | The same archive | Done |
 | `ne2sr.pmtiles` of [map-jr/natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles) (release v1.0.0, 19 MB) | The shaded relief without the seam at 180°, at 512 pixels | Upload it to `/data/` and set the URL of `natural_earth_shaded_relief` to `pmtiles://`. As 19 MB is large for git, `publish.mjs` could download the files of a list of releases (with their SHA-256) in place of `data/`. That repository is also the better home for the build of the physical archive, which is Natural Earth too. | Proposed |
 | Natural Earth marine areas, 1:10m | The names of seas, gulfs, bays and straits at low zooms, where OpenMapTiles has few | A layer of the physical archive, with the label points made as for the regions; the style shows them where `water_name` has none (by class, or below zoom 6) | Proposed |
