@@ -4,6 +4,12 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.5.1 (2026-12-03)
+
+- The names of regions come from `ne-regions-1.1.1.pmtiles`, a copy of the release v1.1.1 of map-jr/natural-earth-tiles,
+  whose metadata has no attribution. The source `natural_earth_regions` no longer sets an empty `attribution` to hide
+  the one of 1.1.0. The map shows no credit for Natural Earth, as in 1.5.0, because it is in the public domain.
+
 ## 1.5.0 (2026-12-03)
 
 Elevation and Elevation · zero, after an audit at about 60 places of each kind and zoom

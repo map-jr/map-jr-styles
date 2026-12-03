@@ -26,8 +26,7 @@
     },
     "natural_earth_regions": {
       "type": "vector",
-      "url": "pmtiles://https://styles.map-jr.org/data/ne-regions-1.1.0.pmtiles",
-      "attribution": ""
+      "url": "pmtiles://https://styles.map-jr.org/data/ne-regions-1.1.1.pmtiles"
     },
     "contours_ft": {
       "type": "contour",

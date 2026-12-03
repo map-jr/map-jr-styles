@@ -322,8 +322,8 @@ and documents it. `scripts/data.mjs` copies the file to `data/ne-regions-<versio
 SHA-256 in its `DATA`, and a release (and each push to `main`) uploads it to `https://styles.map-jr.org/data/` with the
 rest of `data/`. The file is not in the repository: run `pnpm run data` once after a clone, for the preview, the demo
 and `test/compare.mjs`. A region is named from a zoom before the one of Natural Earth (`min_label`) to zoom 9, in
-small, light, spaced italic capitals, as an atlas names them. Elevation · zero has them too. The source has an empty
-`attribution`, which replaces the credit in the archive's metadata: Natural Earth is in the public domain.
+small, light, spaced italic capitals, as an atlas names them. Elevation · zero has them too. They show no
+credit: Natural Earth is in the public domain, and the archive has no `attribution` in its metadata.
 
 A new release of the regions is a new name: add it to `DATA` with the SHA-256 of the `SHA256SUMS` of its release, and
 change `REGIONS` in `lib/terrain.mjs` in the same change.

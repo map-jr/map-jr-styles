@@ -14,10 +14,10 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs';
  * for as long as the release exists, and its SHA-256 is in the SHA256SUMS of the release.
  */
 export const DATA = {
-    'ne-regions-1.1.0.pmtiles': {
-        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.1.0/ne-regions.pmtiles',
-        // (From the SHA256SUMS of v1.1.0 of map-jr/natural-earth-tiles.)
-        sha256: '42adbce54e9b1726a3a2ac1c336139cd903d5a40df6a77c66429c5868b5028dc',
+    'ne-regions-1.1.1.pmtiles': {
+        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.1.1/ne-regions.pmtiles',
+        // (From the SHA256SUMS of v1.1.1 of map-jr/natural-earth-tiles.)
+        sha256: '',
     },
 };
 

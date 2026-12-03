@@ -9,7 +9,7 @@
 //   shields/<name>.svg     the artwork of the road shields (shields/artwork/), which the elevation styles load from here
 //   version.json           {version, commit} of what the folder has
 // Both also upload data/ to /data/, outside the version folders: files that examples and the styles read, such as
-// natural-earth-5.1.2.pmtiles (a PMTiles archive, read with HTTP range requests) and ne-regions-1.1.0.pmtiles, which
+// natural-earth-5.1.2.pmtiles (a PMTiles archive, read with HTTP range requests) and ne-regions-1.1.1.pmtiles, which
 // scripts/data.mjs copies from a release of map-jr/natural-earth-tiles first. A file there is live at the merge: a new
 // build gets a new name, with the version of its data.
 // A major version moves with each release of it. A new major version is a breaking change: a layer id renamed or
