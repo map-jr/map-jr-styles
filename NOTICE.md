@@ -18,5 +18,4 @@ The material below comes from other projects and keeps its own terms. `dist/` is
 | `shields/artwork/*.svg` | The shield artwork of [OSM Americana](https://github.com/osm-americana/openstreetmap-americana) (its folder `icons/`), made small, some of it in other colors. Some of it depicts logos or insignia that may be subject to trademark restrictions when used outside the context of a map, as Americana says | CC0 1.0 |
 | `shields/networks.json` | Made from the shield definitions of [OSM Americana](https://github.com/osm-americana/openstreetmap-americana) (`https://americanamap.org/shields.json`), and from the colors of its shield artwork (`https://americanamap.org/sprites/`) | CC0 1.0 |
 
-Map data shown with the styles: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap; terrain © Mapterhorn; names of
-regions Natural Earth.
+Map data shown with the styles: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap; terrain © Mapterhorn.
