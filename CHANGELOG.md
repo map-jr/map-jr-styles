@@ -4,7 +4,7 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
-## 1.5.0 (unreleased)
+## 1.5.0 (2026-12-03)
 
 Elevation and Elevation · zero, after an audit at about 60 places of each kind and zoom
 ([docs/cartography.md](docs/cartography.md)):
@@ -17,8 +17,8 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
   the Amazon Basin, the Atacama Desert, the Alps, in small, light, spaced italic capitals in a soft brown with a soft
   halo, from zoom 2 to 9, below every other label. They are the regions of Natural Earth, 482 names in 25 languages,
   which follow the global state `language`. They come from `https://styles.map-jr.org/data/ne-regions-1.1.0.pmtiles`, a
-  copy of `ne-regions.pmtiles` of the release v1.1.0 of map-jr/natural-earth-tiles (`pnpm run data`). Not in the
-  MapLibre styles.
+  copy of `ne-regions.pmtiles` of the release v1.1.0 of map-jr/natural-earth-tiles (`pnpm run data`). The source has an
+  empty `attribution`, because Natural Earth is in the public domain and needs no credit. Not in the MapLibre styles.
 - Roads have an order that reads without their shields, by tone and width and not by color: a motorway is the darkest
   slate grey (the lightest grey in dark) and the widest, trunk and primary roads are a darker grey than before and wider
   at every zoom from 7, and secondary roads are lighter. Each has a halo of the land around it, as the major roads had,

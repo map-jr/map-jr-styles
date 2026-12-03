@@ -17,7 +17,7 @@
     "natural_earth_regions": {
       "type": "vector",
       "url": "pmtiles://https://styles.map-jr.org/data/ne-regions-1.1.0.pmtiles",
-      "attribution": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>"
+      "attribution": ""
     }
   },
   "layers": [
