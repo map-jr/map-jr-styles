@@ -4,6 +4,13 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## Unreleased
+
+- Elevation Atlas draws the borders and the names of the counties of the United States, and Elevation Radar Atlas their
+  borders: a faint line from zoom 7 to 8, and small names from zoom 8 or 9 (see docs/cartography.md). They need the
+  counties of `ne-basemap.pmtiles` of the next release of map-jr/natural-earth-tiles; with the tiles of 1.2.0 there is
+  nothing to draw.
+
 ## 1.6.0 (2026-12-03)
 
 - A new style, Elevation Atlas (`elevation-atlas.json`, and `maplibre/elevation-atlas.json`): the look of

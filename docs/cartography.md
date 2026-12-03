@@ -112,6 +112,12 @@ The same rules on Natural Earth alone (see the README). What differs, and why:
   before), a country and a sea from the zoom before their `min_label`.
 - Roads have the hierarchy of Elevation from zoom 5: a motorway is an expressway of Natural Earth, a major highway a
   primary road, and the rest are light lines. Shields from zoom 7.
+- The counties of the United States (the admin-2 of Natural Earth) are a detail for a map zoomed in, not a level of the
+  map: their borders are the dashed line of the states, thinner (0.4 to 1 px) and at half its opacity, fading in from
+  zoom 7 to 8, under the borders of states. Their names are in the muted red of the states, in regular spaced capitals
+  (as Elevation names neighbourhoods), small, from zoom 8 for the large counties of the West and 9 for the rest, and
+  just above the names of waters, so that places, shields and airports win where they meet. Elevation Radar Atlas has
+  the borders as a fainter line of its states, and no names, as it has none for states.
 - Open: the names of countries are the English names of Natural Earth ("United States of America", where OpenMapTiles
   has "United States"); Natural Earth has few towns, so the map is empty from zoom 9; a state route has the plate, as
   Natural Earth does not say its state.

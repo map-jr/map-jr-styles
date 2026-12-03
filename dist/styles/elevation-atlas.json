@@ -1571,6 +1571,76 @@
       }
     },
     {
+      "id": "boundary_county",
+      "type": "line",
+      "source": "natural_earth",
+      "source-layer": "boundary",
+      "minzoom": 7,
+      "filter": [
+        "==",
+        [
+          "get",
+          "admin_level"
+        ],
+        6
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#9eabb3",
+          "#9e9cab"
+        ],
+        "line-dasharray": [
+          5,
+          1
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0,
+          8,
+          0.5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.4,
+          12,
+          1
+        ]
+      },
+      "metadata": {
+        "map-jr:ssr": {
+          "simplify": 8,
+          "minSize": 32,
+          "minzoom": 7.1
+        }
+      }
+    },
+    {
       "id": "boundary_state",
       "type": "line",
       "source": "natural_earth",
@@ -2565,6 +2635,167 @@
       "metadata": {
         "map-jr:ssr": {
           "hidden": true
+        }
+      }
+    },
+    {
+      "id": "county",
+      "type": "symbol",
+      "source": "natural_earth",
+      "source-layer": "place",
+      "minzoom": 8,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "county"
+        ],
+        [
+          "<=",
+          [
+            "get",
+            "min_label"
+          ],
+          [
+            "-",
+            [
+              "zoom"
+            ],
+            1
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            [
+              "concat",
+              "name:",
+              [
+                "global-state",
+                "language"
+              ]
+            ]
+          ],
+          [
+            "case",
+            [
+              "all",
+              [
+                "has",
+                "name:nonlatin"
+              ],
+              [
+                "has",
+                "name:latin"
+              ]
+            ],
+            [
+              "concat",
+              [
+                "get",
+                "name:latin"
+              ],
+              "\n",
+              [
+                "get",
+                "name:nonlatin"
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "name_en"
+              ],
+              [
+                "get",
+                "name:latin"
+              ],
+              [
+                "get",
+                "name"
+              ]
+            ]
+          ]
+        ],
+        "text-font": [
+          "system-ui Regular",
+          "Segoe UI Regular",
+          "Roboto Regular",
+          "sans-serif"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          10,
+          12,
+          13
+        ],
+        "text-transform": "uppercase",
+        "text-max-width": 8,
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "text-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#e0b9b9",
+          "rgba(165, 121, 121, 1)"
+        ],
+        "text-halo-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#22303a",
+          "rgba(255, 255, 255, 0.9)"
+        ],
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      },
+      "metadata": {
+        "map-jr:ssr": {
+          "filter": [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "continent",
+              "country",
+              "state",
+              "city",
+              "town"
+            ],
+            true,
+            false
+          ]
         }
       }
     },

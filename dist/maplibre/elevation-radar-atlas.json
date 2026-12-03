@@ -719,6 +719,67 @@
       }
     },
     {
+      "id": "boundary_county",
+      "type": "line",
+      "source": "natural_earth",
+      "source-layer": "boundary",
+      "minzoom": 7,
+      "filter": [
+        "==",
+        [
+          "get",
+          "admin_level"
+        ],
+        6
+      ],
+      "layout": {},
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "rgba(107, 116, 125, 0.7)",
+          "rgba(184, 192, 201, 0.5)"
+        ],
+        "line-dasharray": [
+          2,
+          1
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0,
+          8,
+          0.6
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.5,
+          12,
+          1
+        ]
+      }
+    },
+    {
       "id": "boundary_state",
       "type": "line",
       "source": "natural_earth",
