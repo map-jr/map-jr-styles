@@ -4,7 +4,7 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
-## 1.6.0 (unreleased)
+## 1.6.0 (2026-12-03)
 
 - A new style, Elevation Atlas (`elevation-atlas.json`, and `maplibre/elevation-atlas.json`): the look of
   Elevation Zero, made only from data in the public domain, so that a map needs no credit. Its base map is Natural
