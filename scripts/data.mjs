@@ -16,8 +16,8 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 export const DATA = {
     'ne-regions-1.1.0.pmtiles': {
         url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.1.0/ne-regions.pmtiles',
-        // (From the SHA256SUMS of v1.1.0 of map-jr/natural-earth-tiles, once that release is made.)
-        sha256: '',
+        // (From the SHA256SUMS of v1.1.0 of map-jr/natural-earth-tiles.)
+        sha256: '42adbce54e9b1726a3a2ac1c336139cd903d5a40df6a77c66429c5868b5028dc',
     },
 };
 
