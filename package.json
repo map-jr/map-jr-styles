@@ -63,7 +63,7 @@
     "shoot": "node test/compare.mjs --before none",
     "audit": "node scripts/audit.mjs",
     "demo": "node test/serve.mjs",
-    "update-physical": "node scripts/physical-pmtiles.mjs",
+    "data": "node scripts/data.mjs",
     "upload": "node scripts/publish.mjs",
     "update-shields": "node scripts/update-shields.mjs",
     "update-icons": "node scripts/update-icons.mjs",

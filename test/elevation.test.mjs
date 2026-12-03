@@ -12,9 +12,9 @@ const elevation = read('elevation'), zero = read('elevation-zero'), radar = read
 test('Elevation · zero is Elevation without the elevation tiles, the 3D terrain and the peaks', () => {
     assert.ok(elevation.terrain && elevation.sources.terrarium && elevation.sources.natural_earth_shaded_relief);
     assert.equal(zero.terrain, undefined);
-    // (The shaded relief of Natural Earth is an image source, and stays, as do the depth of the sea and the names of regions; the contour
+    // (The shaded relief of Natural Earth is an image source, and stays, as do the names of regions; the contour
     // lines go with the elevation tiles that they are made from.)
-    assert.deepEqual(Object.keys(zero.sources), ['openmaptiles', 'natural_earth_shaded_relief', 'natural_earth_physical']);
+    assert.deepEqual(Object.keys(zero.sources), ['openmaptiles', 'natural_earth_shaded_relief', 'natural_earth_regions']);
     assert.equal(zero.state.contours, undefined);
     assert.ok(zero.layers.some(l => l.source === 'natural_earth_shaded_relief'));
     assert.ok(!zero.layers.some(l => l.type === 'hillshade' || l.id.startsWith('poi_peak_')));

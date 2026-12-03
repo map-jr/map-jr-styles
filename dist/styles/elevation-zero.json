@@ -13,9 +13,9 @@
       ],
       "type": "raster"
     },
-    "natural_earth_physical": {
+    "natural_earth_regions": {
       "type": "vector",
-      "url": "pmtiles://https://styles.map-jr.org/data/natural-earth-physical-5.1.2.pmtiles",
+      "url": "pmtiles://https://styles.map-jr.org/data/ne-regions-1.1.0.pmtiles",
       "attribution": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>"
     }
   },
@@ -4451,7 +4451,7 @@
     {
       "id": "region_label",
       "type": "symbol",
-      "source": "natural_earth_physical",
+      "source": "natural_earth_regions",
       "source-layer": "regions",
       "minzoom": 2,
       "maxzoom": 10,

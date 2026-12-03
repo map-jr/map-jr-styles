@@ -230,8 +230,8 @@ lib/badges.mjs         a POI icon as a badge
 lib/poi.mjs            the icon of a POI by its class and subclass, and the icons of the peaks
 lib/png.mjs            reads and writes the PNG of a sprite
 lib/maplibre.mjs       the MapLibre styles and their sprite
-lib/terrain.mjs        the contour lines, the depth of the sea and the names of regions of the elevation styles
-data/                  files that a release uploads to /data/: the physical geography of Natural Earth (pnpm run update-physical)
+lib/terrain.mjs        the contour lines and the names of regions of the elevation styles
+data/                  files that a release uploads to /data/; scripts/data.mjs copies those of other releases (pnpm run data)
 demo/index.html        the demo: two styles side by side or under a swipe, with each global state
 test/catalog.json      the places to look at a style by, with tags for their kind of place
 test/compare.mjs       a style before and after a change at those places, as a report
@@ -317,12 +317,15 @@ nothing. Their intervals by zoom are `CONTOURS` (200 ft at zoom 11, 100 ft at 13
 the same in metres), and the major lines (every fifth) have labels, below every other label.
 
 The names of mountain ranges, deserts, plateaus, plains and basins (`region_label`) come from Natural Earth, in
-`data/natural-earth-physical-5.1.2.pmtiles`, which a release (and each push to `main`) uploads to
-`https://styles.map-jr.org/data/`. A region is named from a zoom before the one of Natural Earth (`min_label`) to zoom
-9, in small, light, spaced italic capitals, as an atlas names them. Elevation · zero has them too. The archive also has
-the depth of the sea in bands of 200 to 10,000 m (the layer `bathymetry`), which `bathymetry` of `lib/terrain.mjs`
-draws, but no style uses it now.
-`pnpm run update-physical` builds the file again (it needs tippecanoe).
+`ne-regions.pmtiles` of a release of [natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles), which builds
+and documents it. `scripts/data.mjs` copies the file to `data/ne-regions-<version>.pmtiles` and checks it by the
+SHA-256 in its `DATA`, and a release (and each push to `main`) uploads it to `https://styles.map-jr.org/data/` with the
+rest of `data/`. The file is not in the repository: run `pnpm run data` once after a clone, for the preview, the demo
+and `test/compare.mjs`. A region is named from a zoom before the one of Natural Earth (`min_label`) to zoom 9, in
+small, light, spaced italic capitals, as an atlas names them. Elevation · zero has them too.
+
+A new release of the regions is a new name: add it to `DATA` with the SHA-256 of the `SHA256SUMS` of its release, and
+change `REGIONS` in `lib/terrain.mjs` in the same change.
 
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 

@@ -11,7 +11,9 @@
     scheme      light or dark;  state  the global state as JSON;  terrain  an exaggeration, or 0;  globe  1
     gl          the version of Map Jr. GL from npm (0.12.0), or "local" for test/lib/ of the checkout
     data        "remote" to load data/ from styles.map-jr.org, where a style of the checkout names it (it is
-                loaded from the checkout by default, as a file there is uploaded only at a release)
+                loaded from the checkout by default, as a file there is uploaded only at a release; run
+                `pnpm run data` first). A page on raw.githack.com always loads it from styles.map-jr.org, as the
+                files that come from other releases are not in the repository.
 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>map-jr-styles demo</title>
@@ -61,11 +63,10 @@ const set = {a: q.get('a') ?? 'elevation', b: q.get('b') ?? 'release:elevation',
 /** The URL of a style, from what the field says. */
 const url = s => /^https?:/.test(s) ? s : s.startsWith('release:') ? `https://styles.map-jr.org/1/${s.slice(8)}.json` : s.startsWith('main:') ? `https://styles.map-jr.org/@main/${s.slice(5)}.json`
   : s.startsWith('branch:') ? (([, br, n]) => `https://raw.githubusercontent.com/map-jr/map-jr-styles/${br}/dist/styles/${n}.json`)(s.split(':')) : new URL(`../dist/styles/${s}.json`, location.href).href;
-// (data/ is uploaded at a release: until then a file there that a style of the checkout names is read from the checkout.)
-// (raw.githack.com sends a binary file on to raw.githubusercontent.com, which answers the ranges of a PMTiles archive:
-// the page reads it there.)
-const hack = /^\/([^/]+\/[^/]+)\/(.+)\/demo\//.exec(location.hostname === 'raw.githack.com' ? location.pathname : '');
-const data = hack ? `https://raw.githubusercontent.com/${hack[1]}/${hack[2]}/data/` : new URL('../data/', location.href).href;
+// (data/ is uploaded at a release: until then a file there that a style of the checkout names is read from the checkout,
+// where scripts/data.mjs puts it. A page on raw.githack.com reads it from styles.map-jr.org.)
+const data = new URL('../data/', location.href).href;
+if (location.hostname === 'raw.githack.com') set.data = 'remote';
 const transformRequest = u => set.data === 'local' && u.includes('https://styles.map-jr.org/data/') ? {url: u.replace('https://styles.map-jr.org/data/', data)} : undefined;
 const fromHash = () => { const [z, lat, lng, bearing = 0, pitch = 0] = location.hash.slice(1).split('/').map(Number); return Number.isFinite(lng) ? {center: [lng, lat], zoom: z, bearing, pitch} : null; };
 let view = fromHash() ?? {center: [6.87, 45.92], zoom: 11, bearing: 0, pitch: 0};
