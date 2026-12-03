@@ -20,7 +20,8 @@
       "tiles": [
         "https://styles.map-jr.org/data/ne-basemap-1.2.0/{z}/{x}/{y}.pbf"
       ],
-      "maxzoom": 7
+      "maxzoom": 7,
+      "sparse": true
     },
     "natural_earth_shaded_relief": {
       "type": "raster",

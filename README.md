@@ -329,8 +329,10 @@ and documents it. `scripts/data.mjs` copies the file to `data/ne-regions-<versio
 in its `DATA`, and unpacks it into a folder of tiles, `data/ne-regions-<version>/{z}/{x}/{y}.pbf`, each compressed with
 gzip. A release (and each push to `main`) uploads `data/` to `https://styles.map-jr.org/data/`, and a folder of tiles
 once, with `Content-Encoding: gzip`. The style reads the tiles of the folder with a plain `tiles` URL, so Map Jr. GL
-and MapLibre GL JS need no protocol of PMTiles, and the edge caches each tile. Each tile of zooms 0 to 5 is there (an
-empty one where the archive has none), so a map gets no 404. The files are not in the repository: run `pnpm run data`
+and MapLibre GL JS need no protocol of PMTiles, and the edge caches each tile. The folder has only the tiles that the
+archive has (390 of the 1,365 of zooms 0 to 5); where it has none there is no feature, and the server answers 404. The
+source is `sparse: true`, so Map Jr. GL and MapLibre GL JS from 6.18 draw the nearest ancestor there; an older
+MapLibre GL JS ignores `sparse` and draws an empty tile, which is the same map. The files are not in the repository: run `pnpm run data`
 once after a clone, for the preview, the demo and `test/compare.mjs`. A region is named from a zoom before the one of
 Natural Earth (`min_label`) to zoom 9, in small, light, spaced italic capitals, as an atlas names them. Elevation Zero
 has them too. The source has no attribution: Natural Earth is in the public domain.

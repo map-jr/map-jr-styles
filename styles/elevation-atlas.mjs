@@ -20,7 +20,8 @@ export const PAIRS = {};
 /**
  * The base map of Natural Earth, `ne-basemap.pmtiles` of a release of map-jr/natural-earth-tiles, which
  * scripts/data.mjs copies to data/ and unpacks into a folder of tiles, and a release uploads to
- * styles.map-jr.org/data/ (see DATA in that script). The style reads the tiles of the folder, zooms 0 to 7.
+ * styles.map-jr.org/data/ (see DATA in that script). The style reads the tiles of the folder, zooms 0 to 7, as a sparse
+ * source.
  */
 export const BASEMAP = 'https://styles.map-jr.org/data/ne-basemap-1.2.0';
 
@@ -29,7 +30,7 @@ export const BASEMAP = 'https://styles.map-jr.org/data/ne-basemap-1.2.0';
  * URL of tiles, so the MapLibre version is the whole map, and needs no plugin.
  */
 export function build(style, icons, {artwork = true} = {}) {
-    style.sources.natural_earth = {type: 'vector', tiles: [`${BASEMAP}/{z}/{x}/{y}.pbf`], maxzoom: 7};
+    style.sources.natural_earth = {type: 'vector', tiles: [`${BASEMAP}/{z}/{x}/{y}.pbf`], maxzoom: 7, sparse: true};
     // The airport has the badge of Elevation; the dots of places are the sprite icons (Maki, CC0).
     usePoi(style, icons, {icons: ICONS, categories: CATEGORIES, shapes: SHAPES, named: NAMED});
     useIcons(style, icons, ICON_DARK, PLATE.dark);

@@ -18,6 +18,8 @@ test('the atlas styles read only Natural Earth, and name no credit', () => {
             const urls = [s.url, ...(s.tiles ?? [])].filter(Boolean);
             assert.ok(urls.every(u => /^https:\/\/styles\.map-jr\.org\/data\/ne-[a-z]+-[0-9.]+\/\{z\}\/\{x\}\/\{y\}\.pbf$|^https:\/\/tiles\.openfreemap\.org\/natural_earth\//.test(u)), urls.join());
             assert.equal(s.attribution, undefined);
+            // (A folder of tiles has no tile where its archive has none: the source is sparse.)
+            if (s.type === 'vector') assert.equal(s.sparse, true);
         }
         assert.doesNotMatch(JSON.stringify(style), /openmaptiles|openstreetmap|mapterhorn|tiles\.openfreemap\.org\/planet/i);
     }

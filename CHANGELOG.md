@@ -18,9 +18,11 @@ map increases the second number, and a fix increases the third. See [Release](RE
   and the peaks and passes of Natural Earth with their height in the unit of `elevation-unit`; `relief` switches off
   the relief and the peaks.
 - The tiles of Natural Earth are served as files, not as PMTiles archives: `scripts/data.mjs` unpacks each archive into
-  `data/<name>/{z}/{x}/{y}.pbf` (gzip, every tile of its zooms), and a release uploads a folder once, with
+  `data/<name>/{z}/{x}/{y}.pbf` (gzip, only the tiles that the archive has), and a release uploads a folder once, with
   `Content-Encoding: gzip`. A style reads them with a plain `tiles` URL, so neither Map Jr. GL nor MapLibre GL JS needs
-  the protocol of PMTiles, and the edge caches each tile. The names of regions of Elevation and Elevation Zero now come
+  the protocol of PMTiles, and the edge caches each tile. The sources are `sparse: true`: where a folder has no tile
+  (404), Map Jr. GL and MapLibre GL JS from 6.18 draw the nearest ancestor, and an older MapLibre GL JS an empty
+  tile. The names of regions of Elevation and Elevation Zero now come
   from `https://styles.map-jr.org/data/ne-regions-1.1.0/{z}/{x}/{y}.pbf`, and their source has no `attribution` (it was
   empty, to replace the credit in the metadata of the archive).
 - The MapLibre versions of Elevation and Elevation Zero have the names of regions (`region_label`), which they left

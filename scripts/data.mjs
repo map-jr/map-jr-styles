@@ -10,9 +10,10 @@
 // An archive of vector tiles (`tiles: true`) is also unpacked, once it is checked, into a folder of the same name:
 // data/<name>/{z}/{x}/{y}.pbf, each tile compressed with gzip, as a server sends it (with Content-Encoding: gzip). A
 // style reads the tiles from the folder with a plain `tiles` URL, so that Map Jr. GL and MapLibre GL JS read it
-// without the protocol of PMTiles, and a map loads one small file for each tile, which the edge caches. Each tile of
-// the zooms of the archive is there: a tile that the archive does not have (no feature) is an empty one, so that a
-// map gets no 404. The folder has the SHA-256 of its archive in `.sha256`, and is made again when that differs.
+// without the protocol of PMTiles, and a map loads one small file for each tile, which the edge caches. Only the tiles
+// that the archive has are written: where it has none (no feature there), the server answers 404, and the source is
+// `sparse`, so a map draws the nearest ancestor that it has (Map Jr. GL, MapLibre GL JS from 6.18) or an empty tile
+// (older MapLibre GL JS). The folder has the SHA-256 of its archive in `.sha256`, and is made again when that differs.
 import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
@@ -55,16 +56,14 @@ export async function unpack(name, digest) {
     const archive = new PMTiles({getKey: () => name, getBytes: async (offset, length) => ({data: bytes.buffer.slice(bytes.byteOffset + offset, bytes.byteOffset + offset + length)})});
     const {minZoom, maxZoom} = await archive.getHeader();
     rmSync(folder, {recursive: true, force: true});
-    // (gzip with no name or time in its header: the same tile is the same bytes. An empty tile is a tile with no layer.)
-    const empty = gzipSync(Buffer.alloc(0), {level: 9});
+    // (gzip with no name or time in its header: the same tile is the same bytes.)
     let n = 0;
-    for (let z = minZoom; z <= maxZoom; z++) for (let x = 0; x < 2 ** z; x++) {
+    for (let z = minZoom; z <= maxZoom; z++) for (let x = 0; x < 2 ** z; x++) for (let y = 0; y < 2 ** z; y++) {
+        const tile = await archive.getZxy(z, x, y);
+        if (!tile) continue;
         mkdirSync(new URL(`${z}/${x}/`, folder), {recursive: true});
-        for (let y = 0; y < 2 ** z; y++) {
-            const tile = await archive.getZxy(z, x, y);
-            writeFileSync(new URL(`${z}/${x}/${y}.pbf`, folder), tile ? gzipSync(new Uint8Array(tile.data), {level: 9}) : empty);
-            n++;
-        }
+        writeFileSync(new URL(`${z}/${x}/${y}.pbf`, folder), gzipSync(new Uint8Array(tile.data), {level: 9}));
+        n++;
     }
     writeFileSync(mark, digest);
     return n;

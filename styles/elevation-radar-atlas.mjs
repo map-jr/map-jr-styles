@@ -17,7 +17,7 @@ export const PAIRS = {};
 
 /** Each source is a plain URL of tiles, so the MapLibre version is the whole map, and needs no plugin. */
 export function build(style, icons) {
-    style.sources.natural_earth = {type: 'vector', tiles: [`${BASEMAP}/{z}/{x}/{y}.pbf`], maxzoom: 7};
+    style.sources.natural_earth = {type: 'vector', tiles: [`${BASEMAP}/{z}/{x}/{y}.pbf`], maxzoom: 7, sparse: true};
     useIcons(style, icons, ICON_DARK, PLATE.dark);
     names(style);
     // The name of a peak and its height, in the unit of the global state `elevation-unit` ('ft' by default, or 'm'), as
