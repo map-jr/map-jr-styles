@@ -4,6 +4,18 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.6.0 (unreleased)
+
+- A new style, Elevation · atlas (`elevation-atlas.json`, and `maplibre/elevation-atlas.json`): the look of
+  Elevation · zero, made only from data in the public domain, so that a map needs no credit. Its base map is Natural
+  Earth at 1:10m, `ne-basemap.pmtiles` of map-jr/natural-earth-tiles, copied to
+  `https://styles.map-jr.org/data/ne-basemap-1.2.0.pmtiles`; its relief the shaded relief of Natural Earth from
+  OpenFreeMap; its names of regions those of Elevation. It is a map of the world and of countries to about zoom 9,
+  with no streets, buildings or POIs. The source style is written for this repository, not made from OSM Liberty, and
+  every source has an empty `attribution`. The MapLibre version keeps the PMTiles archives, which MapLibre GL JS reads
+  with the protocol of the `pmtiles` package.
+- `useShields` of `lib/style.mjs` takes the property of the network (`network`), for tiles other than OpenMapTiles.
+
 ## 1.5.0 (2026-12-03)
 
 Elevation and Elevation · zero, after an audit at about 60 places of each kind and zoom

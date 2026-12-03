@@ -19,6 +19,14 @@ const maplibregl = +v.split('.')[0] >= 6 ? await import(`https://cdn.jsdelivr.ne
 const name = q.get('style') ?? 'elevation', [zoom, lat, lng] = (q.get('view') ?? '11/39.74/-105').split('/').map(Number);
 const style = await fetch(`../dist/maplibre/${name}.json`).then(r => r.json());
 style.sprite = new URL('../dist/maplibre/sprite', location.href).href;
+// A style made from PMTiles archives (Elevation · atlas) needs the protocol of the pmtiles package; its archives of
+// https://styles.map-jr.org/data/ are read from data/ of the checkout, as a release has not uploaded them yet.
+const archives = Object.values(style.sources).filter(src => src.url?.startsWith('pmtiles://'));
+if (archives.length) {
+    const {Protocol} = await import('https://cdn.jsdelivr.net/npm/pmtiles@4/+esm');
+    maplibregl.addProtocol('pmtiles', new Protocol().tile);
+    for (const src of archives) src.url = src.url.replace('https://styles.map-jr.org/data/', new URL('../data/', location.href).href);
+}
 // `init=1`: the state goes into the style before it loads, in place of setGlobalStateProperty after.
 const init = q.has('init'), value = val => val === 'false' ? false : val === 'true' ? true : val;
 const states = [...q].filter(([k]) => k.startsWith('state.') || k === 'scheme').map(([k, val]) => [k === 'scheme' ? 'color-scheme' : k.slice(6), value(val)]);

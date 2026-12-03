@@ -16,7 +16,7 @@ const ids = v => typeof v === 'string' ? [v] : !Array.isArray(v) ? [] : v[0] ===
     : v[0] === 'case' ? v.slice(2).flatMap(ids) : v[0] === 'step' ? v.slice(2).filter((_, i) => i % 2 === 0).flatMap(ids) : [];
 
 test('each style with a light and a dark branch has a MapLibre style', () => {
-    assert.deepEqual(names.sort(), ['elevation', 'elevation-radar', 'elevation-zero']);
+    assert.deepEqual(names.sort(), ['elevation', 'elevation-atlas', 'elevation-radar', 'elevation-zero']);
 });
 
 test('a MapLibre style is valid, and has nothing of map-jr-gl', () => {
@@ -27,9 +27,11 @@ test('a MapLibre style is valid, and has nothing of map-jr-gl', () => {
         assert.match(style.glyphs, /^https:\/\/tiles\.openfreemap\.org\/fonts\//, n);
         assert.doesNotMatch(text, /map-jr:|"params"|system-ui/, n);
         // (The rest is the style of map-jr-gl: the same layers, sources and state, but for what MapLibre GL JS reads
-        // only with a plugin: the contour lines, and the depth of the sea, which is a PMTiles archive.)
-        const own = read(`styles/${n}.min.json`), plugin = k => own.sources[k].type === 'contour' || /^pmtiles:/.test(own.sources[k].url ?? '');
-        assert.deepEqual(style.layers.map(l => l.id), own.layers.filter(l => !plugin(l.source ?? 'openmaptiles')).map(l => l.id), n);
+        // only with a plugin: the contour lines, and the names of regions, which are a PMTiles archive. A style whose
+        // base map is a PMTiles archive (Elevation · atlas) keeps its archives, which are the whole map.)
+        const own = read(`styles/${n}.min.json`), archives = Object.values(own.sources).filter(v => v.type === 'vector').every(v => /^pmtiles:/.test(v.url ?? ''));
+        const plugin = k => own.sources[k].type === 'contour' || !archives && /^pmtiles:/.test(own.sources[k].url ?? '');
+        assert.deepEqual(style.layers.map(l => l.id), own.layers.filter(l => !l.source || !plugin(l.source)).map(l => l.id), n);
         const {contours, ...state} = own.state;
         assert.deepEqual(style.state, state, n);
         assert.deepEqual(style.sources, Object.fromEntries(Object.entries(own.sources).filter(([k]) => !plugin(k))), n);

@@ -15,6 +15,7 @@ Pass a link as the `style` of the map. Each one is the latest release of version
 |---|---|---|---|
 | Elevation | [elevation.json](https://styles.map-jr.org/1/elevation.json) | [maplibre/elevation.json](https://styles.map-jr.org/1/maplibre/elevation.json) | A full-color terrain map, with contour lines and the names of mountain ranges and deserts. Dark is the same map under bright moonlight. The global state `relief` switches off the hillshade, the contour lines and the labels of peaks. |
 | Elevation · zero | [elevation-zero.json](https://styles.map-jr.org/1/elevation-zero.json) | [maplibre/elevation-zero.json](https://styles.map-jr.org/1/maplibre/elevation-zero.json) | Elevation without the elevation tiles: no hillshade, no contour lines, no 3D terrain, no labels of peaks. It keeps the shaded relief of Natural Earth at low zooms and the names of regions. |
+| Elevation · atlas | [elevation-atlas.json](https://styles.map-jr.org/1/elevation-atlas.json) | [maplibre/elevation-atlas.json](https://styles.map-jr.org/1/maplibre/elevation-atlas.json) (with the [PMTiles protocol](#maplibre-gl-js)) | The look of Elevation · zero, made only from data in the public domain, so that a map needs no credit: Natural Earth at 1:10m and its shaded relief. A map of the world and of countries to about zoom 9, with no streets, buildings or POIs. |
 | Elevation · radar | [elevation-radar.json](https://styles.map-jr.org/1/elevation-radar.json) | [maplibre/elevation-radar.json](https://styles.map-jr.org/1/maplibre/elevation-radar.json) | A neutral base for an overlay (a choropleth, snowfall), with relief and peaks for context, which the global state `relief` switches off too. |
 | OpenFreeMap Bright | [openfreemap-bright.json](https://styles.map-jr.org/1/openfreemap-bright.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/bright) | The styles of OpenFreeMap as they are, with the images of the sprite inside the style. For MapLibre, use the styles of OpenFreeMap itself. |
 | OpenFreeMap Dark | [openfreemap-dark.json](https://styles.map-jr.org/1/openfreemap-dark.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/dark) | 〃 |
@@ -34,13 +35,13 @@ style also has a `.min.json` without white space.
 The styles need a Map Jr. GL build that reads `metadata["map-jr:images"]` and `params` of the `image` expression.
 MapLibre GL JS draws them without icons: use the MapLibre styles for it ([below](#maplibre-gl-js)).
 
-The three elevation styles have no `glyphs`: Map Jr. GL draws their labels with the fonts of the browser and makes no
+The four elevation styles have no `glyphs`: Map Jr. GL draws their labels with the fonts of the browser and makes no
 requests for fonts. Each `text-font` is a stack of system fonts such as
 `["system-ui Semibold", "Segoe UI Semibold", "Roboto Medium", "sans-serif"]`, so the labels use SF Pro on Apple
 systems, Segoe UI on Windows and Roboto on Android. The first name gives the weight and the style (Regular, Semibold,
 Bold, Italic, Semibold Italic). This needs Map Jr. GL 0.8.0 or later; an older one draws the labels in the
 `fontFamily` of the map. To give every reader the same font, pass the font files in the `fonts` option of Map Jr. GL.
-MapLibre GL JS does not load a style with text and no `glyphs`, so its versions of these three styles have the glyphs
+MapLibre GL JS does not load a style with text and no `glyphs`, so its versions of these four styles have the glyphs
 of OpenFreeMap. The OpenFreeMap styles keep the glyphs of OpenFreeMap.
 
 ## Use
@@ -63,7 +64,7 @@ one release as it is, host the zip of its GitHub release.
 
 ### MapLibre GL JS
 
-The three elevation styles have a version for [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/) 5.16.0 or later,
+The four elevation styles have a version for [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/) 5.16.0 or later,
 with the same layers, sources and global state:
 
 ```js
@@ -73,15 +74,15 @@ map.setGlobalStateProperty('color-scheme', 'dark');
 
 | Path | What it is |
 |---|---|
-| `/1/maplibre/{elevation,elevation-zero,elevation-radar}.json` | The style, without white space. |
-| `/1/maplibre/sprite.json`, `sprite.png`, `sprite@2x.json`, `sprite@2x.png` | The sprite that the three styles share: each icon and shield in the colors of the light and of the dark branch. |
+| `/1/maplibre/{elevation,elevation-zero,elevation-atlas,elevation-radar}.json` | The style, without white space. |
+| `/1/maplibre/sprite.json`, `sprite.png`, `sprite@2x.json`, `sprite@2x.png` | The sprite that the four styles share: each icon and shield in the colors of the light and of the dark branch. |
 
-Each differs from the Map Jr. GL style in three things:
+Each differs from the Map Jr. GL style in these things:
 
 - **The icons are in a sprite.** Each icon with `params` becomes one image of the sprite for each set of colors that it
   can have, named by the icon and a hash of its colors (`arrow-94b3af`). The `icon-image` of a layer chooses the name
   with a `match` on the class, and has a `case` on `color-scheme` where the two branches differ. A road shield is one
-  image for each shape, number of characters and set of colors. The sprite has 303 images. The PNG files use a
+  image for each shape, number of characters and set of colors. The sprite has 393 images. The PNG files use a
   256-color palette, so a gradient has a few steps less than in Map Jr. GL.
 - **The labels use glyphs.** The fonts of the system become the Noto Sans fonts of OpenFreeMap
   (`https://tiles.openfreemap.org/fonts/`), so the labels look less like the platform than in Map Jr. GL.
@@ -89,6 +90,15 @@ Each differs from the Map Jr. GL style in three things:
   removed.
 - **No contour lines and no names of regions.** MapLibre GL JS makes contour lines and reads PMTiles
   only with plugins, so Elevation and Elevation · zero leave out the layers `contour_*` and `region_label`, their sources, and the global state `contours`.
+
+Elevation · atlas is made from PMTiles archives, the base map and the names of regions, so its MapLibre version keeps
+them: MapLibre GL JS reads it with the protocol of the [`pmtiles`](https://www.npmjs.com/package/pmtiles) package.
+
+```js
+import {Protocol} from 'pmtiles';
+maplibregl.addProtocol('pmtiles', new Protocol().tile);
+new maplibregl.Map({container: 'map', style: 'https://styles.map-jr.org/1/maplibre/elevation-atlas.json'});
+```
 
 MapLibre GL JS reads the global state `relief` of Elevation and of Elevation · radar from 5.16.0. With `relief` false
 Elevation · radar loads no elevation tiles, and its attribution leaves out Mapterhorn. The OpenFreeMap styles have no
@@ -328,6 +338,27 @@ small, light, spaced italic capitals, as an atlas names them. Elevation · zero 
 A new release of the regions is a new name: add it to `DATA` with the SHA-256 of the `SHA256SUMS` of its release, and
 change `REGIONS` in `lib/terrain.mjs` in the same change.
 
+**Elevation · atlas.** A map that needs no credit: everything it draws is in the public domain. Elevation · zero has
+the tiles of OpenFreeMap, which are OpenStreetMap (ODbL) in the schema of OpenMapTiles, and both ask for a credit on
+the map; its source style comes from OSM Liberty, whose design asks for one too. Elevation · atlas has neither:
+
+- **The base map** is `ne-basemap.pmtiles` of [natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles):
+  the sea and the lakes, rivers, glaciers, built-up areas, borders, roads, railways, airports and the names of places
+  and waters, from Natural Earth at 1:10m, as vector tiles of zooms 0 to 7. `scripts/data.mjs` copies it to
+  `data/ne-basemap-<version>.pmtiles` as it does the regions (`BASEMAP` in `styles/elevation-atlas.mjs`).
+- **The relief** is the shaded relief of Natural Earth, from OpenFreeMap (`natural_earth_shaded_relief`, as in
+  Elevation · zero), stronger and to every zoom, since there is no land cover over it.
+- **The names of regions** are those of Elevation (`region_label`).
+- **The source style** (`styles/src/elevation-atlas.json`) is written for this repository on the layers of the base
+  map, with the colors, the fonts and the label rules of Elevation, and has its dark colors in it (`PAIRS` is empty).
+  The dots of places are the Maki icons of the sprite (CC0), the airport the badge of Elevation (Pinhead, CC0), and the
+  road shields those of the other styles (an Interstate, a US Highway, a European route by its `network`; the plate
+  for the others).
+
+Every source has an empty `attribution`, so a map shows no credit. Natural Earth is in the public domain and asks for
+none; a credit to it is welcome. Natural Earth at 1:10m has no more detail than about zoom 8: from there the map is
+drawn larger, with no streets, and the towns of Natural Earth only. It is an atlas, not a street map.
+
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 
 | Property | Values | Effect |
@@ -375,7 +406,9 @@ style and a view to draw one: `node test/preview.mjs elevation-radar rockies`. S
 `test/maplibre.html` shows a MapLibre style with the sprite of the checkout. Serve the repository root
 (`python3 -m http.server 8123`) and open
 `http://localhost:8123/test/maplibre.html?style=elevation&scheme=dark&view=11/39.74/-105`. `state.relief=false` sets a
-global state, `pitch=60` tilts the map, and `v=6.19.0` picks another version of MapLibre GL JS.
+global state, `pitch=60` tilts the map, and `v=6.19.0` picks another version of MapLibre GL JS. A style made from
+PMTiles archives (Elevation · atlas) gets the protocol of `pmtiles`, and reads its archives from `data/`
+(`pnpm run data`).
 
 ## Demo
 

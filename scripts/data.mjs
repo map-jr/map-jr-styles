@@ -19,6 +19,12 @@ export const DATA = {
         // (From the SHA256SUMS of v1.1.0 of map-jr/natural-earth-tiles.)
         sha256: '42adbce54e9b1726a3a2ac1c336139cd903d5a40df6a77c66429c5868b5028dc',
     },
+    // The base map of Elevation · atlas (BASEMAP in styles/elevation-atlas.mjs). The release that first has it is not
+    // made yet: its SHA-256 goes here from the SHA256SUMS of that release, and until then this file stops a release.
+    'ne-basemap-1.2.0.pmtiles': {
+        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.2.0/ne-basemap.pmtiles',
+        sha256: '',
+    },
 };
 
 const root = new URL('../data/', import.meta.url);
