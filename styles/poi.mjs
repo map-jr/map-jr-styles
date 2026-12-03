@@ -7,10 +7,15 @@
 // Each icon lists its `tags`: a class ("bank") takes every POI of the class that no other icon takes by its subclass;
 // a class and a subclass ("shop/convenience") takes those POIs alone. A class that no icon lists draws no icon.
 
-/** The color of each category, the same in the light and in the dark scheme. */
+/**
+ * The color of each category, the same in the light and in the dark scheme, each apart from the others in hue or in
+ * lightness (`pnpm run audit` lists them). Shops are a teal, as far from the blue of transport as from the green of
+ * parks, as a yellow dark enough for a white glyph is a muddy mustard beside the orange of food. Education is a
+ * sienna, worship a grey violet and services a slate, which were three greys of brown and blue that looked alike.
+ */
 export const CATEGORIES = {
-    food: '#ee7d22', shop: '#e0a011', leisure: '#dc5195', lodging: '#8a68d6', outdoors: '#3fa552', health: '#e5493f',
-    education: '#a8794c', worship: '#93847a', services: '#70839a', transport: '#2f80ed',
+    food: '#f07c1b', shop: '#0aa0a0', leisure: '#d6448c', lodging: '#8659d4', outdoors: '#3fa552', health: '#d93345',
+    education: '#a35a26', worship: '#857089', services: '#536a80', transport: '#2f7de8',
 };
 
 /**
@@ -52,7 +57,8 @@ export const ICONS = {
     beauty: icon('shop', 'hair_dryer', 'shop/beauty', 'shop/cosmetics', 'shop/perfumery', 'shop/massage'),
     jewelry: icon('shop', 'ring_with_jewel', 'shop/jewelry', 'shop/watches'),
     optician: icon('shop', 'eyeglasses', 'shop/optician'),
-    electronics: icon('shop', 'laptop', 'shop/electronics', 'shop/mobile_phone', 'shop/computer', 'shop/hifi', 'shop/camera', 'shop/video_games'),
+    // (The laptop fills its box, and looks larger than the other glyphs.)
+    electronics: {scale: 0.85, ...icon('shop', 'laptop', 'shop/electronics', 'shop/mobile_phone', 'shop/computer', 'shop/hifi', 'shop/camera', 'shop/video_games')},
     furniture: icon('shop', 'couch', 'shop/furniture', 'shop/interior_decoration', 'shop/bed', 'shop/carpet'),
     hardware: icon('shop', 'wrench_and_hammer', 'shop/hardware', 'shop/doityourself', 'shop/paint', 'shop/garden_centre'),
     florist: icon('shop', 'flower_bouquet', 'shop/florist'),

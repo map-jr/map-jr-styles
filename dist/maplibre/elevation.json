@@ -21,7 +21,8 @@
   "sources": {
     "openmaptiles": {
       "type": "vector",
-      "url": "https://tiles.openfreemap.org/planet"
+      "url": "https://tiles.openfreemap.org/planet",
+      "geometrySeed": true
     },
     "natural_earth_shaded_relief": {
       "maxzoom": 6,
@@ -103,6 +104,128 @@
       }
     },
     {
+      "id": "landuse_urban",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "landuse",
+      "filter": [
+        "in",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "literal",
+          [
+            "residential",
+            "suburb",
+            "quarter",
+            "neighbourhood",
+            "commercial",
+            "retail",
+            "industrial",
+            "railway"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-antialias": false,
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "commercial",
+            "retail"
+          ],
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "rgb(118, 112, 122)",
+            "#f1dfda"
+          ],
+          [
+            "industrial",
+            "railway"
+          ],
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "rgb(104, 112, 126)",
+            "#e3e0e6"
+          ],
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "rgb(104, 116, 112)",
+            "#ece5dd"
+          ]
+        ],
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0,
+          9,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            0.28,
+            0.75
+          ],
+          16,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            0.2,
+            0.6
+          ]
+        ]
+      }
+    },
+    {
       "id": "park",
       "type": "fill",
       "source": "openmaptiles",
@@ -134,17 +257,41 @@
           ]
         },
         "fill-outline-color": [
-          "case",
+          "interpolate",
           [
-            "==",
-            [
-              "global-state",
-              "color-scheme"
-            ],
-            "dark"
+            "linear"
           ],
-          "#6cc884",
-          "rgba(95, 208, 100, 1)"
+          [
+            "zoom"
+          ],
+          8,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "rgba(108, 200, 132, 0)",
+            "rgba(95, 208, 100, 0)"
+          ],
+          11,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "#6cc884",
+            "rgba(95, 208, 100, 1)"
+          ]
         ]
       }
     },
@@ -222,6 +369,116 @@
       }
     },
     {
+      "id": "landcover_rock",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "rock"
+        ]
+      ],
+      "paint": {
+        "fill-antialias": false,
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "rgb(112, 114, 102)",
+          "rgb(214, 214, 214)"
+        ],
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0,
+          10,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            0.32,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "landcover_wetland",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "wetland"
+        ]
+      ],
+      "paint": {
+        "fill-antialias": false,
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "rgb(96, 168, 158)",
+          "rgb(158, 210, 198)"
+        ],
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0,
+          8,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            0.28,
+            0.4
+          ]
+        ]
+      }
+    },
+    {
       "id": "landcover_ice",
       "type": "fill",
       "source": "openmaptiles",
@@ -236,8 +493,32 @@
       ],
       "paint": {
         "fill-antialias": false,
-        "fill-color": "rgba(245, 245, 245, 1)",
-        "fill-opacity": 0.8
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#b3b6b5",
+          "#fbfbfa"
+        ],
+        "fill-opacity": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          0.8,
+          0.95
+        ]
       }
     },
     {
@@ -523,19 +804,22 @@
           "#3d74a3",
           "rgba(153, 213, 255, 1)"
         ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
-            [
-              11,
-              0.5
-            ],
-            [
-              20,
-              6
-            ]
-          ]
-        }
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.3
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.6,
+          12,
+          1.6,
+          20,
+          8
+        ]
       }
     },
     {
@@ -655,6 +939,58 @@
           ],
           "rgba(232, 214, 150, 0.18)",
           "rgba(247, 239, 195, 0.3)"
+        ]
+      }
+    },
+    {
+      "id": "ferry",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "ferry"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "rgba(160, 205, 240, 0.5)",
+          "rgba(60, 120, 180, 0.5)"
+        ],
+        "line-dasharray": [
+          3,
+          2
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.6,
+          14,
+          1.1,
+          18,
+          1.8
         ]
       }
     },
@@ -820,7 +1156,7 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
         "line-dasharray": [
           0.5,
@@ -1071,7 +1407,7 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
         "line-width": {
           "base": 1.2,
@@ -1122,29 +1458,30 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
-            [
-              5,
-              0.4
-            ],
-            [
-              6,
-              0.7
-            ],
-            [
-              7,
-              1.75
-            ],
-            [
-              20,
-              22
-            ]
-          ]
-        }
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          1.4,
+          10,
+          3,
+          13,
+          5.2,
+          16,
+          10,
+          20,
+          24
+        ]
       }
     },
     {
@@ -1185,33 +1522,35 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
         "line-dasharray": [
           0.5,
           0.25
         ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
-            [
-              5,
-              0.4
-            ],
-            [
-              6,
-              0.7
-            ],
-            [
-              7,
-              1.75
-            ],
-            [
-              20,
-              22
-            ]
-          ]
-        }
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.4,
+          6,
+          1.6,
+          8,
+          2.6,
+          10,
+          3.6,
+          12,
+          4.8,
+          14,
+          7,
+          20,
+          22
+        ]
       }
     },
     {
@@ -1308,8 +1647,8 @@
             ],
             "dark"
           ],
-          "#c2cacf",
-          "rgba(175, 175, 182, 1)"
+          "#aeb9bf",
+          "#c2c4ca"
         ],
         "line-width": {
           "base": 1.2,
@@ -1536,7 +1875,7 @@
             "dark"
           ],
           "#7a8a94",
-          "#fff4c6"
+          "#dfdfe2"
         ],
         "line-width": {
           "base": 1.2,
@@ -1591,25 +1930,30 @@
             "dark"
           ],
           "#98a5ad",
-          "rgba(201, 201, 201, 1)"
+          "#c8c9cd"
         ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
-            [
-              5,
-              0
-            ],
-            [
-              7,
-              1
-            ],
-            [
-              20,
-              18
-            ]
-          ]
-        }
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          0.8,
+          10,
+          1.8,
+          13,
+          3.6,
+          16,
+          7.5,
+          20,
+          20
+        ]
       }
     },
     {
@@ -1650,25 +1994,31 @@
             "dark"
           ],
           "#a9b4bb",
-          "rgba(190, 190, 192, 1)"
+          "#a8acb3"
         ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
-            [
-              5,
-              0
-            ],
-            [
-              7,
-              1
-            ],
-            [
-              20,
-              18
-            ]
-          ]
-        },
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          6,
+          0.8,
+          8,
+          1.4,
+          10,
+          2.2,
+          12,
+          3.2,
+          14,
+          5,
+          20,
+          18
+        ],
         "line-opacity": 0.7
       }
     },
@@ -1688,6 +2038,10 @@
           "in",
           "class",
           "rail"
+        ],
+        [
+          "!has",
+          "service"
         ]
       ],
       "paint": {
@@ -1701,27 +2055,44 @@
             ],
             "dark"
           ],
-          "#7c8b95",
-          "#bbb"
+          "#5d6c75",
+          "#c7c7cc"
         ],
-        "line-width": {
-          "base": 1.4,
-          "stops": [
-            [
-              14,
-              0.4
-            ],
-            [
-              15,
-              0.75
-            ],
-            [
-              20,
-              2
-            ]
-          ]
-        }
-      }
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.4
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          16,
+          1,
+          20,
+          2
+        ],
+        "line-dasharray": [
+          2,
+          1.6
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          0.85
+        ]
+      },
+      "minzoom": 13
     },
     {
       "id": "tunnel_major_rail_hatching",
@@ -1776,6 +2147,9 @@
             ]
           ]
         }
+      },
+      "layout": {
+        "visibility": "none"
       }
     },
     {
@@ -1794,6 +2168,10 @@
           "in",
           "class",
           "transit"
+        ],
+        [
+          "!has",
+          "service"
         ]
       ],
       "paint": {
@@ -1807,27 +2185,44 @@
             ],
             "dark"
           ],
-          "#7c8b95",
-          "#bbb"
+          "#5d6c75",
+          "#c7c7cc"
         ],
-        "line-width": {
-          "base": 1.4,
-          "stops": [
-            [
-              14,
-              0.4
-            ],
-            [
-              15,
-              0.75
-            ],
-            [
-              20,
-              2
-            ]
-          ]
-        }
-      }
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.4
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          16,
+          1,
+          20,
+          2
+        ],
+        "line-dasharray": [
+          2,
+          1.6
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          0.85
+        ]
+      },
+      "minzoom": 13
     },
     {
       "id": "tunnel_transit_rail_hatching",
@@ -1882,6 +2277,9 @@
             ]
           ]
         }
+      },
+      "layout": {
+        "visibility": "none"
       }
     },
     {
@@ -1895,11 +2293,127 @@
           "==",
           "$type",
           "Polygon"
+        ],
+        [
+          "!=",
+          "brunnel",
+          "tunnel"
         ]
       ],
       "paint": {
-        "fill-pattern": "pedestrian-hatch"
-      }
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "bridge",
+            "#506069",
+            [
+              "match",
+              [
+                "get",
+                "subclass"
+              ],
+              "platform",
+              "#56656e",
+              "#4a5a63"
+            ]
+          ],
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "bridge",
+            "rgb(246, 245, 244)",
+            [
+              "match",
+              [
+                "get",
+                "subclass"
+              ],
+              "platform",
+              "rgb(229, 227, 225)",
+              "rgb(243, 240, 236)"
+            ]
+          ]
+        ],
+        "fill-outline-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "bridge",
+            "#6c7c85",
+            [
+              "match",
+              [
+                "get",
+                "subclass"
+              ],
+              "platform",
+              "#66757e",
+              "#5b6b74"
+            ]
+          ],
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "bridge",
+            "rgb(196, 193, 190)",
+            [
+              "match",
+              [
+                "get",
+                "subclass"
+              ],
+              "platform",
+              "rgb(204, 201, 198)",
+              "rgb(221, 216, 209)"
+            ]
+          ]
+        ],
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          14.5,
+          1
+        ]
+      },
+      "minzoom": 14
     },
     {
       "id": "road_motorway_link_casing",
@@ -1942,7 +2456,7 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
         "line-width": {
           "base": 1.2,
@@ -2219,7 +2733,7 @@
             "dark"
           ],
           "#27343c",
-          "rgba(191, 192, 193, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
         "line-width": {
           "base": 1.2,
@@ -2284,33 +2798,30 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
-            [
-              5,
-              0
-            ],
-            [
-              6,
-              0.4
-            ],
-            [
-              7,
-              0.7
-            ],
-            [
-              8,
-              1.75
-            ],
-            [
-              20,
-              22
-            ]
-          ]
-        }
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          1.4,
+          10,
+          3,
+          13,
+          5.2,
+          16,
+          10,
+          20,
+          24
+        ]
       }
     },
     {
@@ -2354,29 +2865,31 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
-            [
-              5,
-              0.4
-            ],
-            [
-              6,
-              0.7
-            ],
-            [
-              7,
-              1.75
-            ],
-            [
-              20,
-              22
-            ]
-          ]
-        }
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.4,
+          6,
+          1.6,
+          8,
+          2.6,
+          10,
+          3.6,
+          12,
+          4.8,
+          14,
+          7,
+          20,
+          22
+        ]
       }
     },
     {
@@ -2482,7 +2995,7 @@
             "dark"
           ],
           "#aeb9bf",
-          "rgba(197, 197, 201, 1)"
+          "#999da6"
         ],
         "line-width": {
           "base": 1.2,
@@ -2744,7 +3257,7 @@
             "dark"
           ],
           "#84949d",
-          "rgba(215, 215, 218, 1)"
+          "#dadadd"
         ],
         "line-width": {
           "base": 1.2,
@@ -2803,35 +3316,78 @@
       },
       "paint": {
         "line-color": [
-          "case",
+          "interpolate",
           [
-            "==",
-            [
-              "global-state",
-              "color-scheme"
-            ],
-            "dark"
+            "linear"
           ],
-          "#a3afb6",
-          "rgba(198, 198, 200, 1)"
-        ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
             [
-              5,
-              0
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
             ],
+            "#a3afb6",
+            "#c4c5c9"
+          ],
+          9,
+          [
+            "case",
             [
-              10,
-              1
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
             ],
+            "#a3afb6",
+            "#b4b6bb"
+          ],
+          14,
+          [
+            "case",
             [
-              20,
-              18
-            ]
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "#a3afb6",
+            "#babcc1"
           ]
-        }
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          0.8,
+          10,
+          1.8,
+          13,
+          3.6,
+          16,
+          7.5,
+          20,
+          20
+        ]
       }
     },
     {
@@ -2884,9 +3440,9 @@
               "dark"
             ],
             "#c2cacf",
-            "rgba(209, 209, 210, 1)"
+            "#a9acb3"
           ],
-          6,
+          7,
           [
             "case",
             [
@@ -2898,26 +3454,60 @@
               "dark"
             ],
             "#c2cacf",
-            "rgba(175, 175, 182, 1)"
+            "#878c97"
+          ],
+          12,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "#c2cacf",
+            "#8c919b"
+          ],
+          16,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "#c2cacf",
+            "#9b9fa7"
           ]
         ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
-            [
-              5,
-              0
-            ],
-            [
-              7,
-              1
-            ],
-            [
-              20,
-              18
-            ]
-          ]
-        }
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          6,
+          0.8,
+          8,
+          1.4,
+          10,
+          2.2,
+          12,
+          3.2,
+          14,
+          5,
+          20,
+          18
+        ]
       }
     },
     {
@@ -2950,26 +3540,65 @@
             ],
             "dark"
           ],
-          "#7c8b95",
-          "#bbb"
-        ],
-        "line-width": {
-          "base": 1.4,
-          "stops": [
+          [
+            "case",
             [
-              14,
-              0.4
+              "has",
+              "service"
             ],
+            "#5f6e78",
+            "#7c8b95"
+          ],
+          [
+            "case",
             [
-              15,
-              0.75
+              "has",
+              "service"
             ],
-            [
-              20,
-              2
-            ]
+            "#d2d2d6",
+            "#bbb"
           ]
-        }
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.4
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            0.25,
+            0.4
+          ],
+          15,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            0.45,
+            0.75
+          ],
+          20,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            1.1,
+            2
+          ]
+        ]
       }
     },
     {
@@ -2989,6 +3618,10 @@
           "==",
           "class",
           "rail"
+        ],
+        [
+          "!has",
+          "service"
         ]
       ],
       "paint": {
@@ -3058,26 +3691,65 @@
             ],
             "dark"
           ],
-          "#7c8b95",
-          "#bbb"
-        ],
-        "line-width": {
-          "base": 1.4,
-          "stops": [
+          [
+            "case",
             [
-              14,
-              0.4
+              "has",
+              "service"
             ],
+            "#5f6e78",
+            "#7c8b95"
+          ],
+          [
+            "case",
             [
-              15,
-              0.75
+              "has",
+              "service"
             ],
-            [
-              20,
-              2
-            ]
+            "#d2d2d6",
+            "#bbb"
           ]
-        }
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.4
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            0.25,
+            0.4
+          ],
+          15,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            0.45,
+            0.75
+          ],
+          20,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            1.1,
+            2
+          ]
+        ]
       }
     },
     {
@@ -3097,6 +3769,10 @@
           "==",
           "class",
           "transit"
+        ],
+        [
+          "!has",
+          "service"
         ]
       ],
       "paint": {
@@ -3231,7 +3907,7 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
         "line-width": {
           "base": 1.2,
@@ -3528,7 +4204,7 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
         "line-width": {
           "base": 1.2,
@@ -3584,33 +4260,30 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
-            [
-              5,
-              0
-            ],
-            [
-              6,
-              0.4
-            ],
-            [
-              7,
-              0.7
-            ],
-            [
-              8,
-              1.75
-            ],
-            [
-              20,
-              22
-            ]
-          ]
-        }
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          1.4,
+          10,
+          3,
+          13,
+          5.2,
+          16,
+          10,
+          20,
+          24
+        ]
       }
     },
     {
@@ -3651,29 +4324,31 @@
             "dark"
           ],
           "#27343c",
-          "rgba(242, 243, 246, 1)"
+          "rgba(255, 252, 250, 0.92)"
         ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
-            [
-              5,
-              0.4
-            ],
-            [
-              6,
-              0.7
-            ],
-            [
-              7,
-              1.75
-            ],
-            [
-              20,
-              22
-            ]
-          ]
-        }
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.4,
+          6,
+          1.6,
+          8,
+          2.6,
+          10,
+          3.6,
+          12,
+          4.8,
+          14,
+          7,
+          20,
+          22
+        ]
       }
     },
     {
@@ -3771,7 +4446,7 @@
             "dark"
           ],
           "#aeb9bf",
-          "rgba(197, 197, 201, 1)"
+          "#999da6"
         ],
         "line-width": {
           "base": 1.2,
@@ -3998,7 +4673,7 @@
             "dark"
           ],
           "#84949d",
-          "rgba(211, 211, 212, 1)"
+          "#dadadd"
         ],
         "line-width": {
           "base": 1.2,
@@ -4044,35 +4719,78 @@
       },
       "paint": {
         "line-color": [
-          "case",
+          "interpolate",
           [
-            "==",
-            [
-              "global-state",
-              "color-scheme"
-            ],
-            "dark"
+            "linear"
           ],
-          "#a9b4bb",
-          "rgba(190, 190, 192, 1)"
-        ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
             [
-              5,
-              0
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
             ],
+            "#a3afb6",
+            "#c4c5c9"
+          ],
+          9,
+          [
+            "case",
             [
-              7,
-              1
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
             ],
+            "#a3afb6",
+            "#b4b6bb"
+          ],
+          14,
+          [
+            "case",
             [
-              20,
-              18
-            ]
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "#a3afb6",
+            "#babcc1"
           ]
-        }
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          0.8,
+          10,
+          1.8,
+          13,
+          3.6,
+          16,
+          7.5,
+          20,
+          20
+        ]
       }
     },
     {
@@ -4103,35 +4821,93 @@
       },
       "paint": {
         "line-color": [
-          "case",
+          "interpolate",
           [
-            "==",
-            [
-              "global-state",
-              "color-scheme"
-            ],
-            "dark"
+            "linear"
           ],
-          "#c2cacf",
-          "rgba(175, 175, 182, 1)"
-        ],
-        "line-width": {
-          "base": 1.2,
-          "stops": [
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
             [
-              5,
-              0
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
             ],
+            "#c2cacf",
+            "#a9acb3"
+          ],
+          7,
+          [
+            "case",
             [
-              7,
-              1
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
             ],
+            "#c2cacf",
+            "#878c97"
+          ],
+          12,
+          [
+            "case",
             [
-              20,
-              18
-            ]
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "#c2cacf",
+            "#8c919b"
+          ],
+          16,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            "#c2cacf",
+            "#9b9fa7"
           ]
-        }
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          6,
+          0.8,
+          8,
+          1.4,
+          10,
+          2.2,
+          12,
+          3.2,
+          14,
+          5,
+          20,
+          18
+        ]
       }
     },
     {
@@ -4163,26 +4939,65 @@
             ],
             "dark"
           ],
-          "#7c8b95",
-          "#bbb"
-        ],
-        "line-width": {
-          "base": 1.4,
-          "stops": [
+          [
+            "case",
             [
-              14,
-              0.4
+              "has",
+              "service"
             ],
+            "#5f6e78",
+            "#7c8b95"
+          ],
+          [
+            "case",
             [
-              15,
-              0.75
+              "has",
+              "service"
             ],
-            [
-              20,
-              2
-            ]
+            "#d2d2d6",
+            "#bbb"
           ]
-        }
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.4
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            0.25,
+            0.4
+          ],
+          15,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            0.45,
+            0.75
+          ],
+          20,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            1.1,
+            2
+          ]
+        ]
       }
     },
     {
@@ -4201,6 +5016,10 @@
           "==",
           "brunnel",
           "bridge"
+        ],
+        [
+          "!has",
+          "service"
         ]
       ],
       "paint": {
@@ -4269,26 +5088,65 @@
             ],
             "dark"
           ],
-          "#7c8b95",
-          "#bbb"
-        ],
-        "line-width": {
-          "base": 1.4,
-          "stops": [
+          [
+            "case",
             [
-              14,
-              0.4
+              "has",
+              "service"
             ],
+            "#5f6e78",
+            "#7c8b95"
+          ],
+          [
+            "case",
             [
-              15,
-              0.75
+              "has",
+              "service"
             ],
-            [
-              20,
-              2
-            ]
+            "#d2d2d6",
+            "#bbb"
           ]
-        }
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.4
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            0.25,
+            0.4
+          ],
+          15,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            0.45,
+            0.75
+          ],
+          20,
+          [
+            "case",
+            [
+              "has",
+              "service"
+            ],
+            1.1,
+            2
+          ]
+        ]
       }
     },
     {
@@ -4307,6 +5165,10 @@
           "==",
           "brunnel",
           "bridge"
+        ],
+        [
+          "!has",
+          "service"
         ]
       ],
       "paint": {
@@ -4352,20 +5214,488 @@
       "source": "openmaptiles",
       "source-layer": "building",
       "minzoom": 13,
-      "maxzoom": 14,
+      "maxzoom": 24,
       "paint": {
         "fill-color": [
-          "case",
+          "interpolate",
           [
-            "==",
-            [
-              "global-state",
-              "color-scheme"
-            ],
-            "dark"
+            "linear"
           ],
-          "#465661",
-          "rgba(242, 239, 232, 1)"
+          [
+            "zoom"
+          ],
+          13,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            [
+              "match",
+              [
+                "%",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "$seed"
+                  ],
+                  [
+                    "to-number",
+                    [
+                      "id"
+                    ]
+                  ],
+                  0
+                ],
+                7
+              ],
+              1,
+              "#485761",
+              2,
+              "#51606a",
+              3,
+              "#4a5963",
+              4,
+              "#45545e",
+              5,
+              "#4e5d67",
+              6,
+              "#53626c",
+              "#4c5b65"
+            ],
+            [
+              "match",
+              [
+                "%",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "$seed"
+                  ],
+                  [
+                    "to-number",
+                    [
+                      "id"
+                    ]
+                  ],
+                  0
+                ],
+                7
+              ],
+              1,
+              "#eeeae3",
+              2,
+              "#f4f1eb",
+              3,
+              "#ebe8e0",
+              4,
+              "#f0ede6",
+              5,
+              "#e9e5dd",
+              6,
+              "#f1eee7",
+              "#f2efe8"
+            ]
+          ],
+          15,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            [
+              "case",
+              [
+                "has",
+                "colour"
+              ],
+              [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                0.06,
+                0,
+                [
+                  "match",
+                  [
+                    "%",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "$seed"
+                      ],
+                      [
+                        "to-number",
+                        [
+                          "id"
+                        ]
+                      ],
+                      0
+                    ],
+                    7
+                  ],
+                  1,
+                  "#43525c",
+                  2,
+                  "#55646e",
+                  3,
+                  "#475660",
+                  4,
+                  "#3e4d57",
+                  5,
+                  "#505f69",
+                  6,
+                  "#5a6973",
+                  "#4c5b65"
+                ],
+                1,
+                [
+                  "to-color",
+                  [
+                    "get",
+                    "colour"
+                  ],
+                  "#4c5b65"
+                ]
+              ],
+              [
+                "match",
+                [
+                  "%",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
+                    [
+                      "to-number",
+                      [
+                        "id"
+                      ]
+                    ],
+                    0
+                  ],
+                  7
+                ],
+                1,
+                "#43525c",
+                2,
+                "#55646e",
+                3,
+                "#475660",
+                4,
+                "#3e4d57",
+                5,
+                "#505f69",
+                6,
+                "#5a6973",
+                "#4c5b65"
+              ]
+            ],
+            [
+              "case",
+              [
+                "has",
+                "colour"
+              ],
+              [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                0.12,
+                0,
+                [
+                  "match",
+                  [
+                    "%",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "$seed"
+                      ],
+                      [
+                        "to-number",
+                        [
+                          "id"
+                        ]
+                      ],
+                      0
+                    ],
+                    7
+                  ],
+                  1,
+                  "#e9e5dd",
+                  2,
+                  "#f6f3ed",
+                  3,
+                  "#e4e0d7",
+                  4,
+                  "#eeeae3",
+                  5,
+                  "#dfdbd1",
+                  6,
+                  "#f0ece5",
+                  "#f2efe8"
+                ],
+                1,
+                [
+                  "to-color",
+                  [
+                    "get",
+                    "colour"
+                  ],
+                  "#f2efe8"
+                ]
+              ],
+              [
+                "match",
+                [
+                  "%",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
+                    [
+                      "to-number",
+                      [
+                        "id"
+                      ]
+                    ],
+                    0
+                  ],
+                  7
+                ],
+                1,
+                "#e9e5dd",
+                2,
+                "#f6f3ed",
+                3,
+                "#e4e0d7",
+                4,
+                "#eeeae3",
+                5,
+                "#dfdbd1",
+                6,
+                "#f0ece5",
+                "#f2efe8"
+              ]
+            ]
+          ],
+          17.5,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            [
+              "case",
+              [
+                "has",
+                "colour"
+              ],
+              [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                0.14,
+                0,
+                [
+                  "match",
+                  [
+                    "%",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "$seed"
+                      ],
+                      [
+                        "to-number",
+                        [
+                          "id"
+                        ]
+                      ],
+                      0
+                    ],
+                    7
+                  ],
+                  1,
+                  "#43525c",
+                  2,
+                  "#55646e",
+                  3,
+                  "#475660",
+                  4,
+                  "#3e4d57",
+                  5,
+                  "#505f69",
+                  6,
+                  "#5a6973",
+                  "#4c5b65"
+                ],
+                1,
+                [
+                  "to-color",
+                  [
+                    "get",
+                    "colour"
+                  ],
+                  "#4c5b65"
+                ]
+              ],
+              [
+                "match",
+                [
+                  "%",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
+                    [
+                      "to-number",
+                      [
+                        "id"
+                      ]
+                    ],
+                    0
+                  ],
+                  7
+                ],
+                1,
+                "#43525c",
+                2,
+                "#55646e",
+                3,
+                "#475660",
+                4,
+                "#3e4d57",
+                5,
+                "#505f69",
+                6,
+                "#5a6973",
+                "#4c5b65"
+              ]
+            ],
+            [
+              "case",
+              [
+                "has",
+                "colour"
+              ],
+              [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                0.25,
+                0,
+                [
+                  "match",
+                  [
+                    "%",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "$seed"
+                      ],
+                      [
+                        "to-number",
+                        [
+                          "id"
+                        ]
+                      ],
+                      0
+                    ],
+                    7
+                  ],
+                  1,
+                  "#e9e5dd",
+                  2,
+                  "#f6f3ed",
+                  3,
+                  "#e4e0d7",
+                  4,
+                  "#eeeae3",
+                  5,
+                  "#dfdbd1",
+                  6,
+                  "#f0ece5",
+                  "#f2efe8"
+                ],
+                1,
+                [
+                  "to-color",
+                  [
+                    "get",
+                    "colour"
+                  ],
+                  "#f2efe8"
+                ]
+              ],
+              [
+                "match",
+                [
+                  "%",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
+                    [
+                      "to-number",
+                      [
+                        "id"
+                      ]
+                    ],
+                    0
+                  ],
+                  7
+                ],
+                1,
+                "#e9e5dd",
+                2,
+                "#f6f3ed",
+                3,
+                "#e4e0d7",
+                4,
+                "#eeeae3",
+                5,
+                "#dfdbd1",
+                6,
+                "#f0ece5",
+                "#f2efe8"
+              ]
+            ]
+          ]
         ],
         "fill-outline-color": [
           "interpolate",
@@ -4386,10 +5716,10 @@
               ],
               "dark"
             ],
-            "rgba(88, 104, 115, 0.32)",
+            "rgba(78, 94, 105, 0.4)",
             "hsla(35, 6%, 79%, 0.32)"
           ],
-          14,
+          15,
           [
             "case",
             [
@@ -4400,9 +5730,22 @@
               ],
               "dark"
             ],
-            "#586873",
+            "#5a6973",
             "hsl(35, 6%, 79%)"
           ]
+        ],
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          1
         ]
       }
     },
@@ -4411,20 +5754,488 @@
       "type": "fill-extrusion",
       "source": "openmaptiles",
       "source-layer": "building",
-      "minzoom": 14,
+      "minzoom": 15.5,
       "paint": {
         "fill-extrusion-color": [
-          "case",
+          "interpolate",
           [
-            "==",
-            [
-              "global-state",
-              "color-scheme"
-            ],
-            "dark"
+            "linear"
           ],
-          "#4d5d68",
-          "rgba(228, 221, 206, 1)"
+          [
+            "zoom"
+          ],
+          13,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            [
+              "match",
+              [
+                "%",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "$seed"
+                  ],
+                  [
+                    "to-number",
+                    [
+                      "id"
+                    ]
+                  ],
+                  0
+                ],
+                7
+              ],
+              1,
+              "#4f5e67",
+              2,
+              "#586670",
+              3,
+              "#516069",
+              4,
+              "#4d5b65",
+              5,
+              "#55646d",
+              6,
+              "#5a6972",
+              "#53626b"
+            ],
+            [
+              "match",
+              [
+                "%",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "$seed"
+                  ],
+                  [
+                    "to-number",
+                    [
+                      "id"
+                    ]
+                  ],
+                  0
+                ],
+                7
+              ],
+              1,
+              "#e7e3da",
+              2,
+              "#ede9e2",
+              3,
+              "#e5e0d7",
+              4,
+              "#e9e5dd",
+              5,
+              "#e2ded4",
+              6,
+              "#eae6de",
+              "#ebe7df"
+            ]
+          ],
+          15,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            [
+              "case",
+              [
+                "has",
+                "colour"
+              ],
+              [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                0.08,
+                0,
+                [
+                  "match",
+                  [
+                    "%",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "$seed"
+                      ],
+                      [
+                        "to-number",
+                        [
+                          "id"
+                        ]
+                      ],
+                      0
+                    ],
+                    7
+                  ],
+                  1,
+                  "#4b5963",
+                  2,
+                  "#5c6a74",
+                  3,
+                  "#4e5d66",
+                  4,
+                  "#46545e",
+                  5,
+                  "#57656f",
+                  6,
+                  "#616f79",
+                  "#53626b"
+                ],
+                1,
+                [
+                  "to-color",
+                  [
+                    "get",
+                    "colour"
+                  ],
+                  "#53626b"
+                ]
+              ],
+              [
+                "match",
+                [
+                  "%",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
+                    [
+                      "to-number",
+                      [
+                        "id"
+                      ]
+                    ],
+                    0
+                  ],
+                  7
+                ],
+                1,
+                "#4b5963",
+                2,
+                "#5c6a74",
+                3,
+                "#4e5d66",
+                4,
+                "#46545e",
+                5,
+                "#57656f",
+                6,
+                "#616f79",
+                "#53626b"
+              ]
+            ],
+            [
+              "case",
+              [
+                "has",
+                "colour"
+              ],
+              [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                0.15,
+                0,
+                [
+                  "match",
+                  [
+                    "%",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "$seed"
+                      ],
+                      [
+                        "to-number",
+                        [
+                          "id"
+                        ]
+                      ],
+                      0
+                    ],
+                    7
+                  ],
+                  1,
+                  "#e2ded5",
+                  2,
+                  "#efebe4",
+                  3,
+                  "#ded9cf",
+                  4,
+                  "#e7e2da",
+                  5,
+                  "#d9d4c9",
+                  6,
+                  "#e9e4dc",
+                  "#ebe7df"
+                ],
+                1,
+                [
+                  "to-color",
+                  [
+                    "get",
+                    "colour"
+                  ],
+                  "#ebe7df"
+                ]
+              ],
+              [
+                "match",
+                [
+                  "%",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
+                    [
+                      "to-number",
+                      [
+                        "id"
+                      ]
+                    ],
+                    0
+                  ],
+                  7
+                ],
+                1,
+                "#e2ded5",
+                2,
+                "#efebe4",
+                3,
+                "#ded9cf",
+                4,
+                "#e7e2da",
+                5,
+                "#d9d4c9",
+                6,
+                "#e9e4dc",
+                "#ebe7df"
+              ]
+            ]
+          ],
+          17.5,
+          [
+            "case",
+            [
+              "==",
+              [
+                "global-state",
+                "color-scheme"
+              ],
+              "dark"
+            ],
+            [
+              "case",
+              [
+                "has",
+                "colour"
+              ],
+              [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                0.18,
+                0,
+                [
+                  "match",
+                  [
+                    "%",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "$seed"
+                      ],
+                      [
+                        "to-number",
+                        [
+                          "id"
+                        ]
+                      ],
+                      0
+                    ],
+                    7
+                  ],
+                  1,
+                  "#4b5963",
+                  2,
+                  "#5c6a74",
+                  3,
+                  "#4e5d66",
+                  4,
+                  "#46545e",
+                  5,
+                  "#57656f",
+                  6,
+                  "#616f79",
+                  "#53626b"
+                ],
+                1,
+                [
+                  "to-color",
+                  [
+                    "get",
+                    "colour"
+                  ],
+                  "#53626b"
+                ]
+              ],
+              [
+                "match",
+                [
+                  "%",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
+                    [
+                      "to-number",
+                      [
+                        "id"
+                      ]
+                    ],
+                    0
+                  ],
+                  7
+                ],
+                1,
+                "#4b5963",
+                2,
+                "#5c6a74",
+                3,
+                "#4e5d66",
+                4,
+                "#46545e",
+                5,
+                "#57656f",
+                6,
+                "#616f79",
+                "#53626b"
+              ]
+            ],
+            [
+              "case",
+              [
+                "has",
+                "colour"
+              ],
+              [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                0.3,
+                0,
+                [
+                  "match",
+                  [
+                    "%",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "$seed"
+                      ],
+                      [
+                        "to-number",
+                        [
+                          "id"
+                        ]
+                      ],
+                      0
+                    ],
+                    7
+                  ],
+                  1,
+                  "#e2ded5",
+                  2,
+                  "#efebe4",
+                  3,
+                  "#ded9cf",
+                  4,
+                  "#e7e2da",
+                  5,
+                  "#d9d4c9",
+                  6,
+                  "#e9e4dc",
+                  "#ebe7df"
+                ],
+                1,
+                [
+                  "to-color",
+                  [
+                    "get",
+                    "colour"
+                  ],
+                  "#ebe7df"
+                ]
+              ],
+              [
+                "match",
+                [
+                  "%",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
+                    [
+                      "to-number",
+                      [
+                        "id"
+                      ]
+                    ],
+                    0
+                  ],
+                  7
+                ],
+                1,
+                "#e2ded5",
+                2,
+                "#efebe4",
+                3,
+                "#ded9cf",
+                4,
+                "#e7e2da",
+                5,
+                "#d9d4c9",
+                6,
+                "#e9e4dc",
+                "#ebe7df"
+              ]
+            ]
+          ]
         ],
         "fill-extrusion-height": {
           "property": "render_height",
@@ -4434,8 +6245,20 @@
           "property": "render_min_height",
           "type": "identity"
         },
-        "fill-extrusion-opacity": 0.7,
-        "fill-extrusion-vertical-gradient": false
+        "fill-extrusion-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15.5,
+          0,
+          16.5,
+          0.8
+        ],
+        "fill-extrusion-vertical-gradient": true
       }
     },
     {
@@ -4799,7 +6622,7 @@
           ]
         ],
         "text-font": [
-          "Noto Sans Regular"
+          "Noto Sans Italic"
         ],
         "text-max-width": 5,
         "text-size": 12,
@@ -4816,8 +6639,8 @@
             ],
             "dark"
           ],
-          "#c2c9ff",
-          "#5d60be"
+          "#b9dcf5",
+          "#2f6ea6"
         ],
         "text-halo-color": [
           "case",
@@ -4829,8 +6652,8 @@
             ],
             "dark"
           ],
-          "#22303a",
-          "rgba(255,255,255,0.7)"
+          "rgba(29, 58, 86, 0.6)",
+          "rgba(222, 241, 255, 0.7)"
         ],
         "text-halo-width": 1
       }
@@ -4845,19 +6668,225 @@
         "all",
         [
           "==",
-          "$type",
+          [
+            "geometry-type"
+          ],
           "Point"
         ],
         [
           "!=",
-          "class",
+          [
+            "get",
+            "class"
+          ],
           "ocean"
+        ],
+        [
+          "!",
+          [
+            "any",
+            [
+              "in",
+              "fontaine",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "fountain",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "brunnen",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "fuente",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "fontana",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "fonte",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "fontein",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "fontän",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "fontanna",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "фонтан",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "噴水",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "喷泉",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ],
+            [
+              "in",
+              "분수",
+              [
+                "downcase",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "name"
+                  ],
+                  ""
+                ]
+              ]
+            ]
+          ]
         ]
       ],
       "layout": {
         "text-field": "{name_int}",
         "text-font": [
-          "Noto Sans Regular"
+          "Noto Sans Italic"
         ],
         "text-max-width": 5,
         "text-size": 12
@@ -4873,8 +6902,8 @@
             ],
             "dark"
           ],
-          "#c2c9ff",
-          "#5d60be"
+          "#b9dcf5",
+          "#2f6ea6"
         ],
         "text-halo-color": [
           "case",
@@ -4886,8 +6915,8 @@
             ],
             "dark"
           ],
-          "#22303a",
-          "rgba(255,255,255,0.7)"
+          "rgba(29, 58, 86, 0.6)",
+          "rgba(222, 241, 255, 0.7)"
         ],
         "text-halo-width": 1
       }
@@ -4913,10 +6942,25 @@
       "layout": {
         "text-field": "{name_int}",
         "text-font": [
-          "Noto Sans Regular"
+          "Noto Sans Italic"
         ],
-        "text-max-width": 5,
-        "text-size": 12
+        "text-max-width": 6,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          11,
+          4,
+          15,
+          6,
+          17
+        ],
+        "text-letter-spacing": 0.18
       },
       "paint": {
         "text-color": [
@@ -4929,8 +6973,8 @@
             ],
             "dark"
           ],
-          "#c2c9ff",
-          "#5d60be"
+          "#b9dcf5",
+          "#2f6ea6"
         ],
         "text-halo-color": [
           "case",
@@ -4942,8 +6986,8 @@
             ],
             "dark"
           ],
-          "#22303a",
-          "rgba(255,255,255,0.7)"
+          "rgba(29, 58, 86, 0.6)",
+          "rgba(222, 241, 255, 0.7)"
         ],
         "text-halo-width": 1
       }
@@ -5080,7 +7124,7 @@
             "dark"
           ],
           "#8fc0ff",
-          "#4898ff"
+          "#2b72d4"
         ],
         "text-halo-blur": 0.5,
         "text-halo-color": [
@@ -5217,7 +7261,7 @@
             "dark"
           ],
           "#8fc0ff",
-          "#4898ff"
+          "#2b72d4"
         ],
         "text-halo-blur": 0.5,
         "text-halo-color": [
@@ -7907,6 +9951,114 @@
       }
     },
     {
+      "id": "ferry_label",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "ferry"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            [
+              "concat",
+              "name:",
+              [
+                "global-state",
+                "language"
+              ]
+            ]
+          ],
+          [
+            "case",
+            [
+              "all",
+              [
+                "has",
+                "name:nonlatin"
+              ],
+              [
+                "has",
+                "name:latin"
+              ]
+            ],
+            [
+              "concat",
+              [
+                "get",
+                "name:latin"
+              ],
+              " ",
+              [
+                "get",
+                "name:nonlatin"
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "name_en"
+              ],
+              [
+                "get",
+                "name:latin"
+              ],
+              [
+                "get",
+                "name"
+              ]
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-max-width": 5,
+        "text-size": 11,
+        "symbol-placement": "line",
+        "symbol-spacing": 500
+      },
+      "paint": {
+        "text-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#b9dcf5",
+          "#2f6ea6"
+        ],
+        "text-halo-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "rgba(29, 58, 86, 0.6)",
+          "rgba(222, 241, 255, 0.7)"
+        ],
+        "text-halo-width": 1
+      },
+      "minzoom": 12
+    },
+    {
       "id": "road_label_2",
       "type": "symbol",
       "source": "openmaptiles",
@@ -7918,6 +10070,11 @@
           "class",
           "motorway",
           "primary"
+        ],
+        [
+          "!=",
+          "class",
+          "ferry"
         ]
       ],
       "layout": {
@@ -12045,6 +14202,136 @@
       }
     },
     {
+      "id": "aerodrome_label_minor",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "aerodrome_label",
+      "filter": [
+        "any",
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "other",
+            "private"
+          ],
+          true,
+          false
+        ],
+        [
+          "!",
+          [
+            "has",
+            "iata"
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": "poi-airport",
+        "text-anchor": "top",
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            [
+              "concat",
+              "name:",
+              [
+                "global-state",
+                "language"
+              ]
+            ]
+          ],
+          [
+            "case",
+            [
+              "all",
+              [
+                "has",
+                "name:nonlatin"
+              ],
+              [
+                "has",
+                "name:latin"
+              ]
+            ],
+            [
+              "concat",
+              [
+                "get",
+                "name:latin"
+              ],
+              "\n",
+              [
+                "get",
+                "name:nonlatin"
+              ]
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "name_en"
+              ],
+              [
+                "get",
+                "name:latin"
+              ],
+              [
+                "get",
+                "name"
+              ]
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-max-width": 7,
+        "text-justify": "center",
+        "text-offset": [
+          0,
+          0.85
+        ],
+        "icon-size": 0.75
+      },
+      "paint": {
+        "text-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#a9c3dd",
+          "#5b7896"
+        ],
+        "text-halo-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#22303a",
+          "#ffffff"
+        ],
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.5
+      },
+      "minzoom": 11
+    },
+    {
       "id": "aerodrome_label",
       "type": "symbol",
       "source": "openmaptiles",
@@ -12100,7 +14387,7 @@
             "dark"
           ],
           "#8fc0ff",
-          "#4898ff"
+          "#2b72d4"
         ],
         "text-halo-color": [
           "case",
@@ -13249,7 +15536,7 @@
           ]
         ],
         "text-font": [
-          "Noto Sans Italic"
+          "Noto Sans Regular"
         ],
         "text-max-width": 6.25,
         "text-size": {
@@ -13497,5 +15784,48 @@
     "source": "terrarium",
     "exaggeration": 0.5
   },
-  "sky": {}
+  "sky": {
+    "sky-color": [
+      "case",
+      [
+        "==",
+        [
+          "global-state",
+          "color-scheme"
+        ],
+        "dark"
+      ],
+      "#0d1a22",
+      "#9ccbee"
+    ],
+    "horizon-color": [
+      "case",
+      [
+        "==",
+        [
+          "global-state",
+          "color-scheme"
+        ],
+        "dark"
+      ],
+      "#2b3d45",
+      "#e6eff3"
+    ],
+    "fog-color": [
+      "case",
+      [
+        "==",
+        [
+          "global-state",
+          "color-scheme"
+        ],
+        "dark"
+      ],
+      "#2e423b",
+      "#f3f1ec"
+    ],
+    "sky-horizon-blend": 0.6,
+    "horizon-fog-blend": 0.6,
+    "fog-ground-blend": 0.4
+  }
 }

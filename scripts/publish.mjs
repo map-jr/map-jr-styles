@@ -8,8 +8,10 @@
 //   maplibre/sprite*       the sprite of the MapLibre styles: .json and .png, and @2x of each
 //   shields/<name>.svg     the artwork of the road shields (shields/artwork/), which the elevation styles load from here
 //   version.json           {version, commit} of what the folder has
-// Both also upload data/ to /data/, outside the version folders: files that examples read, such as natural-earth-5.1.2.pmtiles (a
-// PMTiles archive, read with HTTP range requests). A file there is live at the merge: a new build gets a new name, with the version of its data.
+// Both also upload data/ to /data/, outside the version folders: files that examples and the styles read, such as
+// natural-earth-5.1.2.pmtiles (a PMTiles archive, read with HTTP range requests) and ne-regions-1.1.0.pmtiles, which
+// scripts/data.mjs copies from a release of map-jr/natural-earth-tiles first. A file there is live at the merge: a new
+// build gets a new name, with the version of its data.
 // A major version moves with each release of it. A new major version is a breaking change: a layer id renamed or
 // removed, a global state property changed, or a newer map-jr-gl needed. Every other change is a new minor or patch
 // version. A release that is not newer than the one in its folder stops the script.
@@ -21,6 +23,7 @@ import {createHash} from 'node:crypto';
 import {copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {data} from './data.mjs';
 
 const HOST = 'https://styles.map-jr.org';
 const dry = process.argv.includes('--dry-run'), main = process.argv.includes('--main');
@@ -68,6 +71,10 @@ if (!dry && !main) {
     }
     if (had.version !== undefined && !(+m[2] > hadMinor || (+m[2] === hadMinor && +m[3] > hadPatch))) throw new Error(`/${folder}/ has ${had.version} (${String(had.commit).slice(0, 7)}) already: raise the version in package.json above it.`);
 }
+
+// The files of data/ that come from other releases (scripts/data.mjs), each checked by its SHA-256, before anything is
+// uploaded. (A dry run only lists them.)
+if ((await data()) && !dry) throw new Error('data/: a file from another release is missing or differs (above).');
 
 // The folder as it is served, made in a temporary directory.
 const out = mkdtempSync(join(tmpdir(), 'map-jr-styles-'));

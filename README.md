@@ -13,8 +13,8 @@ Pass a link as the `style` of the map. Each one is the latest release of version
 
 | Style | Map Jr. GL | MapLibre GL JS 5.16+ | What it is |
 |---|---|---|---|
-| Elevation | [elevation.json](https://styles.map-jr.org/1/elevation.json) | [maplibre/elevation.json](https://styles.map-jr.org/1/maplibre/elevation.json) | A full-color terrain map. Dark is the same map under bright moonlight. The global state `relief` switches off the hillshade and the labels of peaks. |
-| Elevation · zero | [elevation-zero.json](https://styles.map-jr.org/1/elevation-zero.json) | [maplibre/elevation-zero.json](https://styles.map-jr.org/1/maplibre/elevation-zero.json) | Elevation without the elevation tiles: no hillshade, no 3D terrain, no labels of peaks. It keeps the shaded relief of Natural Earth at low zooms. |
+| Elevation | [elevation.json](https://styles.map-jr.org/1/elevation.json) | [maplibre/elevation.json](https://styles.map-jr.org/1/maplibre/elevation.json) | A full-color terrain map, with contour lines and the names of mountain ranges and deserts. Dark is the same map under bright moonlight. The global state `relief` switches off the hillshade, the contour lines and the labels of peaks. |
+| Elevation · zero | [elevation-zero.json](https://styles.map-jr.org/1/elevation-zero.json) | [maplibre/elevation-zero.json](https://styles.map-jr.org/1/maplibre/elevation-zero.json) | Elevation without the elevation tiles: no hillshade, no contour lines, no 3D terrain, no labels of peaks. It keeps the shaded relief of Natural Earth at low zooms and the names of regions. |
 | Elevation · radar | [elevation-radar.json](https://styles.map-jr.org/1/elevation-radar.json) | [maplibre/elevation-radar.json](https://styles.map-jr.org/1/maplibre/elevation-radar.json) | A neutral base for an overlay (a choropleth, snowfall), with relief and peaks for context, which the global state `relief` switches off too. |
 | OpenFreeMap Bright | [openfreemap-bright.json](https://styles.map-jr.org/1/openfreemap-bright.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/bright) | The styles of OpenFreeMap as they are, with the images of the sprite inside the style. For MapLibre, use the styles of OpenFreeMap itself. |
 | OpenFreeMap Dark | [openfreemap-dark.json](https://styles.map-jr.org/1/openfreemap-dark.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/dark) | 〃 |
@@ -87,6 +87,8 @@ Each differs from the Map Jr. GL style in three things:
   (`https://tiles.openfreemap.org/fonts/`), so the labels look less like the platform than in Map Jr. GL.
 - **No `map-jr:` metadata.** MapLibre has no server render and no SVG images, so `map-jr:ssr` and `map-jr:images` are
   removed.
+- **No contour lines and no names of regions.** MapLibre GL JS makes contour lines and reads PMTiles
+  only with plugins, so Elevation and Elevation · zero leave out the layers `contour_*` and `region_label`, their sources, and the global state `contours`.
 
 MapLibre GL JS reads the global state `relief` of Elevation and of Elevation · radar from 5.16.0. With `relief` false
 Elevation · radar loads no elevation tiles, and its attribution leaves out Mapterhorn. The OpenFreeMap styles have no
@@ -228,6 +230,13 @@ lib/badges.mjs         a POI icon as a badge
 lib/poi.mjs            the icon of a POI by its class and subclass, and the icons of the peaks
 lib/png.mjs            reads and writes the PNG of a sprite
 lib/maplibre.mjs       the MapLibre styles and their sprite
+lib/terrain.mjs        the contour lines and the names of regions of the elevation styles
+data/                  files that a release uploads to /data/; scripts/data.mjs copies those of other releases (pnpm run data)
+demo/index.html        the demo: two styles side by side or under a swipe, with each global state
+test/catalog.json      the places to look at a style by, with tags for their kind of place
+test/compare.mjs       a style before and after a change at those places, as a report
+scripts/audit.mjs      a report on the contrast of labels, the colors of the dark branch and the layers of each zoom
+docs/cartography.md    the audit of Elevation, its design rules, and what is left to do
 ```
 
 **Icons.** `lib/icons.mjs` minifies each upstream SVG with SVGO and replaces each color by a slot named for its role:
@@ -301,13 +310,31 @@ This needs a Map Jr. GL that asks for the first image of a `coalesce` and draws 
 Map Jr. GL 0.11.0 and earlier do not request the artwork when a template is after it: they draw the plate of the
 network, as the styles did before, and the logos.
 
+**Relief.** Elevation has layers that read the ground and the sea floor besides the hillshade, made in
+`lib/terrain.mjs`. The contour lines come from two sources of the type `contour` of Map Jr. GL, one in feet and one in
+metres, made in the browser from the elevation tiles; `elevation-unit` shows the layers of one, so the other loads
+nothing. Their intervals by zoom are `CONTOURS` (200 ft at zoom 11, 100 ft at 13, 50 ft at 14, 20 ft at 16, and about
+the same in metres), and the major lines (every fifth) have labels, below every other label.
+
+The names of mountain ranges, deserts, plateaus, plains and basins (`region_label`) come from Natural Earth, in
+`ne-regions.pmtiles` of a release of [natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles), which builds
+and documents it. `scripts/data.mjs` copies the file to `data/ne-regions-<version>.pmtiles` and checks it by the
+SHA-256 in its `DATA`, and a release (and each push to `main`) uploads it to `https://styles.map-jr.org/data/` with the
+rest of `data/`. The file is not in the repository: run `pnpm run data` once after a clone, for the preview, the demo
+and `test/compare.mjs`. A region is named from a zoom before the one of Natural Earth (`min_label`) to zoom 9, in
+small, light, spaced italic capitals, as an atlas names them. Elevation · zero has them too.
+
+A new release of the regions is a new name: add it to `DATA` with the SHA-256 of the `SHA256SUMS` of its release, and
+change `REGIONS` in `lib/terrain.mjs` in the same change.
+
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 
 | Property | Values | Effect |
 |---|---|---|
 | `color-scheme` | `light` (default), `dark` | The branch of the style. Map Jr. GL sets it from `colorScheme`. |
-| `elevation-unit` | `ft` (default), `m` | The unit of the elevation in peak labels. Set it with `globalState: {'elevation-unit': 'm'}`. |
-| `relief` | `true` (default), `false` | Elevation and Elevation · radar: the hillshade and the labels of peaks. With `false` they are hidden, and their layers load no elevation tiles. |
+| `elevation-unit` | `ft` (default), `m` | The unit of the elevation in peak labels and of the contour lines. Set it with `globalState: {'elevation-unit': 'm'}`. |
+| `relief` | `true` (default), `false` | Elevation and Elevation · radar: the hillshade, the contour lines and the labels of peaks. With `false` they are hidden, and their layers load no elevation tiles. |
+| `contours` | `true` (default), `false` | Elevation: the contour lines, from zoom 11. Their interval and their labels are in the unit of `elevation-unit`. |
 | `language` | none (default), or a language code of the tiles such as `de`, `fr`, `ja` | The language of the names; without it, a name in a script other than Latin also shows its Latin form, and other names are English. |
 
 `relief` switches layers with a `global-state` expression in `visibility`, which MapLibre GL JS reads from 5.16.0, and
@@ -348,6 +375,43 @@ style and a view to draw one: `node test/preview.mjs elevation-radar rockies`. S
 (`python3 -m http.server 8123`) and open
 `http://localhost:8123/test/maplibre.html?style=elevation&scheme=dark&view=11/39.74/-105`. `state.relief=false` sets a
 global state, `pitch=60` tilts the map, and `v=6.19.0` picks another version of MapLibre GL JS.
+
+## Demo
+
+`demo/index.html` shows two styles at once, side by side or under a swipe, and follows each global state of the
+elevation styles (scheme, relief, contour lines, unit, language), 3D terrain and the globe. It jumps to the places of
+`test/catalog.json` (← and → for the one before and after), and a click shows the height of the ground and the layers
+of the features under it. The link keeps what it shows, so a view can be sent as it is.
+
+```bash
+pnpm run demo
+```
+
+opens it at `http://localhost:8123/demo/`, with the styles of `dist/` as A and the release as B. A branch that is
+pushed can be shown without a checkout: `https://raw.githack.com/map-jr/map-jr-styles/<branch>/demo/index.html`. A
+and B take a name of `dist/styles/` (`elevation`), `release:<name>`, `main:<name>`, `branch:<branch>:<name>` or a URL,
+so `?a=branch:my-change:elevation&b=main:elevation` compares a branch with `main`. The page loads Map Jr. GL from npm
+(`gl=0.12.0`, or `gl=local` for `test/lib/`), and reads `data/` from the checkout until a release uploads it.
+
+## Compare and audit
+
+A change to a style is judged at many places, in both schemes. `test/catalog.json` has about 60 places with the zooms
+to see them at and tags for their kind (glacier, desert, ocean, city, 3D ...), and a note of what to look at.
+
+```bash
+pnpm run compare
+```
+
+draws the built style of the last commit (`git:HEAD`) and that of `dist/` at each place, in light and dark, and writes
+`test/shots/compare/index.html`: each view before and after, with a slider between them, the pixels that changed, and
+the share of them, with the most changed first. Pass places, `id@zoom` or tags to draw some
+(`pnpm run compare glacier chamonix@14`), `--before` a git ref (`git:main`), a file or a URL, and `--state` a global
+state. `pnpm run shoot` draws only the style, as a contact sheet. They need what the preview needs.
+
+`pnpm run audit` (or `node scripts/audit.mjs elevation-radar`) lists the labels whose text has a contrast below 3:1
+with its halo or the land, the colors that are the same in light and dark (often a dark branch that was forgotten),
+the layers that draw at each zoom, and the colors of the POI badges with the contrast of their glyph. [docs/cartography.md](docs/cartography.md) has the audit of Elevation, the
+rules of its design, and what is left to do.
 
 ## Sources and licences
 

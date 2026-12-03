@@ -1,0 +1,150 @@
+<!doctype html>
+<!--
+  The demo of the styles: one style, two side by side, or two under a swipe, with the global state of the elevation
+  styles, 3D terrain, the globe, the places of test/catalog.json, and what is under a click. See "Demo" in the README.
+  Served from the checkout (python3 -m http.server 8123, then http://localhost:8123/demo/), or from a branch:
+  https://raw.githack.com/map-jr/map-jr-styles/<branch>/demo/index.html
+  Query parameters (the page keeps them up to date, so a link shares what you see; the view is in the hash):
+    a, b        the two styles: a name of dist/styles/ (elevation), "release:<name>" (https://styles.map-jr.org/1/),
+                "main:<name>" (/@main/), "branch:<branch>:<name>" (dist/ of a branch on GitHub), or a URL
+    mode        a, b, split (side by side) or swipe
+    scheme      light or dark;  state  the global state as JSON;  terrain  an exaggeration, or 0;  globe  1
+    gl          the version of Map Jr. GL from npm (0.12.0), or "local" for test/lib/ of the checkout
+    data        "remote" to load data/ from styles.map-jr.org, where a style of the checkout names it (it is
+                loaded from the checkout by default, as a file there is uploaded only at a release; run
+                `pnpm run data` first). A page on raw.githack.com always loads it from styles.map-jr.org, as the
+                files that come from other releases are not in the repository.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>map-jr-styles demo</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#1c2328);--ink:light-dark(#20262b,#e6ebee);--line:light-dark(#d9d6d0,#38444c);--panel:light-dark(rgba(255,255,255,.94),rgba(28,35,40,.94));--accent:#e4007c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+header b{font-size:15px;margin-right:4px}label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+select,input[type=text],button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+input[type=text]{width:12em}button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:inline-flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
+main{position:relative;min-height:0}.map{position:absolute;inset:0}.split .map.a{right:50%}.split .map.b{left:50%;border-left:2px solid var(--accent)}
+.swipe .map.b{clip-path:inset(0 0 0 var(--x,50%))}.handle{display:none;position:absolute;top:0;bottom:0;left:var(--x,50%);width:24px;margin-left:-12px;cursor:ew-resize;z-index:5}
+.swipe .handle{display:block}.handle:before{content:"";position:absolute;left:11px;top:0;bottom:0;border-left:2px solid var(--accent)}
+.handle:after{content:"⇆";position:absolute;top:50%;left:0;width:24px;height:24px;margin-top:-12px;border-radius:12px;background:var(--accent);color:#fff;text-align:center;line-height:24px;font-size:13px}
+.tag{position:absolute;top:8px;z-index:4;padding:2px 8px;border-radius:10px;background:var(--panel);font-size:12px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+#zoom{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:4;padding:2px 10px;border-radius:10px;background:var(--panel);font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none}
+.tag.a{left:8px}.tag.b{right:8px}.only-a .map.b,.only-a .tag.b,.only-b .map.a,.only-b .tag.a{display:none}
+#inspect{position:absolute;left:8px;bottom:28px;z-index:6;max-width:min(420px,90%);max-height:45%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;display:none}
+#inspect table{border-collapse:collapse}#inspect td{padding:1px 6px 1px 0;vertical-align:top}#inspect code{font-size:11px}#note{font-size:12px;opacity:.75;max-width:40em}
+</style></head><body>
+<header>
+  <b>map-jr-styles</b>
+  <label>A <input type="text" id="a" title="a name of dist/styles/, release:<name>, main:<name>, branch:<branch>:<name>, or a URL"></label>
+  <label>B <input type="text" id="b"></label>
+  <span class="seg" id="mode"><button data-v="a">A</button><button data-v="b">B</button><button data-v="split">Side by side</button><button data-v="swipe">Swipe</button></span>
+  <span class="seg" id="scheme"><button data-v="light">Light</button><button data-v="dark">Dark</button></span>
+  <label><input type="checkbox" id="relief" checked> Relief</label>
+  <label><input type="checkbox" id="contours" checked> Contours</label>
+  <span class="seg" id="unit"><button data-v="ft">ft</button><button data-v="m">m</button></span>
+  <label>Names <select id="language"><option value="">Latin + local</option><option>en</option><option>de</option><option>fr</option><option>es</option><option>it</option><option>ja</option><option>zh</option><option>ko</option><option>ru</option><option>ar</option></select></label>
+  <label>3D <select id="terrain"><option value="0">off</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option></select></label>
+  <label><input type="checkbox" id="globe"> Globe</label>
+  <label>Place <select id="place"><option value="">…</option></select></label>
+  <span id="note"></span>
+</header>
+<main id="main"><div class="map a" id="map-a"></div><div class="map b" id="map-b"></div><div class="handle" id="handle"></div>
+<span id="zoom"></span><span class="tag a" id="tag-a"></span><span class="tag b" id="tag-b"></span><div id="inspect"></div></main>
+<script type="module">
+{
+const q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const gl = q.get('gl') ?? '0.12.0', base = gl === 'local' ? new URL('../test/lib/', location.href).href : `https://cdn.jsdelivr.net/npm/@map-jr/map-jr-gl@${gl}/dist/`;
+const {createMap} = await import(base + 'map-jr-gl.js'), {navigation, scale} = await import(base + 'controls.js');
+const set = {a: q.get('a') ?? 'elevation', b: q.get('b') ?? 'release:elevation', mode: q.get('mode') ?? 'swipe', scheme: q.get('scheme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+  state: JSON.parse(q.get('state') ?? '{}'), terrain: q.get('terrain') ?? '0', globe: q.get('globe') === '1', data: q.get('data') ?? 'local'};
+/** The URL of a style, from what the field says. */
+const url = s => /^https?:/.test(s) ? s : s.startsWith('release:') ? `https://styles.map-jr.org/1/${s.slice(8)}.json` : s.startsWith('main:') ? `https://styles.map-jr.org/@main/${s.slice(5)}.json`
+  : s.startsWith('branch:') ? (([, br, n]) => `https://raw.githubusercontent.com/map-jr/map-jr-styles/${br}/dist/styles/${n}.json`)(s.split(':')) : new URL(`../dist/styles/${s}.json`, location.href).href;
+// (data/ is uploaded at a release: until then a file there that a style of the checkout names is read from the checkout,
+// where scripts/data.mjs puts it. A page on raw.githack.com reads it from styles.map-jr.org.)
+const data = new URL('../data/', location.href).href;
+if (location.hostname === 'raw.githack.com') set.data = 'remote';
+const transformRequest = u => set.data === 'local' && u.includes('https://styles.map-jr.org/data/') ? {url: u.replace('https://styles.map-jr.org/data/', data)} : undefined;
+const fromHash = () => { const [z, lat, lng, bearing = 0, pitch = 0] = location.hash.slice(1).split('/').map(Number); return Number.isFinite(lng) ? {center: [lng, lat], zoom: z, bearing, pitch} : null; };
+let view = fromHash() ?? {center: [6.87, 45.92], zoom: 11, bearing: 0, pitch: 0};
+const globalState = () => ({...set.state, 'elevation-unit': set.state['elevation-unit'] ?? 'ft'});
+const terrain = () => +set.terrain ? {source: 'terrarium', exaggeration: +set.terrain} : null;
+// (The errors of each map, by message, which a tap on its tag lists: a phone has no console to read.)
+const errors = {a: 0, b: 0}, messages = {a: new Map(), b: new Map()};
+
+// Two maps that follow each other: a view that one reports is given to the other, which does not move for a view
+// that it reported itself.
+const maps = {};
+const describe = k => ({
+  style: url(set[k]), colorScheme: set.scheme, globalState: globalState(), terrain: terrain(), transformRequest,
+  projection: {type: set.globe ? 'globe' : 'mercator'}, initialView: view, controls: k === 'b' || set.mode === 'a' ? [navigation({visualizePitch: true}), scale()] : [],
+  onViewChange: v => { view = v; showZoom(); const other = maps[k === 'a' ? 'b' : 'a']; other?.patch({view: v}); hash(); },
+  onClick: e => inspect(k, e), onError: e => { errors[k]++; const m = String(e?.message ?? e).replace(/\d+\/\d+\/\d+/g, 'z/x/y'); messages[k].set(m, (messages[k].get(m) ?? 0) + 1); console.warn(k, e); tag(); },
+});
+for (const k of ['a', 'b']) maps[k] = createMap($('map-' + k), describe(k));
+
+// (The zoom of the view, in the middle at the bottom of the map.)
+const showZoom = () => { $('zoom').textContent = `z ${view.zoom.toFixed(1)}${view.pitch >= 1 ? ` · pitch ${Math.round(view.pitch)}°` : ''}`; };
+const tag = () => { for (const k of ['a', 'b']) $('tag-' + k).textContent = `${k.toUpperCase()}: ${set[k]}${errors[k] ? ` · ${errors[k]} errors (tap)` : ''}`; };
+// (The URL follows the view at most twice a second: Safari refuses more than 100 changes of it in 10 seconds, and the
+// map reported each refusal as an error of the style.)
+let hashTimer = 0;
+const writeHash = () => { const [lng, lat] = view.center; history.replaceState(null, '', `${location.pathname}?${params()}#${view.zoom.toFixed(2)}/${lat.toFixed(5)}/${lng.toFixed(5)}/${Math.round(view.bearing ?? 0)}/${Math.round(view.pitch ?? 0)}`); };
+const hash = () => { clearTimeout(hashTimer); hashTimer = setTimeout(writeHash, 500); };
+const params = () => { const p = new URLSearchParams({a: set.a, b: set.b, mode: set.mode, scheme: set.scheme}); if (Object.keys(set.state).length) p.set('state', JSON.stringify(set.state)); if (+set.terrain) p.set('terrain', set.terrain); if (set.globe) p.set('globe', '1'); if (gl !== '0.12.0') p.set('gl', gl); if (set.data !== 'local') p.set('data', set.data); return p; };
+const apply = (restyle = false) => {
+  $('main').className = set.mode === 'a' ? 'only-a' : set.mode === 'b' ? 'only-b' : set.mode;
+  for (const k of ['a', 'b']) { if (restyle) { errors[k] = 0; messages[k].clear(); } const d = describe(k); delete d.initialView; maps[k].patch({...d, view}); }
+  for (const [id, v] of [['mode', set.mode], ['scheme', set.scheme], ['unit', globalState()['elevation-unit']]]) for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.v === v);
+  $('relief').checked = set.state.relief !== false; $('contours').checked = set.state.contours !== false; $('language').value = set.state.language ?? '';
+  $('terrain').value = set.terrain; $('globe').checked = set.globe; $('a').value = set.a; $('b').value = set.b; document.documentElement.style.colorScheme = set.scheme;
+  tag(); hash();
+};
+const toggle = (key, value, dflt) => { if (value === dflt) delete set.state[key]; else set.state[key] = value; apply(); };
+for (const id of ['mode', 'scheme']) $(id).addEventListener('click', e => { if (e.target.dataset.v) { set[id] = e.target.dataset.v; apply(); } });
+$('unit').addEventListener('click', e => e.target.dataset.v && toggle('elevation-unit', e.target.dataset.v, 'ft'));
+$('relief').onchange = e => toggle('relief', e.target.checked, true);
+$('contours').onchange = e => toggle('contours', e.target.checked, true);
+$('language').onchange = e => toggle('language', e.target.value, '');
+$('terrain').onchange = e => { set.terrain = e.target.value; apply(); };
+$('globe').onchange = e => { set.globe = e.target.checked; apply(); };
+for (const k of ['a', 'b']) $(k).onchange = e => { set[k] = e.target.value.trim() || 'elevation'; apply(true); };
+window.addEventListener('hashchange', () => { const v = fromHash(); if (v) { view = v; maps.a.moveTo(v); } });
+
+// The swipe: B is drawn over A, cut at the handle.
+const handle = $('handle');
+handle.addEventListener('pointerdown', e => { handle.setPointerCapture(e.pointerId); const move = m => { const r = $('main').getBoundingClientRect(); $('main').style.setProperty('--x', `${Math.min(100, Math.max(0, 100 * (m.clientX - r.left) / r.width))}%`); };
+  handle.onpointermove = move; handle.onpointerup = () => { handle.onpointermove = null; }; });
+
+// The places to look at, from test/catalog.json; ← and → go to the one before and after.
+let places = [];
+try { places = (await (await fetch(new URL('../test/catalog.json', location.href))).json()).places.flatMap(p => p.zooms.map(z => ({...p, zoom: z}))); } catch {}
+$('place').innerHTML += places.map((p, i) => `<option value="${i}">${p.id} z${p.zoom} · ${p.tags.slice(0, 3).join(', ')}</option>`).join('');
+const go = i => { const p = places[i]; if (!p) return; $('place').value = i; $('note').textContent = p.note; maps.a.moveTo({center: p.center, zoom: p.zoom, pitch: p.pitch ?? 0, bearing: p.bearing ?? 0, duration: 0}); };
+$('place').onchange = e => go(+e.target.value);
+addEventListener('keydown', e => { if (e.target.closest('input,select')) return; const i = +($('place').value || -1); if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(Math.max(0, i - 1)); });
+
+for (const k of ['a', 'b']) $('tag-' + k).onclick = () => {
+  if (!errors[k]) return;
+  const box = $('inspect'), list = [...messages[k]].sort((x, y) => y[1] - x[1]);
+  box.innerHTML = `<b>${k.toUpperCase()}: ${errors[k]} errors</b> <button id="close">×</button><table>${list.map(([m, n]) => `<tr><td>${n}×</td><td><code>${esc(m)}</code></td></tr>`).join('')}</table>`;
+  box.style.display = 'block'; $('close').onclick = () => { box.style.display = 'none'; };
+};
+
+// What is under a click: the elevation of the ground, and the features that the style draws there, by layer.
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+async function inspect(k, e) {
+  const box = $('inspect'), map = maps[k];
+  const [features, meters] = await Promise.all([map.queryFeatures(e.point).catch(() => []), map.queryElevation(e.lngLat).catch(() => null)]);
+  const rows = features.slice(0, 30).map(f => `<tr><td><code>${esc(f.layer?.id ?? f.layerId ?? '')}</code></td><td>${esc(f.sourceLayer ?? f['source-layer'] ?? '')}</td><td>${esc([f.properties?.class, f.properties?.subclass].filter(Boolean).join(' / '))}</td><td>${esc(f.properties?.name ?? f.properties?.ele ?? '')}</td></tr>`).join('');
+  box.innerHTML = `<b>${k.toUpperCase()}</b> ${e.lngLat.map(x => x.toFixed(5)).join(', ')}${meters == null ? '' : ` · ground ${Math.round(meters)} m, ${Math.round(meters * 3.28084)} ft`} <button id="close">×</button><table>${rows || '<tr><td>No features of the style here.</td></tr>'}</table>`;
+  box.style.display = 'block'; $('close').onclick = () => { box.style.display = 'none'; };
+}
+apply();
+showZoom();
+window.maps = maps;
+}
+</script></body></html>

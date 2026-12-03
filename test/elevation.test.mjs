@@ -12,8 +12,10 @@ const elevation = read('elevation'), zero = read('elevation-zero'), radar = read
 test('Elevation · zero is Elevation without the elevation tiles, the 3D terrain and the peaks', () => {
     assert.ok(elevation.terrain && elevation.sources.terrarium && elevation.sources.natural_earth_shaded_relief);
     assert.equal(zero.terrain, undefined);
-    // (The shaded relief of Natural Earth is an image source, and stays.)
-    assert.deepEqual(Object.keys(zero.sources), ['openmaptiles', 'natural_earth_shaded_relief']);
+    // (The shaded relief of Natural Earth is an image source, and stays, as do the names of regions; the contour
+    // lines go with the elevation tiles that they are made from.)
+    assert.deepEqual(Object.keys(zero.sources), ['openmaptiles', 'natural_earth_shaded_relief', 'natural_earth_regions']);
+    assert.equal(zero.state.contours, undefined);
     assert.ok(zero.layers.some(l => l.source === 'natural_earth_shaded_relief'));
     assert.ok(!zero.layers.some(l => l.type === 'hillshade' || l.id.startsWith('poi_peak_')));
     assert.ok(!JSON.stringify(zero).includes('elevation-unit'));
@@ -21,7 +23,7 @@ test('Elevation · zero is Elevation without the elevation tiles, the 3D terrain
     assert.equal(zero.state.relief, undefined);
     assert.ok(!JSON.stringify(zero.layers).includes('"relief"'));
     // (The other layers are those of Elevation, in the same order.)
-    const kept = elevation.layers.filter(l => l.source !== 'terrarium' && !l.id.startsWith('poi_peak_'));
+    const kept = elevation.layers.filter(l => l.source !== 'terrarium' && !l.source?.startsWith('contours_') && !l.id.startsWith('poi_peak_'));
     assert.ok(kept.length < elevation.layers.length - 1);
     assert.deepEqual(zero.layers, kept);
 });
@@ -31,10 +33,18 @@ test('the relief and the peaks of Elevation and of Elevation · radar follow the
         assert.deepEqual(style.state.relief, {default: true});
         assert.equal(style.state.peaks, undefined);
         const switched = style.layers.filter(l => Array.isArray(l.layout?.visibility)).map(l => l.id).sort();
-        assert.deepEqual(switched, ['poi_peak_1', 'poi_peak_2', 'poi_peak_3', 'poi_peak_pass', 'terrain-rgb-terrarium']);
-        for (const id of switched) assert.deepEqual(style.layers.find(l => l.id === id).layout.visibility, ['case', ['global-state', 'relief'], 'visible', 'none']);
-        // (The relief is the only layer of the elevation tiles: with it off, no layer uses them.)
+        const contours = style === elevation ? ['contour_ft', 'contour_label_ft', 'contour_label_m', 'contour_m'] : [];
+        assert.deepEqual(switched, [...contours, 'poi_peak_1', 'poi_peak_2', 'poi_peak_3', 'poi_peak_pass', 'terrain-rgb-terrarium']);
+        for (const id of switched) {
+            const unit = /^contour_(?:label_)?(ft|m)$/.exec(id)?.[1];
+            // (A contour line also follows the global state contours, and is drawn in the unit of elevation-unit.)
+            const own = unit ? ['case', ['all', ['global-state', 'contours'], ['==', ['global-state', 'elevation-unit'], unit]], 'visible', 'none'] : 'visible';
+            assert.deepEqual(style.layers.find(l => l.id === id).layout.visibility, ['case', ['global-state', 'relief'], own, 'none']);
+        }
+        // (The relief is the only layer of the elevation tiles, with the contour lines that are made from them: with it
+        // off, no layer uses them.)
         assert.deepEqual(style.layers.filter(l => l.source === 'terrarium').map(l => l.id), ['terrain-rgb-terrarium']);
+        for (const [id, source] of Object.entries(style.sources)) if (source.type === 'contour') assert.equal(source.source, 'terrarium', id);
     }
     // (With the relief off, Elevation has the layers that draw of Elevation · zero.)
     const on = l => !Array.isArray(l.layout?.visibility);
@@ -233,7 +243,7 @@ test('a POI icon is a badge in the color of its category, with nothing to fill i
     assert.match(images['poi-rail'], /<rect /);
     assert.doesNotMatch(images['poi-restaurant'], /<rect /);
     // The metro has a white disc cut in its square, and the glyph in the color of the plate.
-    assert.match(images['poi-metro'], /<rect [^>]*fill='#2f80ed'.*<circle [^>]*fill='#fff'.*<g fill='#2f80ed'/);
+    assert.match(images['poi-metro'], /<rect [^>]*fill='#2f7de8'.*<circle [^>]*fill='#fff'.*<g fill='#2f7de8'/);
     // (The paths of a glyph have one decimal.)
     for (const k of badges) assert.doesNotMatch(images[k].match(/ d='[^']*'/g).join(''), /\.\d\d/, k);
     // (Each image that a layer names is in the style, and no badge that none names.)
@@ -281,4 +291,16 @@ test('the peaks of each rank are drawn, and a volcano and a pass have icons of t
     }
     // (Elevation · zero has no peaks, nor their images.)
     assert.equal(zero.metadata['map-jr:images']['mountain_pass'], undefined);
+});
+
+test('the buildings of Elevation have a tone for each polygon where the library gives a seed, else by id', () => {
+    for (const style of [elevation, zero]) {
+        assert.equal(style.sources.openmaptiles.geometrySeed, true);
+        for (const id of ['building', 'building-3d']) {
+            const paint = JSON.stringify(style.layers.find(l => l.id === id).paint);
+            assert.ok(paint.includes('["coalesce",["get","$seed"],["to-number",["id"]],0]'), id);
+        }
+        // (No other layer reads the seed: a layer that reads it is built for each polygon.)
+        assert.deepEqual(style.layers.filter(l => JSON.stringify(l).includes('$seed')).map(l => l.id), ['building', 'building-3d']);
+    }
 });
