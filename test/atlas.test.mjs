@@ -1,38 +1,52 @@
-// Tests of Elevation · atlas (styles/elevation-atlas.mjs): a map made only from data in the public domain, which needs
-// no credit.
+// Tests of Elevation Atlas and Elevation Radar Atlas (styles/elevation-atlas.mjs, styles/elevation-radar-atlas.mjs): maps
+// made only from data in the public domain, which need no credit.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DATA} from '../scripts/data.mjs';
 
 const read = f => JSON.parse(readFileSync(new URL(`../dist/${f}`, import.meta.url), 'utf8'));
-const atlas = read('styles/elevation-atlas.json'), maplibre = read('maplibre/elevation-atlas.json');
+const NAMES = ['elevation-atlas', 'elevation-radar-atlas'];
+const atlas = read('styles/elevation-atlas.json'), radar = read('styles/elevation-radar-atlas.json');
 
-test('Elevation · atlas reads only Natural Earth, and names no credit', () => {
-    for (const style of [atlas, maplibre]) {
+test('the atlas styles read only Natural Earth, and name no credit', () => {
+    for (const style of NAMES.flatMap(n => [read(`styles/${n}.json`), read(`maplibre/${n}.json`)])) {
         const sources = Object.values(style.sources);
-        // (The base map and the names of regions are archives of map-jr/natural-earth-tiles on styles.map-jr.org; the
-        // relief is the shaded relief of Natural Earth that OpenFreeMap serves.)
+        // (The base map and the names of regions are the tiles of archives of map-jr/natural-earth-tiles on
+        // styles.map-jr.org; the relief is the shaded relief of Natural Earth that OpenFreeMap serves.)
         for (const s of sources) {
             const urls = [s.url, ...(s.tiles ?? [])].filter(Boolean);
-            assert.ok(urls.every(u => /^pmtiles:\/\/https:\/\/styles\.map-jr\.org\/data\/ne-|^https:\/\/tiles\.openfreemap\.org\/natural_earth\//.test(u)), urls.join());
-            // (An empty attribution also replaces any that an archive names.)
-            assert.equal(s.attribution ?? '', '');
+            assert.ok(urls.every(u => /^https:\/\/styles\.map-jr\.org\/data\/ne-[a-z]+-[0-9.]+\/\{z\}\/\{x\}\/\{y\}\.pbf$|^https:\/\/tiles\.openfreemap\.org\/natural_earth\//.test(u)), urls.join());
+            assert.equal(s.attribution, undefined);
         }
         assert.doesNotMatch(JSON.stringify(style), /openmaptiles|openstreetmap|mapterhorn|tiles\.openfreemap\.org\/planet/i);
     }
 });
 
-test('the archives that Elevation · atlas reads are in DATA, which a release uploads', () => {
-    const archives = Object.values(atlas.sources).map(s => /\/data\/(.+)$/.exec(s.url ?? '')?.[1]).filter(Boolean);
-    assert.deepEqual(archives.sort(), ['ne-basemap-1.2.0.pmtiles', 'ne-regions-1.1.0.pmtiles']);
-    for (const name of archives) assert.ok(DATA[name], name);
+test('the tiles that the atlas styles read are of archives in DATA, which a release unpacks and uploads', () => {
+    const folders = style => Object.values(style.sources).map(s => /\/data\/([^/]+)\//.exec(s.tiles?.[0] ?? '')?.[1]).filter(Boolean).sort();
+    // (Radar has no names of regions.)
+    assert.deepEqual(folders(atlas), ['ne-basemap-1.2.0', 'ne-regions-1.1.0']);
+    assert.deepEqual(folders(radar), ['ne-basemap-1.2.0']);
+    for (const folder of folders(atlas)) assert.equal(DATA[`${folder}.pmtiles`]?.tiles, true, folder);
 });
 
-test('each layer of Elevation · atlas has a dark value for each color', () => {
+test('each layer of the atlas styles has a dark value for each color', () => {
     const DARK = JSON.stringify(['==', ['global-state', 'color-scheme'], 'dark']);
-    for (const l of atlas.layers) for (const [k, v] of Object.entries(l.paint ?? {})) {
+    for (const style of [atlas, radar]) for (const l of style.layers) for (const [k, v] of Object.entries(l.paint ?? {})) {
         if (!/color$/.test(k)) continue;
         assert.ok(JSON.stringify(v).includes(DARK), `${l.id} ${k}`);
     }
+});
+
+test('the relief and the peaks of Elevation Radar Atlas follow the global state relief, and show the unit of elevation-unit', () => {
+    assert.deepEqual(radar.state.relief, {default: true});
+    assert.deepEqual(radar.state['elevation-unit'], {default: 'ft'});
+    const switched = radar.layers.filter(l => JSON.stringify(l.layout?.visibility ?? '').includes('relief')).map(l => l.id);
+    assert.deepEqual(switched, ['natural_earth', 'poi_peak_pass', 'poi_peak_3', 'poi_peak_2', 'poi_peak_1']);
+    for (const id of switched.slice(1)) assert.match(JSON.stringify(radar.layers.find(l => l.id === id).layout['text-field']), /"elevation-unit"\],"m"\].*" m\)".*" ft\)"/, id);
+    // (A pass has its own icon; Radar's grey, no hue but the highest peaks.)
+    assert.equal(radar.layers.find(l => l.id === 'poi_peak_pass').layout['icon-image'][1], 'mountain_pass');
+    const raster = radar.layers.find(l => l.id === 'natural_earth').paint;
+    assert.equal(raster['raster-saturation'], -1);
 });

@@ -285,8 +285,10 @@
   "sources": {
     "natural_earth": {
       "type": "vector",
-      "url": "pmtiles://https://styles.map-jr.org/data/ne-basemap-1.2.0.pmtiles",
-      "attribution": ""
+      "tiles": [
+        "https://styles.map-jr.org/data/ne-basemap-1.2.0/{z}/{x}/{y}.pbf"
+      ],
+      "maxzoom": 7
     },
     "natural_earth_shaded_relief": {
       "type": "raster",
@@ -298,8 +300,10 @@
     },
     "natural_earth_regions": {
       "type": "vector",
-      "url": "pmtiles://https://styles.map-jr.org/data/ne-regions-1.1.0.pmtiles",
-      "attribution": ""
+      "tiles": [
+        "https://styles.map-jr.org/data/ne-regions-1.1.0/{z}/{x}/{y}.pbf"
+      ],
+      "maxzoom": 5
     }
   },
   "sky": {

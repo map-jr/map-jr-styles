@@ -1,4 +1,4 @@
-// "Elevation · radar": a quiet neutral base for an overlay (a county or zip code choropleth, snowfall), with relief and peaks
+// "Elevation Radar": a quiet neutral base for an overlay (a county or zip code choropleth, snowfall), with relief and peaks
 // for context, which the global state `relief` switches off. No hue except the peaks, and labels that survive a tint
 // on top.
 import {useIcons, retune, scheme, peaks, relief, layer, names, ssr} from '../lib/style.mjs';

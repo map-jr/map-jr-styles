@@ -1,6 +1,6 @@
 # The cartography of Elevation
 
-The audit of the style Elevation (and Elevation · zero, which shares its build), the rules of its design, what is
+The audit of the style Elevation (and Elevation Zero, which shares its build), the rules of its design, what is
 left to do, and what Map Jr. GL and new data could add. It is written for the next person, or session, that works on
 the look of the map: read it before a change, and add to it after one.
 
@@ -101,12 +101,12 @@ or that it is open.
 | Ferry names floated over the harbor of New York, with no route drawn. | Done: dashed routes from zoom 10, names from zoom 15. |
 | 3D buildings show only when the map is tilted in Apple Maps. Here they start at zoom 16 whatever the pitch, so a map tilted at zoom 15 has flat buildings (as Google, from zoom 17). | Open: needs `["pitch"]` in paint expressions (below). |
 
-### Elevation · atlas
+### Elevation Atlas
 
 The same rules on Natural Earth alone (see the README). What differs, and why:
 
 - The shaded relief of Natural Earth is the only relief, so it stays at 0.3 to 0.45 of opacity above zoom 6, where
-  Elevation · zero fades it to 0.1 under the land cover of OpenStreetMap.
+  Elevation Zero fades it to 0.1 under the land cover of OpenStreetMap.
 - A place is a dot and a name at every zoom, as an atlas has it: there are no streets to show where a city is, only the
   built-up areas of Natural Earth. A city is shown from the `min_zoom` of Natural Earth (a large one from the zoom
   before), a country and a sea from the zoom before their `min_label`.
@@ -116,7 +116,17 @@ The same rules on Natural Earth alone (see the README). What differs, and why:
   has "United States"); Natural Earth has few towns, so the map is empty from zoom 9; a state route has the plate, as
   Natural Earth does not say its state.
 
-### Elevation · radar
+### Elevation Radar Atlas
+
+Elevation Radar on the layers of Elevation Atlas. The shaded relief of Natural Earth is tinted by climate (green,
+tan) on flat land too, where the hillshade of Radar is flat and white: in grey, with a contrast of 0.45 and a raised
+black (`raster-brightness-min` 0.4) in light, and a lowered white (`raster-brightness-max` 0.3) in dark, flat land
+comes near the land and the mountains keep their shade. Natural Earth ranks few peaks: those of ranks 1 to 3 (about
+25) are in brown from zoom 4, as the highest peaks of Radar; Longs Peak is rank 6, in grey from zoom 7. The cities
+have no dot, as in Radar; the names of states, waters and regions and the road shields are left out, as Radar has
+none. Open: the dark map is a little lighter than Radar where the relief is.
+
+### Elevation Radar
 
 `pnpm run audit elevation-radar` finds `label_road` with the same halo in both schemes. Open.
 
@@ -159,9 +169,9 @@ to load from where they are.
 | Data | What it gives | How | Status |
 |---|---|---|---|
 | Natural Earth bathymetry, 1:10m | The depth of the sea in bands | An archive of 5 MB with tippecanoe | Tried and turned down |
-| Natural Earth regions, 1:10m | Names of ranges, deserts, plateaus, basins in 25 languages | `ne-regions.pmtiles` of [natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles), copied to `/data/` by `scripts/data.mjs` | Done |
-| `ne2sr.pmtiles` of [map-jr/natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles) (release v1.0.0, 19 MB) | The shaded relief without the seam at 180°, at 512 pixels | Upload it to `/data/` and set the URL of `natural_earth_shaded_relief` to `pmtiles://`. `scripts/data.mjs` copies files of releases to `data/` by their SHA-256, as it does the regions: add it to `DATA`. | Proposed |
-| Natural Earth marine areas, 1:10m | The names of seas, gulfs, bays and straits at low zooms, where OpenMapTiles has few | In `ne-basemap.pmtiles` of natural-earth-tiles (`water_name`), which Elevation · atlas reads; Elevation could show them where `water_name` has none (by class, or below zoom 6) | Proposed for Elevation |
+| Natural Earth regions, 1:10m | Names of ranges, deserts, plateaus, basins in 25 languages | `ne-regions.pmtiles` of [natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles), unpacked into `/data/ne-regions-1.1.0/{z}/{x}/{y}.pbf` by `scripts/data.mjs` | Done |
+| `ne2sr.pmtiles` of [map-jr/natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles) (release v1.0.0, 19 MB) | The shaded relief without the seam at 180°, at 512 pixels | Add it to `DATA` of `scripts/data.mjs`, which copies files of releases to `data/` by their SHA-256 and unpacks them into folders of tiles, as it does the regions; its tiles are WebP, which `unpack` would write as they are (no gzip, `.webp`), and the tiles URL of `natural_earth_shaded_relief` would point at the folder. | Proposed |
+| Natural Earth marine areas, 1:10m | The names of seas, gulfs, bays and straits at low zooms, where OpenMapTiles has few | In `ne-basemap.pmtiles` of natural-earth-tiles (`water_name`), which Elevation Atlas reads; Elevation could show them where `water_name` has none (by class, or below zoom 6) | Proposed for Elevation |
 | Natural Earth glaciated areas and ice shelves, 1:10m | Glaciers at zoom 0 to 6, where the land cover of OpenMapTiles has few | In `ne-basemap.pmtiles` (`landcover`), as above | Proposed for Elevation |
 | GEBCO grid (public domain, with credit) as Terrarium tiles | A seafloor with relief, smooth depth with `color-relief` and hillshade under the sea, as Apple Maps has | A raster-dem archive of zoom 0 to 7 (some hundreds of MB), built in natural-earth-tiles, read with `pmtiles://` | Proposed |
 | A hypsometric tint from the elevation tiles (`color-relief`) | Deserts and high plateaus with a color at low zooms; the full color terrain of the README | No new data: a `color-relief` layer at zoom 0 to 8 with low opacity. It needs a careful palette, since height is not dryness (the Sahara is low) | To try |

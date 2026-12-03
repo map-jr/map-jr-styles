@@ -1,4 +1,4 @@
-// "Elevation": a full-color terrain map. Dark is the same map under bright moonlight. "Elevation · zero" is the same
+// "Elevation": a full-color terrain map. Dark is the same map under bright moonlight. "Elevation Zero" is the same
 // map without the elevation tiles: no hillshade, no 3D terrain and no labels of peaks. It keeps the shaded relief of
 // Natural Earth at low zooms, which is an image source.
 import {useIcons, useShields, retune, scheme, peaks, relief, layer, names, ssr} from '../lib/style.mjs';
@@ -45,7 +45,7 @@ const FURNITURE = ['bollard', 'gate', 'lift_gate', 'cycle_barrier', 'stile', 'sa
 
 /**
  * `artwork: false` leaves out the artwork of the road shields, which a style loads from URLs, and `maplibre: true`
- * what MapLibre GL JS cannot read without a plugin (the contour lines, and Natural Earth in a PMTiles archive).
+ * what MapLibre GL JS cannot read without a plugin (the contour lines).
  */
 function build(style, icons, {artwork = true, maplibre = false} = {}) {
     // The POI class of a station is `railway`: the source style asks for `rail`, which the tiles never have.
@@ -123,22 +123,21 @@ function build(style, icons, {artwork = true, maplibre = false} = {}) {
 
 /**
  * The relief that the source style cannot have, as it needs sources of its own: the names of mountain ranges and
- * deserts, and contour lines. (The depth of the sea was tried and left out.) Not for MapLibre GL JS, which reads PMTiles and makes contour lines
- * only with plugins.
+ * deserts, and contour lines. (The depth of the sea was tried and left out.) The contour lines are not for MapLibre
+ * GL JS, which makes them only with a plugin.
  */
 function terrain(style, {maplibre}) {
-    if (maplibre) return;
     // The names of ranges, deserts and other regions, in a light italic and a soft brown, as an atlas has them (and
     // unlike the names of states), as the lowest labels: they tell what the land is, and give way to the names of places.
     regions(style, {before: 'road_one_way_arrow', font: ['system-ui Italic', 'Segoe UI Italic', 'Roboto Italic', 'sans-serif'],
         color: scheme('rgba(232, 218, 198, 0.88)', 'rgba(108, 80, 52, 0.9)'), halo: scheme('rgba(30, 44, 52, 0.62)', 'rgba(255, 251, 248, 0.92)')});
     // Contour lines, below the water and the roads, in the brown of the peaks; their labels below every other label.
-    contours(style, {dem: 'terrarium', below: 'waterway_tunnel', labels: 'road_one_way_arrow',
+    if (!maplibre) contours(style, {dem: 'terrarium', below: 'waterway_tunnel', labels: 'road_one_way_arrow',
         color: {minor: scheme('rgba(206, 228, 214, 0.16)', 'rgba(140, 104, 66, 0.2)'), major: scheme('rgba(206, 228, 214, 0.3)', 'rgba(140, 104, 66, 0.36)')},
         label: scheme('rgba(214, 232, 220, 0.75)', 'rgba(128, 92, 58, 0.85)'), halo: scheme('rgba(59, 82, 71, 0.7)', 'rgba(255, 250, 248, 0.7)')});
 }
 
-/** "Elevation · zero": the elevation tiles are removed, with their layers, `terrain` and the peaks. */
+/** "Elevation Zero": the elevation tiles are removed, with their layers, `terrain` and the peaks. */
 function zero(style, icons, options) {
     build(style, icons, options);
     // (And the contour sources, which read the elevation tiles.)

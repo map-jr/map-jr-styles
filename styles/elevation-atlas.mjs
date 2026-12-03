@@ -1,5 +1,5 @@
-// "Elevation · atlas": the look of Elevation · zero, made only from data in the public domain, so that a map needs no
-// credit. The base map is Natural Earth at 1:10m (`ne-basemap.pmtiles` of map-jr/natural-earth-tiles), the relief the
+// "Elevation Atlas": the look of Elevation Zero, made only from data in the public domain, so that a map needs no
+// credit. The base map is Natural Earth at 1:10m (`ne-basemap.pmtiles` of map-jr/natural-earth-tiles, read as a folder of tiles), the relief the
 // shaded relief of Natural Earth from OpenFreeMap, and the names of regions Natural Earth too. It is a map of the world
 // and of countries, as an atlas is, to about zoom 9: it has no streets, buildings or POIs.
 //
@@ -19,16 +19,17 @@ export const PAIRS = {};
 
 /**
  * The base map of Natural Earth, `ne-basemap.pmtiles` of a release of map-jr/natural-earth-tiles, which
- * scripts/data.mjs copies to data/ and a release uploads to styles.map-jr.org/data/ (see DATA in that script).
+ * scripts/data.mjs copies to data/ and unpacks into a folder of tiles, and a release uploads to
+ * styles.map-jr.org/data/ (see DATA in that script). The style reads the tiles of the folder, zooms 0 to 7.
  */
-export const BASEMAP = 'https://styles.map-jr.org/data/ne-basemap-1.2.0.pmtiles';
+export const BASEMAP = 'https://styles.map-jr.org/data/ne-basemap-1.2.0';
 
 /**
- * `artwork: false` leaves out the artwork of the road shields, which a style loads from URLs. The MapLibre version
- * keeps the archives of Natural Earth, which are the whole map: MapLibre GL JS reads them with the protocol `pmtiles`.
+ * `artwork: false` leaves out the artwork of the road shields, which a style loads from URLs. Each source is a plain
+ * URL of tiles, so the MapLibre version is the whole map, and needs no plugin.
  */
 export function build(style, icons, {artwork = true} = {}) {
-    style.sources.natural_earth.url = `pmtiles://${BASEMAP}`;
+    style.sources.natural_earth = {type: 'vector', tiles: [`${BASEMAP}/{z}/{x}/{y}.pbf`], maxzoom: 7};
     // The airport has the badge of Elevation; the dots of places are the sprite icons (Maki, CC0).
     usePoi(style, icons, {icons: ICONS, categories: CATEGORIES, shapes: SHAPES, named: NAMED});
     useIcons(style, icons, ICON_DARK, PLATE.dark);

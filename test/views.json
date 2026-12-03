@@ -29,6 +29,12 @@
     ["denver", -105, 39.74, 11],
     ["chamonix", 6.87, 45.92, 12]
   ],
+  "elevation-radar-atlas": [
+    ["us", -98, 39, 4],
+    ["florida", -81.5, 27.8, 7.5],
+    ["rockies", -106.5, 39.8, 8],
+    ["alps", 9.5, 46.3, 6.5]
+  ],
   "elevation-atlas": [
     ["world", 10, 30, 2],
     ["europe", 12, 49, 4.3],

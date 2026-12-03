@@ -6,14 +6,26 @@ map increases the second number, and a fix increases the third. See [Release](RE
 
 ## 1.6.0 (unreleased)
 
-- A new style, Elevation · atlas (`elevation-atlas.json`, and `maplibre/elevation-atlas.json`): the look of
-  Elevation · zero, made only from data in the public domain, so that a map needs no credit. Its base map is Natural
-  Earth at 1:10m, `ne-basemap.pmtiles` of map-jr/natural-earth-tiles, copied to
-  `https://styles.map-jr.org/data/ne-basemap-1.2.0.pmtiles`; its relief the shaded relief of Natural Earth from
+- A new style, Elevation Atlas (`elevation-atlas.json`, and `maplibre/elevation-atlas.json`): the look of
+  Elevation Zero, made only from data in the public domain, so that a map needs no credit. Its base map is Natural
+  Earth at 1:10m, `ne-basemap.pmtiles` of map-jr/natural-earth-tiles, as tiles of
+  `https://styles.map-jr.org/data/ne-basemap-1.2.0/{z}/{x}/{y}.pbf`; its relief the shaded relief of Natural Earth from
   OpenFreeMap; its names of regions those of Elevation. It is a map of the world and of countries to about zoom 9,
   with no streets, buildings or POIs. The source style is written for this repository, not made from OSM Liberty, and
-  every source has an empty `attribution`. The MapLibre version keeps the PMTiles archives, which MapLibre GL JS reads
-  with the protocol of the `pmtiles` package.
+  no source has an attribution.
+- A new style, Elevation Radar Atlas (`elevation-radar-atlas.json`, and `maplibre/elevation-radar-atlas.json`):
+  Elevation Radar on the same data as Elevation Atlas. The greys of Radar, the shaded relief of Natural Earth in grey,
+  and the peaks and passes of Natural Earth with their height in the unit of `elevation-unit`; `relief` switches off
+  the relief and the peaks.
+- The tiles of Natural Earth are served as files, not as PMTiles archives: `scripts/data.mjs` unpacks each archive into
+  `data/<name>/{z}/{x}/{y}.pbf` (gzip, every tile of its zooms), and a release uploads a folder once, with
+  `Content-Encoding: gzip`. A style reads them with a plain `tiles` URL, so neither Map Jr. GL nor MapLibre GL JS needs
+  the protocol of PMTiles, and the edge caches each tile. The names of regions of Elevation and Elevation Zero now come
+  from `https://styles.map-jr.org/data/ne-regions-1.1.0/{z}/{x}/{y}.pbf`, and their source has no `attribution` (it was
+  empty, to replace the credit in the metadata of the archive).
+- The MapLibre versions of Elevation and Elevation Zero have the names of regions (`region_label`), which they left
+  out when they were a PMTiles archive. They still leave out the contour lines.
+- The names of the styles have no "·" in the README: Elevation Zero, Elevation Radar, Elevation Atlas.
 - `useShields` of `lib/style.mjs` takes the property of the network (`network`), for tiles other than OpenMapTiles.
 
 ## 1.5.0 (2026-12-03)

@@ -2,5 +2,5 @@ node_modules/
 test/shots/
 test/lib/
 # (Copied from releases of other repositories by scripts/data.mjs.)
-data/ne-regions-*.pmtiles
-data/ne-basemap-*.pmtiles
+data/ne-regions-*
+data/ne-basemap-*
