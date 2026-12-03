@@ -4,3 +4,4 @@ test/lib/
 # (Copied from releases of other repositories by scripts/data.mjs.)
 data/ne-regions-*
 data/ne-basemap-*
+data/us-detail-*
