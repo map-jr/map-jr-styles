@@ -6,37 +6,96 @@
 //
 // A file keeps the version of its release in its name, because a file of /data/ is live at once: a new release of
 // it is a new name, and the style names the new file in the same change (see REGIONS in lib/terrain.mjs).
+//
+// An archive of vector tiles (`tiles: true`) is also unpacked, once it is checked, into a folder of the same name:
+// data/<name>/{z}/{x}/{y}.pbf, each tile compressed with gzip, as a server sends it (with Content-Encoding: gzip). A
+// style reads the tiles from the folder with a plain `tiles` URL, so that Map Jr. GL and MapLibre GL JS read it
+// without the protocol of PMTiles, and a map loads one small file for each tile, which the edge caches. Only the tiles
+// that the archive has are written: where it has none (no feature there), the server answers 404, and the source is
+// `sparse`, so a map draws the nearest ancestor that it has (Map Jr. GL, MapLibre GL JS from 6.18) or an empty tile
+// (older MapLibre GL JS). The folder has the SHA-256 of its archive in `.sha256`, and is made again when that differs.
 import {createHash} from 'node:crypto';
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
+import {PMTiles} from 'pmtiles';
 
 /**
  * The files, by their name in data/: where each comes from and its SHA-256. A GitHub release asset is the same file
  * for as long as the release exists, and its SHA-256 is in the SHA256SUMS of the release.
  */
+// (/data/ keeps the files that it had: ne-regions-1.1.0.pmtiles, which the styles of 1.5.0 read, stays there.)
 export const DATA = {
-    'ne-regions-1.1.0.pmtiles': {
-        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.1.0/ne-regions.pmtiles',
-        // (From the SHA256SUMS of v1.1.0 of map-jr/natural-earth-tiles.)
-        sha256: '42adbce54e9b1726a3a2ac1c336139cd903d5a40df6a77c66429c5868b5028dc',
+    // The names of regions (REGIONS in lib/terrain.mjs).
+    'ne-regions-1.2.0.pmtiles': {
+        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.2.0/ne-regions.pmtiles',
+        // (From the SHA256SUMS of v1.2.0 of map-jr/natural-earth-tiles.)
+        sha256: '75567749e1a176485ee5927a4c76bfb72069a1673881f4891965442ee56fddcd',
+        tiles: true,
+    },
+    // The base map of Elevation Atlas and Elevation Radar Atlas (BASEMAP in styles/elevation-atlas.mjs).
+    'ne-basemap-1.2.0.pmtiles': {
+        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.2.0/ne-basemap.pmtiles',
+        // (From the SHA256SUMS of v1.2.0 of map-jr/natural-earth-tiles.)
+        sha256: 'cb7fb9bbb6614943b92d2d6035edab8c6c4efa27a634d20931f4a8e5a832dc1d',
+        tiles: true,
     },
 };
 
 const root = new URL('../data/', import.meta.url);
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
+/** The folder of the tiles of an archive of data/: its name without `.pmtiles`. */
+export const folderOf = name => name.replace(/\.pmtiles$/, '');
+
+/**
+ * Unpacks the archive `name` of data/ into data/<folder>/{z}/{x}/{y}.pbf, unless the folder has it already (by
+ * `digest`, the SHA-256 of the archive). Returns the number of tiles.
+ */
+export async function unpack(name, digest) {
+    const folder = new URL(`${folderOf(name)}/`, root), mark = new URL('.sha256', folder);
+    if (existsSync(mark) && readFileSync(mark, 'utf8') === digest) return 0;
+    const bytes = readFileSync(new URL(name, root));
+    const archive = new PMTiles({getKey: () => name, getBytes: async (offset, length) => ({data: bytes.buffer.slice(bytes.byteOffset + offset, bytes.byteOffset + offset + length)})});
+    const {minZoom, maxZoom} = await archive.getHeader();
+    rmSync(folder, {recursive: true, force: true});
+    // (gzip with no name or time in its header: the same tile is the same bytes.)
+    let n = 0;
+    for (let z = minZoom; z <= maxZoom; z++) for (let x = 0; x < 2 ** z; x++) for (let y = 0; y < 2 ** z; y++) {
+        const tile = await archive.getZxy(z, x, y);
+        if (!tile) continue;
+        mkdirSync(new URL(`${z}/${x}/`, folder), {recursive: true});
+        writeFileSync(new URL(`${z}/${x}/${y}.pbf`, folder), gzipSync(new Uint8Array(tile.data), {level: 9}));
+        n++;
+    }
+    writeFileSync(mark, digest);
+    return n;
+}
+
 export async function data({check = false} = {}) {
     let failed = 0;
-    for (const [name, {url, sha256: want}] of Object.entries(DATA)) {
+    for (const [name, {url, sha256: want, tiles}] of Object.entries(DATA)) {
         const path = new URL(name, root);
-        if (!want) { console.error(`${name}: DATA in scripts/data.mjs has no SHA-256 for it. Copy it from the SHA256SUMS of the release of ${url}.`); failed++; continue; }
-        if (existsSync(path) && sha256(readFileSync(path)) === want) { console.log(`${name}: ok`); continue; }
+        if (!want) {
+            console.error(`${name}: DATA in scripts/data.mjs has no SHA-256 for it. Copy it from the SHA256SUMS of the release of ${url}.`);
+            failed++;
+            // (A copy of a build that is not released yet, for the preview: its tiles are unpacked, and a release stops.)
+            if (tiles && !check && existsSync(path)) console.error(`${name}: unpacked the copy in data/ for the preview: ${(await unpack(name, sha256(readFileSync(path)))).toLocaleString('en')} tiles.`);
+            continue;
+        }
+        if (existsSync(path) && sha256(readFileSync(path)) === want) {
+            if (tiles && check && !existsSync(new URL(`${folderOf(name)}/.sha256`, root))) { console.error(`${name}: its tiles are not unpacked; run node scripts/data.mjs.`); failed++; continue; }
+            const n = tiles && !check ? await unpack(name, want) : 0;
+            console.log(`${name}: ok${n ? `, ${n.toLocaleString('en')} tiles unpacked` : ''}`);
+            continue;
+        }
         if (check) { console.error(`${name}: ${existsSync(path) ? 'differs from its SHA-256' : 'missing'}; run node scripts/data.mjs.`); failed++; continue; }
         const res = await fetch(url);
         if (!res.ok) { console.error(`${name}: ${url} answered ${res.status}.`); failed++; continue; }
         const bytes = Buffer.from(await res.arrayBuffer()), got = sha256(bytes);
         if (got !== want) { console.error(`${name}: ${url} has the SHA-256 ${got}, not ${want}.`); failed++; continue; }
         writeFileSync(path, bytes);
-        console.log(`${name}: downloaded, ${bytes.length.toLocaleString('en')} bytes`);
+        const n = tiles ? await unpack(name, want) : 0;
+        console.log(`${name}: downloaded, ${bytes.length.toLocaleString('en')} bytes${n ? `, ${n.toLocaleString('en')} tiles unpacked` : ''}`);
     }
     return failed;
 }

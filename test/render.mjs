@@ -8,7 +8,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {extname, join, normalize} from 'node:path';
 
 export const root = new URL('..', import.meta.url).pathname;
-const TYPES = {'.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.pmtiles': 'application/octet-stream'};
+const TYPES = {'.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.pmtiles': 'application/octet-stream', '.pbf': 'application/x-protobuf'};
 
 /** Fails with a message when test/lib/ has no build of map-jr-gl. */
 export function needLibrary() {
@@ -20,7 +20,8 @@ export function needLibrary() {
 
 /**
  * A server for the files of the checkout, on a free port of localhost. It answers HTTP range requests, which a
- * PMTiles archive of data/ needs. Returns {port, close}.
+ * PMTiles archive of data/ needs, and sends a tile of data/ (`.pbf`, compressed with gzip by scripts/data.mjs) with
+ * Content-Encoding: gzip, as styles.map-jr.org does. Returns {port, close}.
  */
 export async function serve(port = 0) {
     const server = createServer(async (req, res) => {
@@ -28,7 +29,8 @@ export async function serve(port = 0) {
         try {
             if (!path.startsWith(root)) throw 0;
             const {size} = await stat(path), range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
-            const headers = {'content-type': TYPES[extname(path)] ?? 'application/octet-stream', 'access-control-allow-origin': '*', 'accept-ranges': 'bytes'};
+            const headers = {'content-type': TYPES[extname(path)] ?? 'application/octet-stream', 'access-control-allow-origin': '*', 'accept-ranges': 'bytes',
+                ...(extname(path) === '.pbf' && {'content-encoding': 'gzip'})};
             const body = await readFile(path);
             if (!range) { res.writeHead(200, {...headers, 'content-length': size}); res.end(body); return; }
             const start = +range[1], end = Math.min(range[2] ? +range[2] : size - 1, size - 1);

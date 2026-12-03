@@ -7,6 +7,7 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {existsSync, mkdirSync, readFileSync} from 'node:fs';
 import {extname, join, normalize} from 'node:path';
+import {gunzipSync} from 'node:zlib';
 
 // (require, not import: it also finds a Playwright that is installed globally, through NODE_PATH.)
 const {chromium} = createRequire(import.meta.url)('playwright');
@@ -33,10 +34,13 @@ await Promise.all([0, 1, 2].map(async () => {
             try { await route.fulfill({status: 200, contentType: 'image/svg+xml', headers: {'access-control-allow-origin': '*'}, body: await readFile(join(root, 'shields/artwork', route.request().url().split('/').pop()))}); }
             catch { await route.fulfill({status: 404}); }
         });
-        // (And data/, which a release uploads to /data/: a PMTiles archive is read in ranges of bytes.)
-        await page.route('https://styles.map-jr.org/data/*', async route => {
+        // (And data/, which a release uploads to /data/: a PMTiles archive is read in ranges of bytes, and a tile of a
+        // folder is sent as it is served, compressed with gzip.)
+        await page.route('https://styles.map-jr.org/data/**', async route => {
             try {
-                const body = await readFile(join(root, 'data', route.request().url().split('/').pop())), range = /^bytes=(\d+)-(\d*)$/.exec(route.request().headers().range ?? '');
+                const path = new URL(route.request().url()).pathname.slice('/data/'.length), file = await readFile(join(root, 'data', path));
+                if (path.endsWith('.pbf')) return await route.fulfill({status: 200, headers: {'access-control-allow-origin': '*', 'content-type': 'application/x-protobuf'}, body: gunzipSync(file)});
+                const body = file, range = /^bytes=(\d+)-(\d*)$/.exec(route.request().headers().range ?? '');
                 const start = range ? +range[1] : 0, end = range?.[2] ? Math.min(+range[2], body.length - 1) : body.length - 1;
                 await route.fulfill({status: range ? 206 : 200, headers: {'access-control-allow-origin': '*', 'accept-ranges': 'bytes', ...(range && {'content-range': `bytes ${start}-${end}/${body.length}`})}, body: body.subarray(start, end + 1)});
             } catch { await route.fulfill({status: 404}); }

@@ -9,9 +9,11 @@
 //   shields/<name>.svg     the artwork of the road shields (shields/artwork/), which the elevation styles load from here
 //   version.json           {version, commit} of what the folder has
 // Both also upload data/ to /data/, outside the version folders: files that examples and the styles read, such as
-// natural-earth-5.1.2.pmtiles (a PMTiles archive, read with HTTP range requests) and ne-regions-1.1.0.pmtiles, which
-// scripts/data.mjs copies from a release of map-jr/natural-earth-tiles first. A file there is live at the merge: a new
-// build gets a new name, with the version of its data.
+// natural-earth-5.1.2.pmtiles (a PMTiles archive, read with HTTP range requests) and ne-regions-1.2.0.pmtiles, which
+// scripts/data.mjs copies from a release of map-jr/natural-earth-tiles first, and the folders of tiles that it unpacks
+// from such an archive (ne-regions-1.2.0/{z}/{x}/{y}.pbf, sent with Content-Encoding: gzip), which the styles read. A
+// file there is live at the merge: a new build gets a new name, with the version of its data. A folder of tiles is
+// uploaded once: its .sha256, uploaded last, says that /data/ has all of it.
 // A major version moves with each release of it. A new major version is a breaking change: a layer id renamed or
 // removed, a global state property changed, or a newer map-jr-gl needed. Every other change is a new minor or patch
 // version. A release that is not newer than the one in its folder stops the script.
@@ -102,12 +104,29 @@ for (const [type, filter] of [['image/svg+xml', ['--exclude', '*', '--include', 
 }
 rmSync(out, {recursive: true});
 
-// data/ goes to /data/, with the cache of a release, from main and from each release alike.
-for (const f of readdirSync('data').sort()) console.log(`${HOST}/data/${f}`);
-const dataArgs = ['s3', 'cp', 'data', `s3://${bucket}/data/`, '--recursive', '--content-type', 'application/octet-stream',
-    '--cache-control', 'public, max-age=86400, stale-while-revalidate=604800, s-maxage=300'];
+// data/ goes to /data/, with the cache of a release, from main and from each release alike: its files, then each folder
+// of tiles that /data/ does not have yet.
+const DATA_CACHE = 'public, max-age=86400, stale-while-revalidate=604800, s-maxage=300';
+const entries = readdirSync('data', {withFileTypes: true}).sort((a, b) => a.name.localeCompare(b.name));
+for (const e of entries.filter(e => e.isFile())) console.log(`${HOST}/data/${e.name}`);
+const dataArgs = ['s3', 'cp', 'data', `s3://${bucket}/data/`, '--recursive', '--exclude', '*/*', '--content-type', 'application/octet-stream', '--cache-control', DATA_CACHE];
 console.log(`\naws ${dataArgs.join(' ')}`);
 if (!dry) aws(dataArgs, {stdio: 'inherit'});
+for (const {name} of entries.filter(e => e.isDirectory())) {
+    const mark = readFileSync(join('data', name, '.sha256'), 'utf8');
+    let had = '';
+    if (!dry) try { had = aws(['s3', 'cp', `s3://${bucket}/data/${name}/.sha256`, '-'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}); } catch {}
+    if (had === mark) { console.log(`${HOST}/data/${name}/: has its tiles already.`); continue; }
+    const n = readdirSync(join('data', name), {recursive: true}).filter(f => f.endsWith('.pbf')).length;
+    console.log(`${HOST}/data/${name}/{z}/{x}/{y}.pbf  (${n.toLocaleString('en')} tiles)`);
+    const tiles = ['s3', 'cp', join('data', name), `s3://${bucket}/data/${name}/`, '--recursive', '--exclude', '.sha256', '--only-show-errors',
+        '--content-type', 'application/x-protobuf', '--content-encoding', 'gzip', '--cache-control', DATA_CACHE];
+    const marker = ['s3', 'cp', join('data', name, '.sha256'), `s3://${bucket}/data/${name}/.sha256`, '--content-type', 'text/plain', '--cache-control', 'no-cache'];
+    for (const args of [tiles, marker]) {
+        console.log(`aws ${args.join(' ')}`);
+        if (!dry) aws(args, {stdio: 'inherit'});
+    }
+}
 
 // The style is served, as JSON, from the domain. (At the edge, a major version can still be the previous release for
 // a few minutes.)

@@ -31,7 +31,8 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # (The first upload of a folder of tiles to /data/, some 20,000 files, takes minutes of its own.)
+    timeout-minutes: 30
     permissions:
       # The job pushes the tag and makes the release on GitHub.
       contents: write

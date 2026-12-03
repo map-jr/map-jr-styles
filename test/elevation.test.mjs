@@ -1,5 +1,5 @@
-// Tests of the elevation styles: Elevation · zero has no hillshade, no peaks and no elevation tiles, the relief and the
-// peaks of Elevation and of Elevation · radar follow the global state `relief` and are drawn for each rank, and the
+// Tests of the elevation styles: Elevation Zero has no hillshade, no peaks and no elevation tiles, the relief and the
+// peaks of Elevation and of Elevation Radar follow the global state `relief` and are drawn for each rank, and the
 // road shields and the POI icons of Elevation.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import {SHAPES} from '../shields/shapes.mjs';
 const read = name => JSON.parse(readFileSync(new URL(`../dist/styles/${name}.min.json`, import.meta.url), 'utf8'));
 const elevation = read('elevation'), zero = read('elevation-zero'), radar = read('elevation-radar');
 
-test('Elevation · zero is Elevation without the elevation tiles, the 3D terrain and the peaks', () => {
+test('Elevation Zero is Elevation without the elevation tiles, the 3D terrain and the peaks', () => {
     assert.ok(elevation.terrain && elevation.sources.terrarium && elevation.sources.natural_earth_shaded_relief);
     assert.equal(zero.terrain, undefined);
     // (The shaded relief of Natural Earth is an image source, and stays, as do the names of regions; the contour
@@ -28,7 +28,7 @@ test('Elevation · zero is Elevation without the elevation tiles, the 3D terrain
     assert.deepEqual(zero.layers, kept);
 });
 
-test('the relief and the peaks of Elevation and of Elevation · radar follow the global state relief', () => {
+test('the relief and the peaks of Elevation and of Elevation Radar follow the global state relief', () => {
     for (const style of [elevation, radar]) {
         assert.deepEqual(style.state.relief, {default: true});
         assert.equal(style.state.peaks, undefined);
@@ -46,7 +46,7 @@ test('the relief and the peaks of Elevation and of Elevation · radar follow the
         assert.deepEqual(style.layers.filter(l => l.source === 'terrarium').map(l => l.id), ['terrain-rgb-terrarium']);
         for (const [id, source] of Object.entries(style.sources)) if (source.type === 'contour') assert.equal(source.source, 'terrarium', id);
     }
-    // (With the relief off, Elevation has the layers that draw of Elevation · zero.)
+    // (With the relief off, Elevation has the layers that draw of Elevation Zero.)
     const on = l => !Array.isArray(l.layout?.visibility);
     assert.deepEqual(elevation.layers.filter(on).map(l => l.id), zero.layers.map(l => l.id));
 });
@@ -185,7 +185,7 @@ test('a network with artwork is drawn with it, from a URL, with its plate after 
         for (const attribute of [/ viewBox="[-\d. ]+"/, / width="[\d.]+"/, / height="[\d.]+"/]) assert.match(root, attribute, name);
     }
     for (const name of JSON.stringify(layout['icon-image']).match(/artwork_[\w.-]+/g)) assert.ok(images[name], name);
-    // Elevation · zero has the same shields.
+    // Elevation Zero has the same shields.
     assert.deepEqual(zero.layers.find(l => l.id === 'road_shield'), elevation.layers.find(l => l.id === 'road_shield'));
 });
 
@@ -273,7 +273,7 @@ test('the peaks of each rank are drawn, and a volcano and a pass have icons of t
             assert.equal(of('peak'), 'triangle_11', id);
             // (A pass is no peak: it has a layer of its own.)
             assert.match(JSON.stringify(layer(id).filter.at(-1)), /^\["!=",(\["get",)?"class"\]?,"saddle"\]$/, id);
-            // (Elevation · radar draws the peaks as Elevation does, from the same zooms.)
+            // (Elevation Radar draws the peaks as Elevation does, from the same zooms.)
             assert.equal(layer(id).minzoom, elevation.layers.find(l => l.id === id).minzoom, id);
             // (Each name is 0.6 em below its icon, the minor peaks as the major ones.)
             assert.deepEqual(layer(id).layout['text-offset'], [0, 0.6], id);
@@ -289,7 +289,7 @@ test('the peaks of each rank are drawn, and a volcano and a pass have icons of t
         assert.equal(pass.minzoom, layer('poi_peak_2').minzoom);
         assert.ok(style.layers.indexOf(pass) < style.layers.indexOf(minor));
     }
-    // (Elevation · zero has no peaks, nor their images.)
+    // (Elevation Zero has no peaks, nor their images.)
     assert.equal(zero.metadata['map-jr:images']['mountain_pass'], undefined);
 });
 

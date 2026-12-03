@@ -41,6 +41,14 @@
       "tileSize": 512,
       "encoding": "terrarium",
       "attribution": "<a href=\"https://mapterhorn.com/attribution\">© Mapterhorn</a>"
+    },
+    "natural_earth_regions": {
+      "type": "vector",
+      "tiles": [
+        "https://styles.map-jr.org/data/ne-regions-1.2.0/{z}/{x}/{y}.pbf"
+      ],
+      "maxzoom": 5,
+      "sparse": true
     }
   },
   "sprite": "https://styles.map-jr.org/1/maplibre/sprite",
@@ -3810,6 +3818,165 @@
             ]
           ]
         }
+      }
+    },
+    {
+      "id": "region_label",
+      "type": "symbol",
+      "source": "natural_earth_regions",
+      "source-layer": "regions",
+      "minzoom": 2,
+      "maxzoom": 10,
+      "filter": [
+        "<=",
+        [
+          "get",
+          "min_label"
+        ],
+        [
+          "+",
+          [
+            "zoom"
+          ],
+          1
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            [
+              "concat",
+              "name:",
+              [
+                "global-state",
+                "language"
+              ]
+            ]
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-transform": "uppercase",
+        "text-max-width": 7,
+        "text-padding": 8,
+        "text-letter-spacing": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          0.14,
+          8,
+          0.24
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              2
+            ],
+            10,
+            9
+          ],
+          6,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              2
+            ],
+            12,
+            10.5
+          ],
+          9,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              2
+            ],
+            13,
+            11
+          ]
+        ],
+        "symbol-sort-key": [
+          "get",
+          "rank"
+        ]
+      },
+      "paint": {
+        "text-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "rgba(232, 218, 198, 0.88)",
+          "rgba(108, 80, 52, 0.9)"
+        ],
+        "text-halo-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "rgba(30, 44, 52, 0.62)",
+          "rgba(255, 251, 248, 0.92)"
+        ],
+        "text-halo-width": 1.6,
+        "text-halo-blur": 0.6,
+        "text-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1,
+          9.8,
+          0
+        ]
       }
     },
     {
