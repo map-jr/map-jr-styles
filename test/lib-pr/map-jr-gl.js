@@ -1,0 +1,4 @@
+/*! @map-jr/map-jr-gl 0.12.0 | MIT */
+import{a as e,t}from"./map-jr-gl-host-bWMqMKIS.js";import{G as n,K as r,T as i,U as a,r as o,x as s,xt as c,yt as l}from"./map-jr-gl-map-CA7PHBia.js";function u(e,t){let n=[],r=-1;return e.forEach((e,i)=>{let a=t.lngLat(e,i),o=a?.[0],s=a?.[1];if(typeof o!=`number`||typeof s!=`number`||!isFinite(o)||!isFinite(s)){r<0&&(r=i);return}let c=t.id?.(e,i),l={type:`Feature`,properties:t.properties?t.properties(e,i):e,geometry:{type:`Point`,coordinates:[o,s]}};c!==void 0&&(l.id=c),n.push(l)}),{type:`FeatureCollection`,features:n}}export{a as addProjection,l as addProtocol,s as configure,t as createMap,e as createStore,o as defaultPin,n as importScriptInWorkers,u as points,r as removeProjection,c as removeProtocol,i as supported};
+import"./map-jr-gl-rolldown-runtime-DK3Fl9T5.js";
+//# sourceMappingURL=map-jr-gl.js.map

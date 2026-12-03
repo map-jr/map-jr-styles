@@ -292,3 +292,15 @@ test('the peaks of each rank are drawn, and a volcano and a pass have icons of t
     // (Elevation · zero has no peaks, nor their images.)
     assert.equal(zero.metadata['map-jr:images']['mountain_pass'], undefined);
 });
+
+test('the buildings of Elevation have a tone for each polygon where the library gives a seed, else by id', () => {
+    for (const style of [elevation, zero]) {
+        assert.equal(style.sources.openmaptiles.geometrySeed, true);
+        for (const id of ['building', 'building-3d']) {
+            const paint = JSON.stringify(style.layers.find(l => l.id === id).paint);
+            assert.ok(paint.includes('["coalesce",["get","$seed"],["to-number",["id"]],0]'), id);
+        }
+        // (No other layer reads the seed: a layer that reads it is built for each polygon.)
+        assert.deepEqual(style.layers.filter(l => JSON.stringify(l).includes('$seed')).map(l => l.id), ['building', 'building-3d']);
+    }
+});

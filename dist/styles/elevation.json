@@ -3,7 +3,8 @@
   "sources": {
     "openmaptiles": {
       "type": "vector",
-      "url": "https://tiles.openfreemap.org/planet"
+      "url": "https://tiles.openfreemap.org/planet",
+      "geometrySeed": true
     },
     "natural_earth_shaded_relief": {
       "maxzoom": 6,
@@ -7255,6 +7256,10 @@
                 [
                   "coalesce",
                   [
+                    "get",
+                    "$seed"
+                  ],
+                  [
                     "to-number",
                     [
                       "id"
@@ -7284,6 +7289,10 @@
                 "%",
                 [
                   "coalesce",
+                  [
+                    "get",
+                    "$seed"
+                  ],
                   [
                     "to-number",
                     [
@@ -7340,6 +7349,10 @@
                     [
                       "coalesce",
                       [
+                        "get",
+                        "$seed"
+                      ],
+                      [
                         "to-number",
                         [
                           "id"
@@ -7379,6 +7392,10 @@
                   "%",
                   [
                     "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
                     [
                       "to-number",
                       [
@@ -7424,6 +7441,10 @@
                     [
                       "coalesce",
                       [
+                        "get",
+                        "$seed"
+                      ],
+                      [
                         "to-number",
                         [
                           "id"
@@ -7463,6 +7484,10 @@
                   "%",
                   [
                     "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
                     [
                       "to-number",
                       [
@@ -7520,6 +7545,10 @@
                     [
                       "coalesce",
                       [
+                        "get",
+                        "$seed"
+                      ],
+                      [
                         "to-number",
                         [
                           "id"
@@ -7559,6 +7588,10 @@
                   "%",
                   [
                     "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
                     [
                       "to-number",
                       [
@@ -7604,6 +7637,10 @@
                     [
                       "coalesce",
                       [
+                        "get",
+                        "$seed"
+                      ],
+                      [
                         "to-number",
                         [
                           "id"
@@ -7643,6 +7680,10 @@
                   "%",
                   [
                     "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
                     [
                       "to-number",
                       [
@@ -7760,6 +7801,10 @@
                 [
                   "coalesce",
                   [
+                    "get",
+                    "$seed"
+                  ],
+                  [
                     "to-number",
                     [
                       "id"
@@ -7789,6 +7834,10 @@
                 "%",
                 [
                   "coalesce",
+                  [
+                    "get",
+                    "$seed"
+                  ],
                   [
                     "to-number",
                     [
@@ -7845,6 +7894,10 @@
                     [
                       "coalesce",
                       [
+                        "get",
+                        "$seed"
+                      ],
+                      [
                         "to-number",
                         [
                           "id"
@@ -7884,6 +7937,10 @@
                   "%",
                   [
                     "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
                     [
                       "to-number",
                       [
@@ -7929,6 +7986,10 @@
                     [
                       "coalesce",
                       [
+                        "get",
+                        "$seed"
+                      ],
+                      [
                         "to-number",
                         [
                           "id"
@@ -7968,6 +8029,10 @@
                   "%",
                   [
                     "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
                     [
                       "to-number",
                       [
@@ -8025,6 +8090,10 @@
                     [
                       "coalesce",
                       [
+                        "get",
+                        "$seed"
+                      ],
+                      [
                         "to-number",
                         [
                           "id"
@@ -8064,6 +8133,10 @@
                   "%",
                   [
                     "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
                     [
                       "to-number",
                       [
@@ -8109,6 +8182,10 @@
                     [
                       "coalesce",
                       [
+                        "get",
+                        "$seed"
+                      ],
+                      [
                         "to-number",
                         [
                           "id"
@@ -8148,6 +8225,10 @@
                   "%",
                   [
                     "coalesce",
+                    [
+                      "get",
+                      "$seed"
+                    ],
                     [
                       "to-number",
                       [

@@ -34,9 +34,10 @@ Elevation and Elevation · zero, after an audit at about 60 places of each kind 
   16.5, with shading on their walls: the walls of tall buildings no longer cover the streets of a map that is not
   tilted. Their color varies from zoom 13: each has one of seven steps of that tone by its id, halfway at zoom 13 and
   whole from 15, and is drawn toward the color that OSM gives it where it has one, such as the brick of Tokyo Station:
-  12% at zoom 15 and 25% from 17.5 (30% in 3D, as a façade shows it; about half as much in dark). Where the tiles merge
-  touching buildings of one height into one feature, as the rowhouses of Hoboken, they have one tone
-  (map-jr/map-jr-gl#2967).
+  12% at zoom 15 and 25% from 17.5 (30% in 3D, as a façade shows it; about half as much in dark). The tone is chosen by
+  polygon where Map Jr. GL has the source option `geometrySeed` (map-jr/map-jr-gl#2988), which the source `openmaptiles`
+  sets: the tiles merge touching buildings of one height into one feature, such as the rowhouses of Hoboken, and each
+  house then has a tone of its own. Elsewhere, and in MapLibre GL JS, the tone is chosen by the id of the feature.
 - Rail under the ground is a faint dashed line from zoom 13, with no ties, and only its main lines: the yards, sidings,
   spurs and crossovers of a station below ground are left out, which made Penn Station and Tokyo Station a knot of
   tracks. Above the ground, a yard, siding or spur is thinner and lighter than a main line, and has no ties.
