@@ -40,16 +40,22 @@ export const DETAIL = 7;
 const SAMPLES = {
     boundary: [{admin_level: 4, min_zoom: 2}, {admin_level: 6, min_zoom: 6.5}],
     landcover: [{class: 'urban'}],
+    water: [{class: 'ocean'}, {class: 'lake'}, {class: 'salt'}],
+    land: [{class: 'island'}],
     transportation: ['motorway', 'primary', 'secondary', 'minor'].map(c => ({class: c, min_zoom: 5, network: 'US:I', ref: '95', ref_length: 2})),
 };
 const LEGACY = ['==', '!=', '<', '<=', '>', '>=', 'in', '!in', 'has', '!has'];
 /** Whether a filter is in the legacy syntax (`["==", "class", "rail"]`), which cannot be put in an expression. */
 const legacy = f => Array.isArray(f) && (['all', 'any', 'none'].includes(f[0]) ? f[0] === 'none' || f.slice(1).some(legacy) : LEGACY.includes(f[0]) && typeof f[1] === 'string');
 
+/** The layers of the base map that only give way: us-detail has its small islands in the shape of its water. */
+const NO_COPY = new Set(['land']);
+
 /**
- * Each layer of the base map that draws a border of states or counties, a road or an urban area has a copy just
- * above it, of the same look, on the source `us_detail` from zoom DETAIL; the layer of the base map then leaves out
- * the features of the United States (`country` "USA") from that zoom, so that no feature is drawn twice.
+ * Each layer of the base map that draws the water, a border of states or counties, a road or an urban area has a copy
+ * just above it, of the same look, on the source `us_detail` from zoom DETAIL; the layer of the base map then leaves
+ * out the features of the United States and of the water around it (`country` "USA") from that zoom, so that no
+ * feature is drawn twice.
  */
 export function useDetail(style) {
     style.sources.us_detail = {type: 'vector', tiles: [`${USDETAIL}/{z}/{x}/{y}.pbf`], minzoom: DETAIL, maxzoom: 10, sparse: true};
@@ -63,7 +69,7 @@ export function useDetail(style) {
         if (copy.maxzoom !== undefined && copy.maxzoom <= copy.minzoom) continue;
         const own = l.filter === undefined ? [] : [legacy(l.filter) ? convertFilter(l.filter) : l.filter];
         l.filter = ['all', ...own, elsewhere];
-        style.layers.splice(i + 1, 0, copy);
+        if (!NO_COPY.has(l['source-layer'])) style.layers.splice(i + 1, 0, copy);
     }
 }
 

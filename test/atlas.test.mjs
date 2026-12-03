@@ -34,7 +34,7 @@ test('the tiles that the atlas styles read are of archives in DATA, which a rele
     for (const folder of folders(atlas)) assert.equal(DATA[`${folder}.pmtiles`]?.tiles, true, folder);
 });
 
-test('the atlas styles draw the borders, roads and urban areas of the United States from us-detail from zoom 7, and not twice', () => {
+test('the atlas styles draw the water, borders, roads and urban areas of the United States from us-detail from zoom 7, and not twice', () => {
     for (const style of [atlas, radar]) {
         const ids = style.layers.map(l => l.id), copies = style.layers.filter(l => l.source === 'us_detail');
         assert.ok(copies.length >= 5, copies.map(l => l.id).join());
@@ -45,8 +45,12 @@ test('the atlas styles draw the borders, roads and urban areas of the United Sta
             assert.ok(copy.minzoom >= 7, copy.id);
             assert.deepEqual(base.filter.at(-1), ['any', ['<', ['zoom'], 7], ['!=', ['get', 'country'], 'USA']], of);
         }
-        // (The borders of countries stay those of the base map.)
+        // (The borders of countries stay those of the base map; the water has a copy; the small islands only give way,
+        // as us-detail has them in the shape of its water.)
         assert.ok(!ids.includes('boundary_country_us'));
+        assert.ok(ids.includes('water_us'));
+        assert.ok(!ids.includes('land_us'));
+        assert.deepEqual(style.layers[ids.indexOf('land')].filter.at(-1), ['any', ['<', ['zoom'], 7], ['!=', ['get', 'country'], 'USA']]);
     }
 });
 

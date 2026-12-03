@@ -875,6 +875,92 @@
           ]
         ]
       },
+      "filter": [
+        "all",
+        [
+          "any",
+          [
+            "<",
+            [
+              "zoom"
+            ],
+            7
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "country"
+            ],
+            "USA"
+          ]
+        ]
+      ],
+      "metadata": {
+        "map-jr:ssr": {
+          "simplify": 6,
+          "minSize": 24
+        }
+      }
+    },
+    {
+      "id": "water_us",
+      "type": "fill",
+      "source": "us_detail",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "==",
+            [
+              "global-state",
+              "color-scheme"
+            ],
+            "dark"
+          ],
+          "#3d74a3",
+          "rgba(153, 213, 255, 1)"
+        ],
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "salt"
+            ],
+            0.5,
+            0.8
+          ],
+          4,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "salt"
+            ],
+            0.6,
+            1
+          ]
+        ]
+      },
+      "minzoom": 7,
       "metadata": {
         "map-jr:ssr": {
           "simplify": 6,
@@ -902,6 +988,27 @@
           "rgba(255, 250, 248, 1)"
         ]
       },
+      "filter": [
+        "all",
+        [
+          "any",
+          [
+            "<",
+            [
+              "zoom"
+            ],
+            7
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "country"
+            ],
+            "USA"
+          ]
+        ]
+      ],
       "metadata": {
         "map-jr:ssr": {
           "hidden": true
