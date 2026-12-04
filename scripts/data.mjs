@@ -34,16 +34,14 @@ export const DATA = {
     },
     // The base map of Elevation Atlas and Elevation Radar Atlas (BASEMAP in styles/elevation-atlas.mjs), and the United
     // States in detail (USDETAIL), which they draw in its place from zoom 7.
-    // (No SHA-256 until v1.3.0 of map-jr/natural-earth-tiles is released: copy it then from its SHA256SUMS. Until then
-    // a release of the styles stops, and the preview unpacks a copy of a build put in data/.)
     'ne-basemap-1.3.0.pmtiles': {
         url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.3.0/ne-basemap.pmtiles',
-        sha256: null,
+        sha256: '4c85e74724d630b5332750169aa30e8ff61e1f91750a3c50352cff6e018bc805',
         tiles: true,
     },
     'us-detail-1.3.0.pmtiles': {
         url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.3.0/us-detail.pmtiles',
-        sha256: null,
+        sha256: '8e041c05259289ce183a2412c657fe2cf8fe717febf433d2e076e6dd86883f7e',
         tiles: true,
     },
 };
