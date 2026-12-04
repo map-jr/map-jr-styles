@@ -4,6 +4,26 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.7.0 (2026-12-03)
+
+- Elevation Atlas and Elevation Radar Atlas draw the United States in detail from zoom 7, from `us-detail.pmtiles` of
+  map-jr/natural-earth-tiles v1.3.0, as tiles of `https://styles.map-jr.org/data/us-detail-1.3.0/{z}/{x}/{y}.pbf`:
+  the sea, bays, lakes and wider rivers of TIGER/Line, the borders of states and counties and the urban areas of the
+  Census Bureau at 1:500,000, and the primary and secondary roads of TIGER/Line, with the shields of their routes
+  (state routes too). Around Philadelphia a border has a point every 350 m, where Natural Earth has one every 3.7 km,
+  and a road one every 33 to 55 m, where it has one every 3.5 km; the Delaware has its shores, where Natural Earth has
+  a wedge of sea 2 km wide. All of it is in the public domain, so a map still needs no credit. Each layer of the base
+  map that draws these features has a copy on the new source `us_detail` (`useDetail` in styles/elevation-atlas.mjs),
+  and leaves out the features of the United States, and the water and small islands within about 20 km of it, from
+  zoom 7.
+- Elevation Atlas draws the borders and the names of the counties of the United States, and Elevation Radar Atlas their
+  borders: a faint line from zoom 7 to 8, and small names from zoom 8 or 9 (see docs/cartography.md).
+- The base map is that of natural-earth-tiles v1.3.0 (`https://styles.map-jr.org/data/ne-basemap-1.3.0/`). Every
+  border of states is in it (a third of those of the United States were missing), lakes and glaciers come in by their
+  size, and zoom 7 has the shapes of Natural Earth as they are. The borders of countries are those of the LSIB of the
+  Department of State, at about 1:250,000; where the LSIB has no line (around Western Sahara, Crimea, Abkhazia,
+  Northern Cyprus) Natural Earth's are kept, dashed as disputed.
+
 ## 1.6.0 (2026-12-03)
 
 - A new style, Elevation Atlas (`elevation-atlas.json`, and `maplibre/elevation-atlas.json`): the look of

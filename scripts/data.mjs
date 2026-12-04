@@ -32,11 +32,16 @@ export const DATA = {
         sha256: '75567749e1a176485ee5927a4c76bfb72069a1673881f4891965442ee56fddcd',
         tiles: true,
     },
-    // The base map of Elevation Atlas and Elevation Radar Atlas (BASEMAP in styles/elevation-atlas.mjs).
-    'ne-basemap-1.2.0.pmtiles': {
-        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.2.0/ne-basemap.pmtiles',
-        // (From the SHA256SUMS of v1.2.0 of map-jr/natural-earth-tiles.)
-        sha256: 'cb7fb9bbb6614943b92d2d6035edab8c6c4efa27a634d20931f4a8e5a832dc1d',
+    // The base map of Elevation Atlas and Elevation Radar Atlas (BASEMAP in styles/elevation-atlas.mjs), and the United
+    // States in detail (USDETAIL), which they draw in its place from zoom 7.
+    'ne-basemap-1.3.0.pmtiles': {
+        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.3.0/ne-basemap.pmtiles',
+        sha256: '4c85e74724d630b5332750169aa30e8ff61e1f91750a3c50352cff6e018bc805',
+        tiles: true,
+    },
+    'us-detail-1.3.0.pmtiles': {
+        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.3.0/us-detail.pmtiles',
+        sha256: '8e041c05259289ce183a2412c657fe2cf8fe717febf433d2e076e6dd86883f7e',
         tiles: true,
     },
 };

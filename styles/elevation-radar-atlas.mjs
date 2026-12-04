@@ -8,7 +8,7 @@
 import {useIcons, retune, names, ssr} from '../lib/style.mjs';
 import {usePeakIcons} from '../lib/poi.mjs';
 import {ICON_DARK, PLATE} from './shared.mjs';
-import {BASEMAP} from './elevation-atlas.mjs';
+import {BASEMAP, useDetail} from './elevation-atlas.mjs';
 
 export const source = 'styles/src/elevation-radar-atlas.json';
 
@@ -36,6 +36,7 @@ export function build(style, icons) {
     style.state.relief = {default: true};
     for (const l of [style.layers.find(l => l.id === 'natural_earth'), ...peaks]) (l.layout ??= {}).visibility = ['case', ['global-state', 'relief'], 'visible', 'none'];
     retune(style, PAIRS);
+    useDetail(style);
     ssr(style);
     delete style.name;
 }
