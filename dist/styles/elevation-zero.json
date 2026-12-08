@@ -280,7 +280,7 @@
       },
       "metadata": {
         "map-jr:ssr": {
-          "simplify": 8,
+          "simplify": 10,
           "minSize": 48,
           "minzoom": 4.09
         }
@@ -329,7 +329,7 @@
       },
       "metadata": {
         "map-jr:ssr": {
-          "simplify": 8,
+          "simplify": 10,
           "minSize": 48,
           "minzoom": 7.05
         }
@@ -367,7 +367,7 @@
       },
       "metadata": {
         "map-jr:ssr": {
-          "simplify": 8,
+          "simplify": 10,
           "minSize": 48
         }
       }
@@ -538,7 +538,7 @@
       },
       "metadata": {
         "map-jr:ssr": {
-          "simplify": 8,
+          "simplify": 10,
           "minSize": 48
         }
       }
@@ -571,7 +571,7 @@
       },
       "metadata": {
         "map-jr:ssr": {
-          "simplify": 8,
+          "simplify": 10,
           "minSize": 48
         }
       }
@@ -603,7 +603,7 @@
       },
       "metadata": {
         "map-jr:ssr": {
-          "simplify": 8,
+          "simplify": 10,
           "minSize": 48
         }
       }
@@ -635,7 +635,7 @@
       },
       "metadata": {
         "map-jr:ssr": {
-          "simplify": 8,
+          "simplify": 10,
           "minSize": 48
         }
       }
@@ -859,7 +859,7 @@
       },
       "metadata": {
         "map-jr:ssr": {
-          "simplify": 6,
+          "simplify": 8,
           "minSize": 24
         }
       }
@@ -894,7 +894,7 @@
       },
       "metadata": {
         "map-jr:ssr": {
-          "simplify": 8,
+          "simplify": 10,
           "minSize": 48
         }
       }
