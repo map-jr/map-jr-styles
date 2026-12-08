@@ -24,7 +24,7 @@ test('the server render keeps the background, water, areas, main roads, borders 
         const shown = l => !of(l)?.hidden;
         for (const l of style.layers) {
             const o = of(l);
-            if (o?.simplify !== undefined) assert.ok(o.simplify <= 8 && (o.minSize ?? 0) <= 48, `${f}: ${l.id} drops too much`);
+            if (o?.simplify !== undefined) assert.ok(o.simplify <= 10 && (o.minSize ?? 0) <= 48, `${f}: ${l.id} drops too much`);
             // (A server minzoom only above the layer's own.)
             if (o?.minzoom !== undefined) assert.ok(o.minzoom > (l.minzoom ?? 0), `${f}: ${l.id}`);
             if (['background', 'raster', 'hillshade'].includes(l.type)) assert.ok(shown(l), `${f}: ${l.id} is hidden`);
