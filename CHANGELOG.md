@@ -4,6 +4,22 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.8.0 (unreleased)
+
+- A new style, Elevation Satellite (`elevation-satellite.json`, and `maplibre/elevation-satellite.json`): NASA's
+  pictures of the Earth on a globe with stars. By day it is Blue Marble Next Generation of July, to zoom 6; at night
+  Black Marble 2016, to zoom 7. They are `blue-marble.pmtiles` and `black-marble.pmtiles` of
+  map-jr/natural-earth-tiles v1.4.0, as WebP tiles of `https://styles.map-jr.org/data/blue-marble-1.4.0/` and
+  `black-marble-1.4.0/`. The global state `imagery` (`day`, the default, `night` or `auto`, which follows the color
+  scheme) chooses the picture, and `overlay` (`radar`, the default, `atlas` or `none`) puts the labels, borders and
+  roads of Elevation Radar Atlas or Elevation Atlas on top, in the colors of their dark branch. The pictures fade from
+  zoom 8 to 10, where they have no more detail. Each source has the attribution "NASA", with a link.
+- Each style has `"map-jr:ssr": {"precision": 2}` at its root, so the first view that the server renderer of Map Jr.
+  GL 0.13.0 or later writes has the points of its fills and lines on a grid of 2 pixels, as the home page of Map Jr. GL
+  does. The SVG is smaller. A page that passes `precision` to the render replaces it.
+- `scripts/data.mjs` unpacks an archive of WebP tiles into `.webp` files as they are, and `scripts/publish.mjs` uploads
+  them as `image/webp` without gzip.
+
 ## 1.7.0 (2026-12-03)
 
 - Elevation Atlas and Elevation Radar Atlas draw the United States in detail from zoom 7, from `us-detail.pmtiles` of

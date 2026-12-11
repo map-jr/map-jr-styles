@@ -16,7 +16,7 @@ const ids = v => typeof v === 'string' ? [v] : !Array.isArray(v) ? [] : v[0] ===
     : v[0] === 'case' ? v.slice(2).flatMap(ids) : v[0] === 'step' ? v.slice(2).filter((_, i) => i % 2 === 0).flatMap(ids) : [];
 
 test('each style with a light and a dark branch has a MapLibre style', () => {
-    assert.deepEqual(names.sort(), ['elevation', 'elevation-atlas', 'elevation-radar', 'elevation-radar-atlas', 'elevation-zero']);
+    assert.deepEqual(names.sort(), ['elevation', 'elevation-atlas', 'elevation-radar', 'elevation-radar-atlas', 'elevation-satellite', 'elevation-zero']);
 });
 
 test('a MapLibre style is valid, and has nothing of map-jr-gl', () => {

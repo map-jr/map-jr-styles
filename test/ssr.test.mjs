@@ -32,9 +32,17 @@ test('the server render keeps the background, water, areas, main roads, borders 
             if (l.type === 'symbol' && shown(l)) assert.equal(l['source-layer'], 'place', `${f}: ${l.id} is drawn`);
         }
         const kept = sl => style.layers.some(l => l['source-layer'] === sl && shown(l));
-        for (const sl of ['water', 'boundary', 'place']) assert.ok(kept(sl), `${f}: no ${sl}`);
+        // (Elevation Satellite has no water layer: the imagery shows the water, and the render keeps the imagery.)
+        for (const sl of [...f.startsWith('elevation-satellite') ? [] : ['water'], 'boundary', 'place']) assert.ok(kept(sl), `${f}: no ${sl}`);
         assert.ok(style.layers.some(l => l['source-layer'] === 'transportation' && shown(l) && /motorway/.test(JSON.stringify(l.filter)) && (of(l)?.minzoom ?? 0) < 7), `${f}: no motorway at low zoom`);
     }
+});
+
+test('the root of each style sets a precision of 2 pixels, and a source style keeps its own', () => {
+    for (const [f, style] of styles) assert.equal(style.metadata?.['map-jr:ssr']?.precision, 2, f);
+    const own = {metadata: {'map-jr:ssr': {precision: 1, tileZoomOffset: 1}}, layers: []};
+    ssr(own);
+    assert.deepEqual(own.metadata['map-jr:ssr'], {precision: 1, tileZoomOffset: 1});
 });
 
 test('a road layer starts on the server at the zoom of its class, or where it can be seen', () => {

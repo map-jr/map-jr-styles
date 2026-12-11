@@ -28,7 +28,7 @@ const browser = await chromium.launch({proxy: proxy ? {server: proxy, bypass: 'l
 let next = 0, failed = 0;
 await Promise.all([0, 1, 2].map(async () => {
     while (next < jobs.length) {
-        const [style, view, lng, lat, z] = jobs[next++], page = await browser.newPage({viewport: {width: 1400, height: 520}});
+        const [style, view, lng, lat, z] = jobs[next++], page = await browser.newPage({viewport: {width: 1400, height: 520}, deviceScaleFactor: +(process.env.DPR ?? 1)});
         // (The artwork of the road shields, from the checkout in place of its URL, where a release puts it.)
         await page.route('https://styles.map-jr.org/*/shields/*', async route => {
             try { await route.fulfill({status: 200, contentType: 'image/svg+xml', headers: {'access-control-allow-origin': '*'}, body: await readFile(join(root, 'shields/artwork', route.request().url().split('/').pop()))}); }
@@ -40,6 +40,7 @@ await Promise.all([0, 1, 2].map(async () => {
             try {
                 const path = new URL(route.request().url()).pathname.slice('/data/'.length), file = await readFile(join(root, 'data', path));
                 if (path.endsWith('.pbf')) return await route.fulfill({status: 200, headers: {'access-control-allow-origin': '*', 'content-type': 'application/x-protobuf'}, body: gunzipSync(file)});
+                if (path.endsWith('.webp')) return await route.fulfill({status: 200, headers: {'access-control-allow-origin': '*', 'content-type': 'image/webp'}, body: file});
                 const body = file, range = /^bytes=(\d+)-(\d*)$/.exec(route.request().headers().range ?? '');
                 const start = range ? +range[1] : 0, end = range?.[2] ? Math.min(+range[2], body.length - 1) : body.length - 1;
                 await route.fulfill({status: range ? 206 : 200, headers: {'access-control-allow-origin': '*', 'accept-ranges': 'bytes', ...(range && {'content-range': `bytes ${start}-${end}/${body.length}`})}, body: body.subarray(start, end + 1)});

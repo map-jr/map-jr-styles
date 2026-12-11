@@ -14,10 +14,12 @@
 // that the archive has are written: where it has none (no feature there), the server answers 404, and the source is
 // `sparse`, so a map draws the nearest ancestor that it has (Map Jr. GL, MapLibre GL JS from 6.18) or an empty tile
 // (older MapLibre GL JS). The folder has the SHA-256 of its archive in `.sha256`, and is made again when that differs.
+// An archive of WebP tiles (the pictures of NASA of Elevation Satellite) is unpacked the same way, as
+// data/<name>/{z}/{x}/{y}.webp, each tile as it is: WebP is compressed already.
 import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
-import {PMTiles} from 'pmtiles';
+import {PMTiles, TileType} from 'pmtiles';
 
 /**
  * The files, by their name in data/: where each comes from and its SHA-256. A GitHub release asset is the same file
@@ -44,6 +46,19 @@ export const DATA = {
         sha256: '8e041c05259289ce183a2412c657fe2cf8fe717febf433d2e076e6dd86883f7e',
         tiles: true,
     },
+    // The pictures of NASA of Elevation Satellite (BLUE_MARBLE and BLACK_MARBLE in styles/elevation-satellite.mjs).
+    'blue-marble-1.4.0.pmtiles': {
+        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.4.0/blue-marble.pmtiles',
+        // (From the SHA256SUMS of v1.4.0 of map-jr/natural-earth-tiles.)
+        sha256: '5927cbbe8558a3d4f2f26fb601c25306796c1b7ef12ee5e152b4e573f094e00c',
+        tiles: true,
+    },
+    'black-marble-1.4.0.pmtiles': {
+        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.4.0/black-marble.pmtiles',
+        // (From the SHA256SUMS of v1.4.0 of map-jr/natural-earth-tiles.)
+        sha256: '634aff6c47c5f41e16654abba4cf14414cad657052f4ddc8f45ee2137da5dedc',
+        tiles: true,
+    },
 };
 
 const root = new URL('../data/', import.meta.url);
@@ -61,7 +76,9 @@ export async function unpack(name, digest) {
     if (existsSync(mark) && readFileSync(mark, 'utf8') === digest) return 0;
     const bytes = readFileSync(new URL(name, root));
     const archive = new PMTiles({getKey: () => name, getBytes: async (offset, length) => ({data: bytes.buffer.slice(bytes.byteOffset + offset, bytes.byteOffset + offset + length)})});
-    const {minZoom, maxZoom} = await archive.getHeader();
+    const {minZoom, maxZoom, tileType} = await archive.getHeader();
+    // (A vector tile is compressed with gzip, as a server sends it; a WebP tile is written as it is.)
+    const webp = tileType === TileType.Webp;
     rmSync(folder, {recursive: true, force: true});
     // (gzip with no name or time in its header: the same tile is the same bytes.)
     let n = 0;
@@ -69,7 +86,8 @@ export async function unpack(name, digest) {
         const tile = await archive.getZxy(z, x, y);
         if (!tile) continue;
         mkdirSync(new URL(`${z}/${x}/`, folder), {recursive: true});
-        writeFileSync(new URL(`${z}/${x}/${y}.pbf`, folder), gzipSync(new Uint8Array(tile.data), {level: 9}));
+        const bytes = new Uint8Array(tile.data);
+        writeFileSync(new URL(`${z}/${x}/${y}.${webp ? 'webp' : 'pbf'}`, folder), webp ? bytes : gzipSync(bytes, {level: 9}));
         n++;
     }
     writeFileSync(mark, digest);

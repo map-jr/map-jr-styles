@@ -1,0 +1,23 @@
+{
+  "version": 8,
+  "name": "Elevation Satellite",
+  "metadata": {},
+  "projection": {
+    "type": "globe"
+  },
+  "sky": {
+    "sky-color": "#0d244c",
+    "horizon-color": "#5d86b8",
+    "sky-horizon-blend": 0.6,
+    "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.8, 5, 0.6, 7, 0],
+    "space-color": "#010b19",
+    "star-intensity": ["interpolate", ["linear"], ["zoom"], 3, 0.6, 5, 0]
+  },
+  "state": {
+    "color-scheme": {
+      "default": "light"
+    }
+  },
+  "sources": {},
+  "layers": []
+}

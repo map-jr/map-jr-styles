@@ -18,6 +18,7 @@ Pass a link as the `style` of the map. Each one is the latest release of version
 | Elevation Atlas | [elevation-atlas.json](https://styles.map-jr.org/1/elevation-atlas.json) | [maplibre/elevation-atlas.json](https://styles.map-jr.org/1/maplibre/elevation-atlas.json) | The look of Elevation Zero, made only from data in the public domain, so that a map needs no credit: Natural Earth at 1:10m and its shaded relief. A map of the world and of countries to about zoom 9, with no streets, buildings or POIs. |
 | Elevation Radar | [elevation-radar.json](https://styles.map-jr.org/1/elevation-radar.json) | [maplibre/elevation-radar.json](https://styles.map-jr.org/1/maplibre/elevation-radar.json) | A neutral base for an overlay (a choropleth, snowfall), with relief and peaks for context, which the global state `relief` switches off too. |
 | Elevation Radar Atlas | [elevation-radar-atlas.json](https://styles.map-jr.org/1/elevation-radar-atlas.json) | [maplibre/elevation-radar-atlas.json](https://styles.map-jr.org/1/maplibre/elevation-radar-atlas.json) | Elevation Radar made only from data in the public domain, as Elevation Atlas is: the base map of Natural Earth in grey, its shaded relief and its peaks, which `relief` switches off. |
+| Elevation Satellite | [elevation-satellite.json](https://styles.map-jr.org/1/elevation-satellite.json) | [maplibre/elevation-satellite.json](https://styles.map-jr.org/1/maplibre/elevation-satellite.json) | NASA's pictures of the Earth on a globe with stars: Blue Marble by day, Black Marble at night, to about zoom 8. The global state `imagery` chooses day or night, and `overlay` puts the labels, borders and roads of Elevation Radar Atlas or Elevation Atlas on top. |
 | OpenFreeMap Bright | [openfreemap-bright.json](https://styles.map-jr.org/1/openfreemap-bright.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/bright) | The styles of OpenFreeMap as they are, with the images of the sprite inside the style. For MapLibre, use the styles of OpenFreeMap itself. |
 | OpenFreeMap Dark | [openfreemap-dark.json](https://styles.map-jr.org/1/openfreemap-dark.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/dark) | 〃 |
 | OpenFreeMap Fiord | [openfreemap-fiord.json](https://styles.map-jr.org/1/openfreemap-fiord.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/fiord) | 〃 |
@@ -370,6 +371,21 @@ height in the unit of `elevation-unit`. `relief` switches off the relief and the
 `styles/elevation-radar-atlas.mjs`; its source (`styles/src/elevation-radar-atlas.json`) has its dark colors, so
 `PAIRS` is empty.
 
+**Elevation Satellite.** NASA's pictures of the whole Earth, on the globe with the sky and stars of Map Jr. GL. By day
+it is Blue Marble Next Generation (July 2004, with the relief of the land and the floor of the sea), at 500 m a pixel to
+zoom 6. At night it is Black Marble 2016, the lights of cities, to zoom 7. Both are `blue-marble.pmtiles` and
+`black-marble.pmtiles` of map-jr/natural-earth-tiles v1.4.0, served as WebP tiles of
+`https://styles.map-jr.org/data/blue-marble-1.4.0/{z}/{x}/{y}.webp` and `black-marble-1.4.0`. A picture has no more
+detail past its last zoom, so from zoom 8 to 10 it fades to a tint over the background, and the overlay carries the
+map from there. NASA asks for a credit, so each source has the attribution "NASA", with a link to the page of its
+picture; the map shows the one that it draws.
+
+The overlays are the two atlas styles as they are built, without the layers that would cover the pictures (the
+background, the shaded relief, and the fills of land, water and land cover). Over a picture the labels are those of
+the dark branch, light with dark halos, in either color scheme. `relief` and `elevation-unit` work on the peaks of the
+overlay. The MapLibre style has no stars: `space-color` and `star-intensity` are properties of Map Jr. GL. Its module
+is `styles/elevation-satellite.mjs`.
+
 **Global state.** The elevation styles of this repository read these properties of the global state of the map:
 
 | Property | Values | Effect |
@@ -378,6 +394,8 @@ height in the unit of `elevation-unit`. `relief` switches off the relief and the
 | `elevation-unit` | `ft` (default), `m` | The unit of the elevation in peak labels and of the contour lines. Set it with `globalState: {'elevation-unit': 'm'}`. |
 | `relief` | `true` (default), `false` | Elevation and Elevation Radar: the hillshade, the contour lines and the labels of peaks. With `false` they are hidden, and their layers load no elevation tiles. |
 | `contours` | `true` (default), `false` | Elevation: the contour lines, from zoom 11. Their interval and their labels are in the unit of `elevation-unit`. |
+| `imagery` | `day` (default), `night`, `auto` | Elevation Satellite: the picture of the day or of the night. `auto` shows the day in the light branch and the night in the dark one. The hidden picture loads no tiles. |
+| `overlay` | `radar` (default), `atlas`, `none` | Elevation Satellite: the layers of Elevation Radar Atlas or of Elevation Atlas over the picture, or none. |
 | `language` | none (default), or a language code of the tiles such as `de`, `fr`, `ja` | The language of the names; without it, a name in a script other than Latin also shows its Latin form, and other names are English. |
 
 `relief` switches layers with a `global-state` expression in `visibility`, which MapLibre GL JS reads from 5.16.0, and
@@ -399,7 +417,9 @@ simplified (`simplify`, `minSize`), roads and names are filtered by zoom, and ev
 whose source style has `map-jr:ssr` keeps it. The filters of the roads need Map Jr. GL 0.9.0 or later, which reads
 `["zoom"]` in a filter as the zoom of the render. Render the placeholder with `tileZoomOffset: 2` (Map Jr. GL 0.9.0 or
 later) to build it from tiles two zooms lower, which has fewer tiles and smaller output. To render without the changes,
-pass `overrides: false`; to change one layer, pass `overrides: {"<layer id>": {…}}`.
+pass `overrides: false`; to change one layer, pass `overrides: {"<layer id>": {…}}`. The root of each style has
+`"map-jr:ssr": {"precision": 2}` (Map Jr. GL 0.13.0 or later), so the points of fills and lines are on a grid of 2
+pixels, as on the home page of Map Jr. GL; a page that passes `precision` to the render replaces it.
 
 **MapLibre styles.** `maplibre` in `lib/maplibre.mjs` builds them from the built Map Jr. GL style of each style that
 has a global state `color-scheme`. It evaluates each `image` expression with the expressions of MapLibre for each
