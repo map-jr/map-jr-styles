@@ -374,8 +374,9 @@ height in the unit of `elevation-unit`. `relief` switches off the relief and the
 **Elevation Satellite.** NASA's pictures of the whole Earth, on the globe with the sky and stars of Map Jr. GL. By day
 it is Blue Marble Next Generation (July 2004, with the relief of the land and the floor of the sea), at 500 m a pixel to
 zoom 6. At night it is Black Marble 2016, the lights of cities, to zoom 7. Both are `blue-marble.pmtiles` and
-`black-marble.pmtiles` of map-jr/natural-earth-tiles v1.4.0, served as WebP tiles of
-`https://styles.map-jr.org/data/blue-marble-1.4.0/{z}/{x}/{y}.webp` and `black-marble-1.4.0`. A picture has no more
+`black-marble.pmtiles` of map-jr/natural-earth-tiles v1.5.0, served as WebP tiles of
+`https://styles.map-jr.org/data/blue-marble-1.5.0/{z}/{x}/{y}.webp` and `black-marble-1.4.0` (the same file in
+v1.5.0). In Blue Marble the rows past 84 degrees blend into one color, so the globe shows no spokes at the poles. A picture has no more
 detail past its last zoom, so from zoom 8 to 10 it fades to a tint over the background, and the overlay carries the
 map from there. NASA asks for a credit, so each source has the attribution "NASA", with a link to the page of its
 picture; the map shows the one that it draws.

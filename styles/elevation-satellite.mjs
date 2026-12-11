@@ -23,7 +23,7 @@ import {readFileSync} from 'node:fs';
 export const source = 'styles/src/elevation-satellite.json';
 
 /** The folders of WebP tiles of the pictures, on styles.map-jr.org (DATA in scripts/data.mjs). */
-export const BLUE_MARBLE = 'https://styles.map-jr.org/data/blue-marble-1.4.0';
+export const BLUE_MARBLE = 'https://styles.map-jr.org/data/blue-marble-1.5.0';
 export const BLACK_MARBLE = 'https://styles.map-jr.org/data/black-marble-1.4.0';
 
 /** The overlays, by their value of the global state `overlay`, in the order in which they are drawn. */
