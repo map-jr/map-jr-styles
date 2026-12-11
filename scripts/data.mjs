@@ -47,10 +47,12 @@ export const DATA = {
         tiles: true,
     },
     // The pictures of NASA of Elevation Satellite (BLUE_MARBLE and BLACK_MARBLE in styles/elevation-satellite.mjs).
-    'blue-marble-1.4.0.pmtiles': {
-        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.4.0/blue-marble.pmtiles',
-        // (From the SHA256SUMS of v1.4.0 of map-jr/natural-earth-tiles.)
-        sha256: '5927cbbe8558a3d4f2f26fb601c25306796c1b7ef12ee5e152b4e573f094e00c',
+    // (v1.5.0 blends the rows past 84 degrees into one color, so a globe draws no spokes at the poles. Black Marble is
+    // the same file in v1.4.0 and v1.5.0, so its folder of 1.4.0 stays.)
+    'blue-marble-1.5.0.pmtiles': {
+        url: 'https://github.com/map-jr/natural-earth-tiles/releases/download/v1.5.0/blue-marble.pmtiles',
+        // (From the SHA256SUMS of v1.5.0 of map-jr/natural-earth-tiles.)
+        sha256: '7eb937ec2d6f3366bc4c44485b78af6ba43cbbb08a2a5e0b69e6a87635caf1cc',
         tiles: true,
     },
     'black-marble-1.4.0.pmtiles': {

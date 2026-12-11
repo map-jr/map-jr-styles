@@ -4,6 +4,14 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.8.1 (2026-12-11)
+
+- Elevation Satellite shows no spokes at the poles of the globe. A globe draws the cap past 85.05 degrees by
+  stretching each pixel of the outermost row of tiles to the pole, and the shaded floor of the Arctic Ocean made a
+  wheel of spokes there, in MapLibre GL JS as in Map Jr. GL. The day picture is now `blue-marble.pmtiles` of
+  map-jr/natural-earth-tiles v1.5.0, whose rows past 84 degrees blend into one color (no land is that far north), as
+  tiles of `https://styles.map-jr.org/data/blue-marble-1.5.0/`.
+
 ## 1.8.0 (2026-12-11)
 
 - A new style, Elevation Satellite (`elevation-satellite.json`, and `maplibre/elevation-satellite.json`): NASA's

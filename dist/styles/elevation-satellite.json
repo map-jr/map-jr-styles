@@ -416,7 +416,7 @@
     "blue_marble": {
       "type": "raster",
       "tiles": [
-        "https://styles.map-jr.org/data/blue-marble-1.4.0/{z}/{x}/{y}.webp"
+        "https://styles.map-jr.org/data/blue-marble-1.5.0/{z}/{x}/{y}.webp"
       ],
       "tileSize": 256,
       "maxzoom": 6,
