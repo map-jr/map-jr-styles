@@ -4,7 +4,7 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
-## 1.8.0 (unreleased)
+## 1.8.0 (2026-12-11)
 
 - A new style, Elevation Satellite (`elevation-satellite.json`, and `maplibre/elevation-satellite.json`): NASA's
   pictures of the Earth on a globe with stars. By day it is Blue Marble Next Generation of July, to zoom 6; at night
