@@ -4,6 +4,9 @@
     "map-jr:images": {
       "triangle_11": "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'><path fill='{{color}}' d='M7.517 3.232a.56.56 0 0 0-.493.268l-4 6.66c-.223.37.044.84.476.84h8c.432 0 .699-.47.476-.84l-4-6.66a.56.56 0 0 0-.459-.268'/></svg>",
       "mountain_pass": "<svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'><path fill='{{color}}' d='m5.2 4.687.953-.807a6.15 6.15 0 0 1 0 9.24l-.953-.807a5.117 5.117 0 0 0 0-7.626m6.6 0-.954-.807a6.15 6.15 0 0 0 0 9.24l.954-.807a5.117 5.117 0 0 1 0-7.626'/></svg>"
+    },
+    "map-jr:ssr": {
+      "precision": 2
     }
   },
   "sources": {

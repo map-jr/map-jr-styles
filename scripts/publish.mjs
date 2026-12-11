@@ -117,10 +117,13 @@ for (const {name} of entries.filter(e => e.isDirectory())) {
     let had = '';
     if (!dry) try { had = aws(['s3', 'cp', `s3://${bucket}/data/${name}/.sha256`, '-'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}); } catch {}
     if (had === mark) { console.log(`${HOST}/data/${name}/: has its tiles already.`); continue; }
-    const n = readdirSync(join('data', name), {recursive: true}).filter(f => f.endsWith('.pbf')).length;
-    console.log(`${HOST}/data/${name}/{z}/{x}/{y}.pbf  (${n.toLocaleString('en')} tiles)`);
+    // (Vector tiles are .pbf, compressed with gzip; the pictures of Elevation Satellite are .webp, as they are.)
+    const files = readdirSync(join('data', name), {recursive: true});
+    const ext = files.some(f => f.endsWith('.webp')) ? 'webp' : 'pbf', n = files.filter(f => f.endsWith(`.${ext}`)).length;
+    console.log(`${HOST}/data/${name}/{z}/{x}/{y}.${ext}  (${n.toLocaleString('en')} tiles)`);
+    const type = ext === 'webp' ? ['--content-type', 'image/webp'] : ['--content-type', 'application/x-protobuf', '--content-encoding', 'gzip'];
     const tiles = ['s3', 'cp', join('data', name), `s3://${bucket}/data/${name}/`, '--recursive', '--exclude', '.sha256', '--only-show-errors',
-        '--content-type', 'application/x-protobuf', '--content-encoding', 'gzip', '--cache-control', DATA_CACHE];
+        ...type, '--cache-control', DATA_CACHE];
     const marker = ['s3', 'cp', join('data', name, '.sha256'), `s3://${bucket}/data/${name}/.sha256`, '--content-type', 'text/plain', '--cache-control', 'no-cache'];
     for (const args of [tiles, marker]) {
         console.log(`aws ${args.join(' ')}`);

@@ -25824,6 +25824,9 @@
       "artwork_us_wi_3.o0_-1": "https://styles.map-jr.org/1/shields/us_wi_3.o0_-1.svg",
       "artwork_us_wi_flwt": "https://styles.map-jr.org/1/shields/us_wi_flwt.svg",
       "artwork_us_wi_rustic.o-1_3": "https://styles.map-jr.org/1/shields/us_wi_rustic.o-1_3.svg"
+    },
+    "map-jr:ssr": {
+      "precision": 2
     }
   }
 }
