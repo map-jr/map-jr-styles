@@ -44,10 +44,10 @@ function differences(built, edit) {
     };
     for (const k of new Set([...Object.keys(built), ...Object.keys(edit)])) if (k !== 'layers') walk(built[k], edit[k], null, [k]);
     const byId = new Map(built.layers.map(l => [l.id, l])), ids = new Set(edit.layers.map(l => l.id));
-    // (The build gives a layer `map-jr:ssr` (`ssr` in lib/style.mjs), which a layer new in the saved style does not have yet.)
+    // (The build gives a layer `map-jr:first-view` (`ssr` in lib/style.mjs), which a layer new in the saved style does not have yet.)
     const generated = (b, e) => {
-        if (!b?.metadata?.['map-jr:ssr'] || e?.metadata?.['map-jr:ssr']) return b;
-        const {'map-jr:ssr': _, ...rest} = b.metadata;
+        if (!b?.metadata?.['map-jr:first-view'] || e?.metadata?.['map-jr:first-view']) return b;
+        const {'map-jr:first-view': _, ...rest} = b.metadata;
         return Object.keys(rest).length ? {...b, metadata: rest} : (({metadata, ...x}) => x)(b);
     };
     for (const l of edit.layers) walk(generated(byId.get(l.id), l), l, l.id, []);

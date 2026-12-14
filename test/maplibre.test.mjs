@@ -92,7 +92,7 @@ test('maplibre turns params into names, reads the filter, and keeps a step on th
     for (const c of ['a', 'b', 'c']) images[`${c}_11`] = images.dot;
     const dark = (d, l) => ['case', ['==', ['global-state', 'color-scheme'], 'dark'], d, l];
     const style = {version: 8, state: {'color-scheme': {default: 'light'}}, metadata: {'map-jr:images': images}, sources: {s: {type: 'vector', url: 'https://example.com/t.json'}}, layers: [
-        {id: 'p', type: 'symbol', source: 's', 'source-layer': 'poi', filter: ['in', 'class', 'a', 'b'], metadata: {'map-jr:ssr': {hidden: true}},
+        {id: 'p', type: 'symbol', source: 's', 'source-layer': 'poi', filter: ['in', 'class', 'a', 'b'], metadata: {'map-jr:first-view': {hidden: true}},
             layout: {'icon-image': ['image', ['concat', ['get', 'class'], '_11'], {params: {color: dark('#fff', ['match', ['get', 'class'], 'a', '#f00', '#00f'])}}]}},
         {id: 'd', type: 'symbol', source: 's', 'source-layer': 'place', layout: {'icon-image': ['step', ['zoom'], ['image', 'dot', {params: {color: '#000'}}], 8, '']}},
     ]};

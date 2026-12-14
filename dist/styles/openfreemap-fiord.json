@@ -45,7 +45,7 @@
         "fill-color": "#38435C"
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 24
         }
@@ -85,7 +85,7 @@
         "fill-opacity": 0.4
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -138,7 +138,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -190,7 +190,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -218,7 +218,7 @@
         "fill-opacity": 0.3
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -249,7 +249,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -276,7 +276,7 @@
         "line-opacity": 0.6
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -305,7 +305,7 @@
         "fill-opacity": 0.25
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -375,7 +375,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -444,7 +444,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -490,7 +490,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -536,7 +536,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -580,7 +580,7 @@
         "fill-opacity": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -642,7 +642,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -680,7 +680,7 @@
         "fill-color": "#45516E"
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -739,7 +739,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -799,7 +799,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -862,7 +862,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -996,7 +996,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1059,7 +1059,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1176,7 +1176,7 @@
         "line-width": 2
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1321,7 +1321,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1407,7 +1407,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1529,7 +1529,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1652,7 +1652,7 @@
         "line-width": 3
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1713,7 +1713,7 @@
         "line-width": 2
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1762,7 +1762,7 @@
         "line-width": 3
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1815,7 +1815,7 @@
         "line-width": 2
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1880,7 +1880,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1949,7 +1949,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2017,7 +2017,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2104,7 +2104,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2167,7 +2167,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2213,7 +2213,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32
         }
@@ -2279,7 +2279,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32
         }
@@ -2335,7 +2335,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32
         }
@@ -2427,7 +2427,7 @@
         "text-opacity": 0.6
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -2526,7 +2526,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -2627,7 +2627,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -2745,7 +2745,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -2865,7 +2865,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -2985,7 +2985,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3078,7 +3078,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3202,7 +3202,7 @@
         "text-opacity": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3331,7 +3331,7 @@
         "text-opacity": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3464,7 +3464,7 @@
         "text-opacity": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3585,7 +3585,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3610,7 +3610,7 @@
     "map-jr:images": {
       "circle-11": "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'><path fill='#725a50' d='M12 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0'/></svg>"
     },
-    "map-jr:ssr": {
+    "map-jr:first-view": {
       "precision": 2
     }
   }

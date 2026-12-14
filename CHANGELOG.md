@@ -4,6 +4,15 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.9.0 (2026-12-14)
+
+- The changes of each style for the first view that the server renderer of Map Jr. GL writes are in
+  `metadata["map-jr:first-view"]`, in place of `metadata["map-jr:ssr"]`, at the root of the style and in each layer.
+  Map Jr. GL 0.15.0 renamed the key, because its server also renders full images (`renderToSVG`, `renderToImage`,
+  `<MapJrImage>`), which now draw the whole style. Map Jr. GL 0.14 and earlier read only the old key, so their first
+  view of these styles draws the whole style, which is heavier but correct. The styles stay in `/1/`, because no map
+  breaks (map-jr/map-jr-gl#4577).
+
 ## 1.8.1 (2026-12-11)
 
 - Elevation Satellite shows no spokes at the poles of the globe. A globe draws the cap past 85.05 degrees by
