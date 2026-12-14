@@ -4,7 +4,7 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
-## 1.9.0 (unreleased)
+## 1.9.0 (2026-12-14)
 
 - The changes of each style for the first view that the server renderer of Map Jr. GL writes are in
   `metadata["map-jr:first-view"]`, in place of `metadata["map-jr:ssr"]`, at the root of the style and in each layer.
