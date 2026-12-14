@@ -44,7 +44,7 @@
         "fill-color": "rgb(230, 233, 229)"
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -83,7 +83,7 @@
         "fill-color": "rgb(194, 200, 202)"
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 24
         }
@@ -123,7 +123,7 @@
         "fill-opacity": 0.7
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -175,7 +175,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -228,7 +228,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -280,7 +280,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -307,7 +307,7 @@
         "line-color": "hsl(195,17%,78%)"
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -324,7 +324,7 @@
         "fill-outline-color": "rgb(219, 219, 218)"
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -394,7 +394,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -463,7 +463,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -509,7 +509,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -555,7 +555,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -611,7 +611,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -672,7 +672,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -710,7 +710,7 @@
         "fill-color": "rgb(242,243,240)"
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -769,7 +769,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -825,7 +825,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -888,7 +888,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1022,7 +1022,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1085,7 +1085,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1201,7 +1201,7 @@
         "line-width": 2
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1346,7 +1346,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1432,7 +1432,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1554,7 +1554,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1677,7 +1677,7 @@
         "line-width": 3
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1738,7 +1738,7 @@
         "line-width": 2
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1787,7 +1787,7 @@
         "line-width": 3
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1837,7 +1837,7 @@
         "line-width": 2
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1902,7 +1902,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1971,7 +1971,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2045,7 +2045,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2126,7 +2126,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -2278,7 +2278,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32
         }
@@ -2359,7 +2359,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32
         }
@@ -2412,7 +2412,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32
         }
@@ -2482,7 +2482,7 @@
         "text-halo-width": 1.5
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2560,7 +2560,7 @@
         "text-halo-width": 1.5
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2628,7 +2628,7 @@
         "text-halo-width": 1.5
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2703,7 +2703,7 @@
         "text-halo-width": 0.5
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2799,7 +2799,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2881,7 +2881,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -2964,7 +2964,7 @@
         "text-size": 10
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -3051,7 +3051,7 @@
         "text-size": 10
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -3137,7 +3137,7 @@
         "text-size": 10
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -3208,7 +3208,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -3294,7 +3294,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3398,7 +3398,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3502,7 +3502,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3595,7 +3595,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3716,7 +3716,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3837,7 +3837,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -3939,7 +3939,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -4040,7 +4040,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -4141,7 +4141,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -4185,7 +4185,7 @@
       "us-state_5": "<svg xmlns='http://www.w3.org/2000/svg' width='37' height='14'><g fill-rule='evenodd' transform='translate(-235 -463.362)'><rect width='37' height='14' x='235' y='463.362' opacity='.5' rx='7' ry='7'/><rect width='35' height='12' x='236' y='464.362' fill='#fff' rx='6' ry='6'/></g></svg>",
       "us-state_6": "<svg xmlns='http://www.w3.org/2000/svg' width='42' height='14'><g fill-rule='evenodd' transform='translate(-235 -463.362)'><rect width='42' height='14' x='235' y='463.362' opacity='.5' rx='7' ry='7'/><rect width='40' height='12' x='236' y='464.362' fill='#fff' rx='6' ry='6'/></g></svg>"
     },
-    "map-jr:ssr": {
+    "map-jr:first-view": {
       "precision": 2
     }
   }

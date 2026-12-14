@@ -206,7 +206,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 48
         }
@@ -464,7 +464,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 48
         }
@@ -525,7 +525,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 48
         }

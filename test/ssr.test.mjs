@@ -1,4 +1,4 @@
-// Tests of `metadata["map-jr:ssr"]` in the built styles (`ssr` in lib/style.mjs): only keys that map-jr-gl reads, and a
+// Tests of `metadata["map-jr:first-view"]` in the built styles (`ssr` in lib/style.mjs): only keys that map-jr-gl reads, and a
 // placeholder that keeps the land, the water, the main roads, the borders and the names of places.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,12 +9,12 @@ import {ssr, reaches} from '../lib/style.mjs';
 const dir = new URL('../dist/styles/', import.meta.url).pathname;
 const styles = readdirSync(dir).filter(f => f.endsWith('.min.json')).map(f => [f, JSON.parse(readFileSync(join(dir, f), 'utf8'))]);
 const KEYS = new Set(['hidden', 'filter', 'minzoom', 'maxzoom', 'paint', 'layout', 'simplify', 'minSize']);
-const of = l => l.metadata?.['map-jr:ssr'];
+const of = l => l.metadata?.['map-jr:first-view'];
 
-test('each style has map-jr:ssr, with only the keys of map-jr-gl', () => {
+test('each style has map-jr:first-view, with only the keys of map-jr-gl', () => {
     for (const [f, style] of styles) {
         const tagged = style.layers.filter(of);
-        assert.ok(tagged.length, `${f}: no layer has map-jr:ssr`);
+        assert.ok(tagged.length, `${f}: no layer has map-jr:first-view`);
         for (const l of tagged) for (const k of Object.keys(of(l))) assert.ok(KEYS.has(k), `${f} ${l.id}: unknown key ${k}`);
     }
 });
@@ -39,10 +39,10 @@ test('the server render keeps the background, water, areas, main roads, borders 
 });
 
 test('the root of each style sets a precision of 2 pixels, and a source style keeps its own', () => {
-    for (const [f, style] of styles) assert.equal(style.metadata?.['map-jr:ssr']?.precision, 2, f);
-    const own = {metadata: {'map-jr:ssr': {precision: 1, tileZoomOffset: 1}}, layers: []};
+    for (const [f, style] of styles) assert.equal(style.metadata?.['map-jr:first-view']?.precision, 2, f);
+    const own = {metadata: {'map-jr:first-view': {precision: 1, tileZoomOffset: 1}}, layers: []};
     ssr(own);
-    assert.deepEqual(own.metadata['map-jr:ssr'], {precision: 1, tileZoomOffset: 1});
+    assert.deepEqual(own.metadata['map-jr:first-view'], {precision: 1, tileZoomOffset: 1});
 });
 
 test('a road layer starts on the server at the zoom of its class, or where it can be seen', () => {
@@ -69,17 +69,17 @@ test('reaches reads the zoom curves of the style specification', () => {
     assert.equal(reaches(['interpolate', ['linear'], ['zoom'], 10, 0, 12, 1, 14, 0], 0.05), undefined);
 });
 
-test('ssr hides a layer that never draws, and keeps map-jr:ssr of the source', () => {
+test('ssr hides a layer that never draws, and keeps map-jr:first-view of the source', () => {
     const own = {minSize: 4};
     const style = {layers: [
-        {id: 'b', type: 'fill', 'source-layer': 'building', metadata: {'map-jr:ssr': own}},
+        {id: 'b', type: 'fill', 'source-layer': 'building', metadata: {'map-jr:first-view': own}},
         {id: 'w', type: 'fill', 'source-layer': 'water', paint: {'fill-opacity': 0}},
         {id: 'r', type: 'line', 'source-layer': 'transportation', filter: ['==', ['get', 'class'], 'primary'], paint: {'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0, 11, 1]}},
     ]};
     ssr(style);
-    assert.equal(style.layers[0].metadata['map-jr:ssr'], own);
-    assert.deepEqual(style.layers[1].metadata['map-jr:ssr'], {hidden: true});
-    const {filter, ...rest} = style.layers[2].metadata['map-jr:ssr'];
+    assert.equal(style.layers[0].metadata['map-jr:first-view'], own);
+    assert.deepEqual(style.layers[1].metadata['map-jr:first-view'], {hidden: true});
+    const {filter, ...rest} = style.layers[2].metadata['map-jr:first-view'];
     assert.deepEqual(rest, {simplify: 8, minSize: 1, minzoom: 10.1});
     // (Each class of road from its zoom: the filter of a layer of many classes.)
     assert.deepEqual(filter.slice(0, 2), ['any', ['match', ['get', 'class'], ['motorway', 'trunk', 'primary'], true, false]]);

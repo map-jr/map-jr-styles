@@ -281,7 +281,7 @@
       "artwork_us_wi_flwt": "https://styles.map-jr.org/1/shields/us_wi_flwt.svg",
       "artwork_us_wi_rustic.o-1_3": "https://styles.map-jr.org/1/shields/us_wi_rustic.o-1_3.svg"
     },
-    "map-jr:ssr": {
+    "map-jr:first-view": {
       "precision": 2
     }
   },
@@ -506,7 +506,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -568,7 +568,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -603,7 +603,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -657,7 +657,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 10,
           "minSize": 48
         }
@@ -763,7 +763,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -816,7 +816,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -900,7 +900,7 @@
         ]
       ],
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 24
         }
@@ -965,7 +965,7 @@
       },
       "minzoom": 7,
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 24
         }
@@ -1013,7 +1013,7 @@
         ]
       ],
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1070,7 +1070,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1134,7 +1134,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1259,7 +1259,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1430,7 +1430,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -1587,7 +1587,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1656,7 +1656,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1748,7 +1748,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1819,7 +1819,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -1933,7 +1933,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -2093,7 +2093,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -2275,7 +2275,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -2437,7 +2437,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 1,
           "filter": [
@@ -2592,7 +2592,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32,
           "minzoom": 7.1
@@ -2662,7 +2662,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32,
           "minzoom": 7.1
@@ -2759,7 +2759,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32
         }
@@ -2834,7 +2834,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32
         }
@@ -2915,7 +2915,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32
         }
@@ -3000,7 +3000,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "simplify": 8,
           "minSize": 32
         }
@@ -3168,7 +3168,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -3309,7 +3309,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -3456,7 +3456,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -3630,7 +3630,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -3758,7 +3758,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -3904,7 +3904,7 @@
         "text-opacity": 0.9
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -4041,7 +4041,7 @@
         "text-halo-blur": 0.5
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -16526,7 +16526,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -28955,7 +28955,7 @@
         ]
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "hidden": true
         }
       }
@@ -29152,7 +29152,7 @@
         "text-halo-width": 1.2
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -29375,7 +29375,7 @@
         "text-halo-width": 1.2
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -29541,7 +29541,7 @@
         "text-opacity": 0.9
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -29761,7 +29761,7 @@
         "text-halo-width": 1.2
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -29973,7 +29973,7 @@
         "text-halo-width": 1.2
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -30117,7 +30117,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -30266,7 +30266,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -30410,7 +30410,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [
@@ -30515,7 +30515,7 @@
         "text-halo-width": 1
       },
       "metadata": {
-        "map-jr:ssr": {
+        "map-jr:first-view": {
           "filter": [
             "match",
             [

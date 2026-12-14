@@ -88,7 +88,7 @@ Each differs from the Map Jr. GL style in these things:
   256-color palette, so a gradient has a few steps less than in Map Jr. GL.
 - **The labels use glyphs.** The fonts of the system become the Noto Sans fonts of OpenFreeMap
   (`https://tiles.openfreemap.org/fonts/`), so the labels look less like the platform than in Map Jr. GL.
-- **No `map-jr:` metadata.** MapLibre has no server render and no SVG images, so `map-jr:ssr` and `map-jr:images` are
+- **No `map-jr:` metadata.** MapLibre has no server render and no SVG images, so `map-jr:first-view` and `map-jr:images` are
   removed.
 - **No contour lines.** MapLibre GL JS makes contour lines only with a plugin, so Elevation and Elevation Zero leave
   out the layers `contour_*`, their source, and the global state `contours`.
@@ -410,16 +410,18 @@ switches it off with `terrain: null`, and then loads no elevation tiles.
 createMap('map', {style: 'https://styles.map-jr.org/1/elevation.json', globalState: {relief: false}, terrain: null});
 ```
 
-**Server render.** `ssr` in `lib/style.mjs` gives the layers of each style `metadata["map-jr:ssr"]`: changes for the
-first view that the server renderer of Map Jr. GL writes (`renderToSVG`, `renderFirstView`, the `ssr` prop of the Vue
-component), which a page shows inline until the map draws. MapLibre GL JS and the map in the browser ignore them. The
+**Server render.** `ssr` in `lib/style.mjs` gives the layers of each style `metadata["map-jr:first-view"]`: changes for the
+first view that the server renderer of Map Jr. GL writes (`renderFirstView`, `renderElement`, the `ssr` prop of the Vue
+component), which a page shows inline until the map draws. Map Jr. GL 0.15.0 or later reads this key; earlier versions
+read `map-jr:ssr`. `renderToSVG`, `renderToImage` and `<MapJrImage>` draw the whole style unless they get `firstView`
+(`first-view` on `<MapJrImage>`). MapLibre GL JS and the map in the browser ignore the key. The
 first view is a small placeholder with the colors and the large shapes of the place: land cover, water and borders are
 simplified (`simplify`, `minSize`), roads and names are filtered by zoom, and everything else is `hidden`. A layer
-whose source style has `map-jr:ssr` keeps it. The filters of the roads need Map Jr. GL 0.9.0 or later, which reads
+whose source style has `map-jr:first-view` keeps it. The filters of the roads need Map Jr. GL 0.9.0 or later, which reads
 `["zoom"]` in a filter as the zoom of the render. Render the placeholder with `tileZoomOffset: 2` (Map Jr. GL 0.9.0 or
-later) to build it from tiles two zooms lower, which has fewer tiles and smaller output. To render without the changes,
-pass `overrides: false`; to change one layer, pass `overrides: {"<layer id>": {…}}`. The root of each style has
-`"map-jr:ssr": {"precision": 2}` (Map Jr. GL 0.13.0 or later), so the points of fills and lines are on a grid of 2
+later) to build it from tiles two zooms lower, which has fewer tiles and smaller output. To render a first view without the changes,
+pass `firstView: false`; to change one layer, pass `overrides: {"<layer id>": {…}}`. The root of each style has
+`"map-jr:first-view": {"precision": 2}` (Map Jr. GL 0.13.0 or later), so the points of fills and lines are on a grid of 2
 pixels, as on the home page of Map Jr. GL; a page that passes `precision` to the render replaces it.
 
 **MapLibre styles.** `maplibre` in `lib/maplibre.mjs` builds them from the built Map Jr. GL style of each style that
