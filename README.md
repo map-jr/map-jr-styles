@@ -1,127 +1,196 @@
-# map-jr-styles
+# Map Jr. Styles
 
-Map styles for [Map Jr. GL](https://github.com/map-jr/map-jr-gl) that carry their own icons and road shields as SVG
-templates, in place of a sprite sheet, and versions of the elevation styles for
-[MapLibre GL JS](https://maplibre.org/maplibre-gl-js/). Each elevation style has a light and a dark branch, chosen by
-the global state property `color-scheme`.
+Map Jr. Styles are six map styles for [Map Jr. GL](https://map-jr.org). They range from a street map with mountains in
+3D to a globe that shows the lights of cities at night. Each style has colors for light mode and for dark mode, and no
+style needs an API key. You can also change what a style shows at any time, such as the language of the names or the
+contour lines.
+
+The six styles also have versions for [MapLibre GL JS](#maplibre-gl-js). To compare the styles on a live map, see
+[Styles](https://map-jr.org/styles) on the site of Map Jr. GL.
 
 ![Elevation around Chamonix, in the light and in the dark scheme](https://raw.githubusercontent.com/map-jr/map-jr-styles/main/docs/elevation.webp)
 
 ## The styles
 
-Pass a link as the `style` of the map. Each one is the latest release of version 1.
-
 | Style | Map Jr. GL | MapLibre GL JS 5.16+ | What it is |
 |---|---|---|---|
-| Elevation | [elevation.json](https://styles.map-jr.org/1/elevation.json) | [maplibre/elevation.json](https://styles.map-jr.org/1/maplibre/elevation.json) | A full-color terrain map, with contour lines and the names of mountain ranges and deserts. Dark is the same map under bright moonlight. The global state `relief` switches off the hillshade, the contour lines and the labels of peaks. |
-| Elevation Zero | [elevation-zero.json](https://styles.map-jr.org/1/elevation-zero.json) | [maplibre/elevation-zero.json](https://styles.map-jr.org/1/maplibre/elevation-zero.json) | Elevation without the elevation tiles: no hillshade, no contour lines, no 3D terrain, no labels of peaks. It keeps the shaded relief of Natural Earth at low zooms and the names of regions. |
-| Elevation Atlas | [elevation-atlas.json](https://styles.map-jr.org/1/elevation-atlas.json) | [maplibre/elevation-atlas.json](https://styles.map-jr.org/1/maplibre/elevation-atlas.json) | The look of Elevation Zero, made only from data in the public domain, so that a map needs no credit: Natural Earth at 1:10m and its shaded relief. A map of the world and of countries to about zoom 9, with no streets, buildings or POIs. |
-| Elevation Radar | [elevation-radar.json](https://styles.map-jr.org/1/elevation-radar.json) | [maplibre/elevation-radar.json](https://styles.map-jr.org/1/maplibre/elevation-radar.json) | A neutral base for an overlay (a choropleth, snowfall), with relief and peaks for context, which the global state `relief` switches off too. |
-| Elevation Radar Atlas | [elevation-radar-atlas.json](https://styles.map-jr.org/1/elevation-radar-atlas.json) | [maplibre/elevation-radar-atlas.json](https://styles.map-jr.org/1/maplibre/elevation-radar-atlas.json) | Elevation Radar made only from data in the public domain, as Elevation Atlas is: the base map of Natural Earth in grey, its shaded relief and its peaks, which `relief` switches off. |
-| Elevation Satellite | [elevation-satellite.json](https://styles.map-jr.org/1/elevation-satellite.json) | [maplibre/elevation-satellite.json](https://styles.map-jr.org/1/maplibre/elevation-satellite.json) | NASA's pictures of the Earth on a globe with stars: Blue Marble by day, Black Marble at night, to about zoom 8. The global state `imagery` chooses day or night, and `overlay` puts the labels, borders and roads of Elevation Radar Atlas or Elevation Atlas on top. |
-| OpenFreeMap Bright | [openfreemap-bright.json](https://styles.map-jr.org/1/openfreemap-bright.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/bright) | The styles of OpenFreeMap as they are, with the images of the sprite inside the style. For MapLibre, use the styles of OpenFreeMap itself. |
+| Elevation | [elevation.json](https://styles.map-jr.org/1/elevation.json) | [maplibre/elevation.json](https://styles.map-jr.org/1/maplibre/elevation.json) | A detailed map of streets and terrain. It has 3D terrain, shaded relief, contour lines, and the names of peaks and mountain ranges. |
+| Elevation Zero | [elevation-zero.json](https://styles.map-jr.org/1/elevation-zero.json) | [maplibre/elevation-zero.json](https://styles.map-jr.org/1/maplibre/elevation-zero.json) | The streets and the colors of Elevation, without the terrain. The map loads no elevation data, so this style is a good choice for a city or a small map. |
+| Elevation Radar | [elevation-radar.json](https://styles.map-jr.org/1/elevation-radar.json) | [maplibre/elevation-radar.json](https://styles.map-jr.org/1/maplibre/elevation-radar.json) | A gray map that keeps the attention on your own data, such as snowfall or election results. It has shaded relief and the names of peaks. |
+| Elevation Satellite | [elevation-satellite.json](https://styles.map-jr.org/1/elevation-satellite.json) | [maplibre/elevation-satellite.json](https://styles.map-jr.org/1/maplibre/elevation-satellite.json) | Images of the Earth from NASA, on a globe with stars. It shows the Earth by day or at night, with names and borders on top. The images have detail to about zoom 8. |
+| Elevation Atlas | [elevation-atlas.json](https://styles.map-jr.org/1/elevation-atlas.json) | [maplibre/elevation-atlas.json](https://styles.map-jr.org/1/maplibre/elevation-atlas.json) | A map of the world and its countries that needs no attribution, because all of its data is in the public domain. It has no streets, and its detail ends at about zoom 9. |
+| Elevation Radar Atlas | [elevation-radar-atlas.json](https://styles.map-jr.org/1/elevation-radar-atlas.json) | [maplibre/elevation-radar-atlas.json](https://styles.map-jr.org/1/maplibre/elevation-radar-atlas.json) | A gray map of the world for your own data. Like Elevation Atlas, it needs no attribution and has no streets. |
+| OpenFreeMap Bright | [openfreemap-bright.json](https://styles.map-jr.org/1/openfreemap-bright.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/bright) | A copy of a style of OpenFreeMap, with the icons inside the style. |
 | OpenFreeMap Dark | [openfreemap-dark.json](https://styles.map-jr.org/1/openfreemap-dark.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/dark) | 〃 |
 | OpenFreeMap Fiord | [openfreemap-fiord.json](https://styles.map-jr.org/1/openfreemap-fiord.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/fiord) | 〃 |
 | OpenFreeMap Liberty | [openfreemap-liberty.json](https://styles.map-jr.org/1/openfreemap-liberty.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/liberty) | 〃 |
 | OpenFreeMap Positron | [openfreemap-positron.json](https://styles.map-jr.org/1/openfreemap-positron.json) | [OpenFreeMap's](https://tiles.openfreemap.org/styles/positron) | 〃 |
 
-```js
-createMap('map', {style: 'https://styles.map-jr.org/1/elevation.json'});                              // Map Jr. GL
-new maplibregl.Map({container: 'map', style: 'https://styles.map-jr.org/1/maplibre/elevation.json'}); // MapLibre GL JS
-```
-
-The same styles are in the npm package [`@map-jr/styles`](#from-npm): `@map-jr/styles/<name>.json` and
-`@map-jr/styles/maplibre/<name>.json`. In this repository they are built to `dist/styles/` and `dist/maplibre/`. Each
-style also has a `.min.json` without white space.
-
-The styles need a Map Jr. GL build that reads `metadata["map-jr:images"]` and `params` of the `image` expression.
-MapLibre GL JS draws them without icons: use the MapLibre styles for it ([below](#maplibre-gl-js)).
-
-The four elevation styles have no `glyphs`: Map Jr. GL draws their labels with the fonts of the browser and makes no
-requests for fonts. Each `text-font` is a stack of system fonts such as
-`["system-ui Semibold", "Segoe UI Semibold", "Roboto Medium", "sans-serif"]`, so the labels use SF Pro on Apple
-systems, Segoe UI on Windows and Roboto on Android. The first name gives the weight and the style (Regular, Semibold,
-Bold, Italic, Semibold Italic). This needs Map Jr. GL 0.8.0 or later; an older one draws the labels in the
-`fontFamily` of the map. To give every reader the same font, pass the font files in the `fonts` option of Map Jr. GL.
-MapLibre GL JS does not load a style with text and no `glyphs`, so its versions of these four styles have the glyphs
-of OpenFreeMap. The OpenFreeMap styles keep the glyphs of OpenFreeMap.
-
 ## Use
 
-The styles are at `https://styles.map-jr.org`, by major version:
+Pass the URL of a style to the map. With `colorScheme: 'auto'`, the map uses the light or the dark colors of the style
+to match the device:
 
-```js
-createMap('map', {style: 'https://styles.map-jr.org/1/elevation.json'});
+**Map Jr**
+
+```js [Map Jr]
+import {createMap} from '@map-jr/map-jr-gl';
+
+const map = createMap('map', {
+  style: 'https://styles.map-jr.org/1/elevation.json',
+  initialView: {center: [7.6586, 45.9763], zoom: 12, pitch: 55},
+  colorScheme: 'auto',
+});
 ```
 
-| Path | What it gives | Cached |
-|---|---|---|
-| `/1/<name>.json` | The latest release of version 1, without white space. It takes each change that does not break a map. | A day in the browser, then up to a week more while it is fetched again in the background; 5 minutes at the edge |
-| `/1/shields/<name>.svg` | The artwork of a road shield, which the elevation styles load when a road in view has its network | As its folder |
-| `/1/version.json` | `{version, commit}` of the folder | As its folder |
+**Vue**
 
-A new major version (`/2/`) breaks a map: a layer id is renamed or removed, a global state property changes, or the
-styles need a newer Map Jr. GL. Every other release is a new minor version (`1.1`), and `/1/` moves to it. To keep
-one release as it is, host the zip of its GitHub release.
+```vue [Vue]
+<script setup>
+import {MapJr} from '@map-jr/map-jr-gl/vue';
+</script>
+
+<template>
+  <div style="height: 400px">
+    <MapJr
+      map-style="https://styles.map-jr.org/1/elevation.json"
+      :initial-view="{center: [7.6586, 45.9763], zoom: 12, pitch: 55}"
+      color-scheme="auto"
+    />
+  </div>
+</template>
+```
+
+**React**
+
+```jsx [React]
+import {MapJr} from '@map-jr/map-jr-gl/react';
+
+export default function App() {
+  return (
+    <div style={{height: 400}}>
+      <MapJr
+        mapStyle="https://styles.map-jr.org/1/elevation.json"
+        initialView={{center: [7.6586, 45.9763], zoom: 12, pitch: 55}}
+        colorScheme="auto"
+      />
+    </div>
+  );
+}
+```
+
+See [Styles and dark mode](https://map-jr.org/guide/color-scheme) to follow the dark mode switch of your site.
 
 ### MapLibre GL JS
 
-The four elevation styles have a version for [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/) 5.16.0 or later,
-with the same layers, sources and global state:
+Each of the six styles has a version for [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/) 5.16.0 or later:
 
 ```js
-new maplibregl.Map({container: 'map', style: 'https://styles.map-jr.org/1/maplibre/elevation.json'});
-map.setGlobalStateProperty('color-scheme', 'dark');
+const map = new maplibregl.Map({
+  container: 'map',
+  style: 'https://styles.map-jr.org/1/maplibre/elevation.json',
+  center: [7.6586, 45.9763],
+  zoom: 12,
+});
+
+map.on('load', () => map.setGlobalStateProperty('color-scheme', 'dark'));
 ```
 
-| Path | What it is |
-|---|---|
-| `/1/maplibre/{elevation,elevation-zero,elevation-atlas,elevation-radar}.json` | The style, without white space. |
-| `/1/maplibre/sprite.json`, `sprite.png`, `sprite@2x.json`, `sprite@2x.png` | The sprite that the four styles share: each icon and shield in the colors of the light and of the dark branch. |
-
-Each differs from the Map Jr. GL style in these things:
-
-- **The icons are in a sprite.** Each icon with `params` becomes one image of the sprite for each set of colors that it
-  can have, named by the icon and a hash of its colors (`arrow-94b3af`). The `icon-image` of a layer chooses the name
-  with a `match` on the class, and has a `case` on `color-scheme` where the two branches differ. A road shield is one
-  image for each shape, number of characters and set of colors. The sprite has 393 images. The PNG files use a
-  256-color palette, so a gradient has a few steps less than in Map Jr. GL.
-- **The labels use glyphs.** The fonts of the system become the Noto Sans fonts of OpenFreeMap
-  (`https://tiles.openfreemap.org/fonts/`), so the labels look less like the platform than in Map Jr. GL.
-- **No `map-jr:` metadata.** MapLibre has no server render and no SVG images, so `map-jr:first-view` and `map-jr:images` are
-  removed.
-- **No contour lines.** MapLibre GL JS makes contour lines only with a plugin, so Elevation and Elevation Zero leave
-  out the layers `contour_*`, their source, and the global state `contours`.
-
-The tiles of Natural Earth (the names of regions, and the base map of the atlas styles) are plain `{z}/{x}/{y}.pbf`
-URLs, so MapLibre GL JS reads them with no plugin.
-
-MapLibre GL JS reads the global state `relief` of Elevation, Elevation Radar and Elevation Radar Atlas from 5.16.0.
-With `relief` false Elevation Radar loads no elevation tiles, and its attribution leaves out Mapterhorn. The OpenFreeMap styles have no
-MapLibre version: OpenFreeMap serves them for MapLibre already (`https://tiles.openfreemap.org/styles/liberty`).
+These versions use a sprite for the icons and the Noto Sans fonts of OpenFreeMap for the labels. Elevation has no
+contour lines in this version, because they are a feature of Map Jr. GL. For the styles of OpenFreeMap, use the
+[original styles](https://openfreemap.org/quick_start/).
 
 ### From npm
 
-The package [`@map-jr/styles`](https://www.npmjs.com/package/@map-jr/styles) has the same styles, by the same names:
+The package [`@map-jr/styles`](https://www.npmjs.com/package/@map-jr/styles) contains the same styles. Install it when
+you want the style to be part of your build instead of a request to another server:
 
 ```bash
-pnpm add @map-jr/styles
+npm install @map-jr/styles
 ```
 
 ```js
+import {createMap} from '@map-jr/map-jr-gl';
 import style from '@map-jr/styles/elevation.json' with {type: 'json'};
 
-createMap('map', {style});
+const map = createMap('map', {style});
 ```
 
-The elevation styles load the artwork of the road shields from `https://styles.map-jr.org/1/shields/`, also from
-the package. The MapLibre styles are at `@map-jr/styles/maplibre/<name>.json`. Their sprite stays at
-`https://styles.map-jr.org/1/`: the package does not have it.
+The map still loads its tiles from their servers, and the drawings of the road shields from `styles.map-jr.org`.
 
-A bundler (Vite, webpack, esbuild) takes the import as it is; Node.js needs `with {type: 'json'}`. A range such as
-`^1.0.0` takes each release that does not break a map, as `/1/` does. The CDNs of npm serve the package too:
-`https://cdn.jsdelivr.net/npm/@map-jr/styles@1/elevation.json`. The package has only the styles without white
-space, the changelog, and the licenses of the material in `NOTICE.md`.
+### Versions
+
+The `1` in the URL is the major version. The styles at `/1/` receive fixes and additions that do not break a map, such
+as a new layer. A change that can break a map, such as a renamed layer, gets a new URL that starts with `/2/`. See the
+[changelog](CHANGELOG.md) for the changes in each version. To keep one exact version, install that version from npm.
+
+## Change what a style shows
+
+The styles read their settings from the global state of the map, which is a set of values that every layer can use. Set
+these values in `globalState`. When you change a value, the map draws the same style with the new setting, and it does
+not load the style again. This code shows German names and hides the contour lines:
+
+**Map Jr**
+
+```js [Map Jr]
+map.patch({globalState: {language: 'de', contours: false}});
+```
+
+**MapLibre**
+
+```js [MapLibre]
+map.setGlobalStateProperty('language', 'de');
+map.setGlobalStateProperty('contours', false);
+```
+
+**Vue**
+
+```vue [Vue]
+<MapJr
+  map-style="https://styles.map-jr.org/1/elevation.json"
+  :global-state="{language: 'de', contours: false}"
+/>
+```
+
+**React**
+
+```jsx [React]
+<MapJr
+  mapStyle="https://styles.map-jr.org/1/elevation.json"
+  globalState={{language: 'de', contours: false}}
+/>
+```
+
+<!-- The site of Map Jr. GL reads the table below by the words **Global state.** in this comment. -->
+
+| Property | Values | Effect |
+|---|---|---|
+| `color-scheme` | `light` (default), `dark` | The colors of the map. The option `colorScheme` sets this value for you. |
+| `language` | A language code, such as `de`, `fr` or `ja` | The language of the names. By default, names are in English, and the map adds the local name where the local script is not Latin. |
+| `relief` | `true` (default), `false` | Whether the map shows the shaded relief, the contour lines and the peaks. Elevation Zero and Elevation Atlas do not read it. |
+| `elevation-unit` | `ft` (default), `m` | The unit of the heights of peaks and contour lines. Elevation Zero and Elevation Atlas do not read it. |
+| `contours` | `true` (default), `false` | Whether Elevation shows contour lines, from zoom 11. |
+| `imagery` | `day` (default), `night`, `auto` | The images of Elevation Satellite. With `auto`, the map shows the day in light mode and the night in dark mode. |
+| `overlay` | `radar` (default), `atlas`, `none` | The names, borders and roads on top of Elevation Satellite, in the look of Elevation Radar Atlas or Elevation Atlas. |
+
+A new `globalState` replaces the previous one, so include every value that differs from its default.
+
+Elevation also turns on 3D terrain. To show a flat map, set `terrain` to `null`.
+
+## Features beyond MapLibre styles
+
+Map Jr. GL draws any MapLibre style. Map Jr. Styles also use features that Map Jr. GL adds, and you can use the same
+features in your own styles:
+
+- **One style for light and dark.** Each color is an expression that reads the global state `color-scheme`. See
+  [Styles and dark mode](https://map-jr.org/guide/color-scheme) to add such colors to your own layers.
+- **Icons as SVG.** The icons and the road shields are SVG images inside the style, and the style sets their colors.
+  They stay sharp at every size. See [Icons and labels](https://map-jr.org/guide/images-and-fonts) to draw your own.
+- **Fonts of the device.** The labels use the fonts that the device already has, so the map downloads no fonts.
+- **Contour lines.** The map makes the contour lines of Elevation from the same data as the terrain. See
+  [3D terrain](https://map-jr.org/guide/terrain) to add contour lines to another style.
+- **Stars.** The globe of Elevation Satellite is surrounded by stars. See [Globe](https://map-jr.org/guide/globe) to
+  change them.
 
 ## Release
 
@@ -173,6 +242,23 @@ same change there.
 
 Cloudflare does not cache `.json` by default. A Cache Rule on the zone makes it: for the hostname
 `styles.map-jr.org`, **Eligible for cache**, with the edge TTL from the `Cache-Control` header of the origin.
+
+### The paths of a release
+
+| Path | What it gives | Cached |
+|---|---|---|
+| `/1/<name>.json` | The latest release of version 1, without white space. It takes each change that does not break a map. | A day in the browser, then up to a week more while it is fetched again in the background; 5 minutes at the edge |
+| `/1/shields/<name>.svg` | The artwork of a road shield, which the elevation styles load when a road in view has its network | As its folder |
+| `/1/version.json` | `{version, commit}` of the folder | As its folder |
+
+A new major version (`/2/`) breaks a map: a layer id is renamed or removed, a global state property changes, or the
+styles need a newer Map Jr. GL. Every other release is a new minor version (`1.1`), and `/1/` moves to it. To keep
+one release as it is, host the zip of its GitHub release.
+
+Each style also has a `.min.json` without white space in `dist/`, which the release uploads under the name of the style.
+The package on npm has only the styles without white space, the changelog, and the licenses of the material in
+`NOTICE.md`. The CDNs of npm serve it too, for example `https://cdn.jsdelivr.net/npm/@map-jr/styles@1/elevation.json`.
+The package does not have the sprite of the MapLibre styles.
 
 ## Build
 
@@ -387,17 +473,8 @@ the dark branch, light with dark halos, in either color scheme. `relief` and `el
 overlay. The MapLibre style has no stars: `space-color` and `star-intensity` are properties of Map Jr. GL. Its module
 is `styles/elevation-satellite.mjs`.
 
-**Global state.** The elevation styles of this repository read these properties of the global state of the map:
-
-| Property | Values | Effect |
-|---|---|---|
-| `color-scheme` | `light` (default), `dark` | The branch of the style. Map Jr. GL sets it from `colorScheme`. |
-| `elevation-unit` | `ft` (default), `m` | The unit of the elevation in peak labels and of the contour lines. Set it with `globalState: {'elevation-unit': 'm'}`. |
-| `relief` | `true` (default), `false` | Elevation and Elevation Radar: the hillshade, the contour lines and the labels of peaks. With `false` they are hidden, and their layers load no elevation tiles. |
-| `contours` | `true` (default), `false` | Elevation: the contour lines, from zoom 11. Their interval and their labels are in the unit of `elevation-unit`. |
-| `imagery` | `day` (default), `night`, `auto` | Elevation Satellite: the picture of the day or of the night. `auto` shows the day in the light branch and the night in the dark one. The hidden picture loads no tiles. |
-| `overlay` | `radar` (default), `atlas`, `none` | Elevation Satellite: the layers of Elevation Radar Atlas or of Elevation Atlas over the picture, or none. |
-| `language` | none (default), or a language code of the tiles such as `de`, `fr`, `ja` | The language of the names; without it, a name in a script other than Latin also shows its Latin form, and other names are English. |
+**Global state.** The table under [Change what a style shows](#change-what-a-style-shows) lists the properties that the
+elevation styles read.
 
 `relief` switches layers with a `global-state` expression in `visibility`, which MapLibre GL JS reads from 5.16.0, and
 Map Jr. GL from 0.9.0. An older Map Jr. GL shows the layers and loads their tiles whatever the state is.
@@ -424,11 +501,44 @@ pass `firstView: false`; to change one layer, pass `overrides: {"<layer id>": {�
 `"map-jr:first-view": {"precision": 2}` (Map Jr. GL 0.13.0 or later), so the points of fills and lines are on a grid of 2
 pixels, as on the home page of Map Jr. GL; a page that passes `precision` to the render replaces it.
 
+**Fonts.** The elevation styles have no `glyphs`: Map Jr. GL draws their labels with the fonts of the browser and makes
+no requests for fonts. Each `text-font` is a stack of system fonts such as
+`["system-ui Semibold", "Segoe UI Semibold", "Roboto Medium", "sans-serif"]`, so the labels use SF Pro on Apple systems,
+Segoe UI on Windows and Roboto on Android. The first name gives the weight and the style (Regular, Semibold, Bold,
+Italic, Semibold Italic). This needs Map Jr. GL 0.8.0 or later; an older one draws the labels in the `fontFamily` of the
+map. To give every reader the same font, pass the font files in the `fonts` option of Map Jr. GL. MapLibre GL JS does
+not load a style with text and no `glyphs`, so its versions of these styles have the glyphs of OpenFreeMap. The
+OpenFreeMap styles keep the glyphs of OpenFreeMap.
+
+**Images.** The styles need a Map Jr. GL build that reads `metadata["map-jr:images"]` and `params` of the `image`
+expression. MapLibre GL JS draws them without icons.
+
 **MapLibre styles.** `maplibre` in `lib/maplibre.mjs` builds them from the built Map Jr. GL style of each style that
 has a global state `color-scheme`. It evaluates each `image` expression with the expressions of MapLibre for each
 value of its inputs, in light and in dark, and writes one `match` for each branch. The build stops when an image reads
 more than two properties, another global state, or the zoom. `sheet` packs the images in rows and draws them at 1x and
 2x with resvg, and the result is checked with `validateStyleMin` of MapLibre.
+
+Each MapLibre style differs from the Map Jr. GL style in these things:
+
+- **The icons are in a sprite.** Each icon with `params` becomes one image of the sprite for each set of colors that it
+  can have, named by the icon and a hash of its colors (`arrow-94b3af`). The `icon-image` of a layer chooses the name
+  with a `match` on the class, and has a `case` on `color-scheme` where the two branches differ. A road shield is one
+  image for each shape, number of characters and set of colors. The sprite has 393 images. The PNG files use a
+  256-color palette, so a gradient has a few steps less than in Map Jr. GL.
+- **The labels use glyphs.** The fonts of the system become the Noto Sans fonts of OpenFreeMap
+  (`https://tiles.openfreemap.org/fonts/`), so the labels look less like the platform than in Map Jr. GL.
+- **No `map-jr:` metadata.** MapLibre has no server render and no SVG images, so `map-jr:first-view` and `map-jr:images` are
+  removed.
+- **No contour lines.** MapLibre GL JS makes contour lines only with a plugin, so Elevation and Elevation Zero leave
+  out the layers `contour_*`, their source, and the global state `contours`.
+
+The tiles of Natural Earth (the names of regions, and the base map of the atlas styles) are plain `{z}/{x}/{y}.pbf`
+URLs, so MapLibre GL JS reads them with no plugin.
+
+MapLibre GL JS reads the global state `relief` of Elevation, Elevation Radar and Elevation Radar Atlas from 5.16.0.
+With `relief` false Elevation Radar loads no elevation tiles, and its attribution leaves out Mapterhorn. The OpenFreeMap styles have no
+MapLibre version: OpenFreeMap serves them for MapLibre already (`https://tiles.openfreemap.org/styles/liberty`).
 
 ## Preview
 
@@ -482,7 +592,10 @@ rules of its design, and what is left to do.
 
 ## Sources and licences
 
-The code and the shield templates of this repository have the MIT license (`LICENSE`). The icons, the source styles
-and the network table come from OpenFreeMap, OSM Liberty, OpenMapTiles, Maki, Pinhead and OSM Americana and keep their
-own terms: see `NOTICE.md`. The idea of a shape and colors for each route network follows
+The map shows the attribution that its style requires. Elevation Atlas and Elevation Radar Atlas require none, because
+all of their data is in the public domain.
+
+The code and the road shield templates of this repository have the [MIT license](LICENSE). The icons, the source styles
+and the list of road networks come from other projects and keep their own licenses. See [NOTICE.md](NOTICE.md) for each
+project and its license. The idea to give each road network a shape and colors comes from
 [Trailblazer](https://github.com/osm-americana/trailblazer).
