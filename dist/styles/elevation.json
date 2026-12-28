@@ -107,7 +107,7 @@
       "id": "natural_earth",
       "type": "raster",
       "source": "natural_earth_shaded_relief",
-      "maxzoom": 24,
+      "maxzoom": 8,
       "layout": {
         "visibility": "visible"
       },
@@ -122,6 +122,10 @@
             [
               6,
               0.1
+            ],
+            [
+              8,
+              0
             ]
           ]
         },

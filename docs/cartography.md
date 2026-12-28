@@ -63,6 +63,7 @@ or that it is open.
 | Countries of rank 3 and lower were in italics, the type of water. | Done: upright, as the others. |
 | Regions of each country (the voivodeships of Poland, the regions of France) fill Europe at zoom 4, as densely as the states of the US. | Open: the `state` layer could take only a rank of 1 or 2 below zoom 5. |
 | The shaded relief of Natural Earth and the hillshade of the elevation tiles are drawn together to zoom 6, and the hillshade is grainy at zoom 3 to 5. | Open: a lower `hillshade-exaggeration` below zoom 6, or the hillshade from zoom 5. |
+| The shaded relief of Natural Earth, whose images end at zoom 6, was drawn over the whole map at every zoom above, as a faint tint that slowed down each frame. | Done in 1.9.1: it fades out from zoom 6 to 8. |
 | The tiles of the shaded relief of OpenFreeMap have a column of transparent pixels at 180° at zooms 0, 1, 3 and 5. | Open: `ne2sr.pmtiles` of [map-jr/natural-earth-tiles](https://github.com/map-jr/natural-earth-tiles) has none (below). |
 | The ocean names of OpenMapTiles are few and placed late. | Open: the marine areas of Natural Earth (below). |
 
