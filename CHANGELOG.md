@@ -4,6 +4,13 @@ Each version has one entry. The styles are served at `https://styles.map-jr.org/
 map increases the first number, and its entry starts with a section "Breaking changes". A version that adds to a
 map increases the second number, and a fix increases the third. See [Release](README.md#release).
 
+## 1.9.1 (unreleased)
+
+- Elevation and Elevation Zero stop drawing the shaded relief of Natural Earth (`natural_earth`) at zoom 8. Its images
+  end at zoom 6, and the styles drew them larger over the whole map at every zoom above, at an opacity of 0.1. That is a
+  faint tint with no detail, and it took about a fifth of the time of a frame in a test without a GPU. The layer now
+  fades out from zoom 6 to 8. Below zoom 6 nothing changes. The atlas styles keep it, because it is their only relief.
+
 ## 1.9.0 (2026-12-14)
 
 - The changes of each style for the first view that the server renderer of Map Jr. GL writes are in
